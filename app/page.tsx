@@ -13,16 +13,24 @@ type Posting = {
   kontenjan: number
   tabanPuan: number | null
   notlar: string
+  detay: string
   updated: string
 }
 
 export const POSTINGS: Posting[] = [
-  { id: 1, kurum: 'Sağlık Bakanlığı', sehir: 'Ankara / Merkez', donem: 'KPSS 2026/1', tur: 'Merkezi yerleştirme', tarih: '12 – 19 Kasım 2026', kontenjan: 42, tabanPuan: 86.42, notlar: 'Mülakatsız · ÖSYM merkezi yerleştirme', updated: '17 Kasım 2026' },
-  { id: 2, kurum: 'Adalet Bakanlığı', sehir: 'Ankara / Tüm iller', donem: 'KPSS 2026/1', tur: 'Sözleşmeli', tarih: '3 – 10 Kasım 2026', kontenjan: 28, tabanPuan: 84.16, notlar: 'Uygulamalı sınav ve sözlü mülakat', updated: '16 Kasım 2026' },
-  { id: 3, kurum: 'Gençlik ve Spor Bakanlığı', sehir: '81 il', donem: 'Açıktan Alım', tur: 'Sözleşmeli', tarih: '20 – 27 Ekim 2026', kontenjan: 16, tabanPuan: null, notlar: 'Sonuçlar kurum tarafından açıklanacak', updated: '14 Kasım 2026' },
-  { id: 4, kurum: 'Ankara Üniversitesi', sehir: 'Ankara / Çankaya', donem: 'Açıktan Alım', tur: 'Sözleşmeli', tarih: '8 – 15 Ekim 2026', kontenjan: 4, tabanPuan: 79.38, notlar: 'Mülakatsız · KPSS P93 puan sıralaması', updated: '10 Kasım 2026' },
-  { id: 5, kurum: 'İstanbul Büyükşehir Belediyesi', sehir: 'İstanbul / İBB', donem: 'Açıktan Alım', tur: 'Kurum sınavı', tarih: '22 – 29 Eylül 2026', kontenjan: 8, tabanPuan: null, notlar: 'Uygulamalı sınav yapılacaktır', updated: '8 Kasım 2026' },
-  { id: 6, kurum: 'Sosyal Güvenlik Kurumu', sehir: 'Ankara / Merkez', donem: 'KPSS 2026/2', tur: 'Merkezi yerleştirme', tarih: '1 – 8 Eylül 2026', kontenjan: 12, tabanPuan: 82.75, notlar: 'Mülakatsız · ÖSYM merkezi yerleştirme', updated: '5 Kasım 2026' },
+  {
+    id: 1,
+    kurum: 'Marmara Üniversitesi',
+    sehir: 'İstanbul / Göztepe Yerleşkesi',
+    donem: 'Açıktan Alım',
+    tur: '4/B Sözleşmeli Tekniker · T02',
+    tarih: '6 – 20 Kasım 2026',
+    kontenjan: 4,
+    tabanPuan: null,
+    notlar: 'Sözlü sınav · KPSS P93 · Evraklar şahsen teslim edilmeli',
+    detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. 2026 KPSS (B) grubu P93 puanı esas alınır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir. Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav tarihi 17 Aralık 2026; taban puan ve sonuç henüz açıklanmadı.',
+    updated: '17 Kasım 2026',
+  },
 ]
 
 const tabs = [
@@ -40,7 +48,7 @@ export default function Page() {
   const periods = Array.from(new Set(POSTINGS.map((posting) => posting.donem)))
   const stats = useMemo(() => {
     const scores = POSTINGS.flatMap((posting) => posting.tabanPuan === null ? [] : [posting.tabanPuan])
-    return { institutions: POSTINGS.length, positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0), lowest: Math.min(...scores) }
+    return { institutions: POSTINGS.length, positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0), lowest: scores.length ? Math.min(...scores) : null }
   }, [])
   const filtered = POSTINGS.filter((posting) => {
     const matchesQuery = `${posting.kurum} ${posting.sehir}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
@@ -79,7 +87,7 @@ export default function Page() {
         <div className="stats-grid">
           <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kurum / ilan</span><span className="stat-icon indigo"><Building2 size={17} /></span></div><div className="stat-value">{stats.institutions}<span className="stat-unit"> ilan</span></div><div className="stat-foot"><span className="trend-mark"><ArrowUpRight size={13} /></span> Takip edilen kurumlar</div></article>
           <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kontenjan</span><span className="stat-icon blue"><Users size={17} /></span></div><div className="stat-value">{stats.positions}<span className="stat-unit"> kişi</span></div><div className="stat-foot">Tüm dönemlerdeki alımlar</div></article>
-          <article className="stat-card"><div className="stat-top"><span className="stat-label">En düşük taban puan</span><span className="stat-icon green"><ArrowUpRight size={17} /></span></div><div className="stat-value score-value">{stats.lowest.toFixed(2)}</div><div className="stat-foot"><span className="score-pip" /> Sonucu açıklanan ilanlar</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">En düşük taban puan</span><span className="stat-icon green"><ArrowUpRight size={17} /></span></div><div className="stat-value score-value">{stats.lowest === null ? '—' : stats.lowest.toFixed(2)}</div><div className="stat-foot"><span className="score-pip" /> {stats.lowest === null ? 'Henüz sonuç açıklanmadı' : 'Sonucu açıklanan ilanlar'}</div></article>
           <article className="stat-card"><div className="stat-top"><span className="stat-label">Son güncelleme</span><span className="stat-icon amber"><Clock3 size={17} /></span></div><div className="stat-value date-value">17 Kasım</div><div className="stat-foot">2026 · Salı</div></article>
         </div>
       </section>
@@ -94,7 +102,7 @@ export default function Page() {
         <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => <tr key={posting.id} className={expanded === posting.id ? 'row-expanded' : ''}><td><div className="institution-cell"><span className="institution-logo">{posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>)}</tbody></table>
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button onClick={() => { setQuery(''); setPeriod('all'); setStatus('all') }}>Filtreleri temizle</button></div>}
         </div>
-        {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.notlar} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
+        {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.detay} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
         <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 17 Kasım 2026</span></div>
       </section>
 
