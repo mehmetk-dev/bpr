@@ -27,8 +27,8 @@ export const POSTINGS: Posting[] = [
     tarih: '6 – 20 Kasım 2026',
     kontenjan: 4,
     tabanPuan: null,
-    notlar: 'Sözlü sınav · KPSS P93 · Askerlik şartı · Evraklar şahsen teslim edilmeli',
-    detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. 2026 KPSS (B) grubu P93 puanı esas alınır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir. Erkek adaylar için askerlik şartı: askerlikle ilişiği bulunmamak (tamamlanmış veya muaf olmak). Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav tarihi 17 Aralık 2026; taban puan ve sonuç henüz açıklanmadı.',
+    notlar: 'Örgün lisans öğrencisi olmamalı · Askerlik şartı · Sözlü sınav · Evraklar şahsen teslim edilmeli',
+    detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir; örgün lisans öğrencisi olan adaylar kabul edilmez. Erkek adaylar için askerlik şartı: askerlikle ilişiği bulunmamak (tamamlanmış veya muaf olmak). Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav tarihi 17 Aralık 2026; taban puan ve sonuç henüz açıklanmadı.',
     updated: '17 Kasım 2026',
   },
   {
@@ -40,8 +40,8 @@ export const POSTINGS: Posting[] = [
     tarih: '11 – 25 Kasım 2026',
     kontenjan: 4,
     tabanPuan: null,
-    notlar: 'YDS en az D zorunlu (veya denk belge) · KPSS P93 en az 60',
-    detay: 'Ön lisans mezunları için 4 sözleşmeli programcı pozisyonu. Bilgisayar Programcılığı ile ilgili ön lisans programlarından mezuniyet, 2026 KPSS P93 puan türünden en az 60 puan ve İngilizce YDS’den en az D düzeyi (veya denkliği kabul edilen uluslararası geçerli belge) zorunludur. En az iki programlama dilini bildiğini belgelemek gerekir; bunlardan biri güncel olmalıdır. Başvurular 11–25 Kasım 2026 tarihleri arasında yalnızca e-Devlet Kariyer Kapısı üzerinden alınır. Sözlü sınava, şartları sağlayan adaylar arasından kontenjanın 10 katı çağrılacaktır. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
+    notlar: 'YDS en az D zorunlu (veya denk belge) · En az 2 programlama dili',
+    detay: 'Ön lisans mezunları için 4 sözleşmeli programcı pozisyonu. Bilgisayar Programcılığı ile ilgili ön lisans programlarından mezuniyet ve İngilizce YDS’den en az D düzeyi (veya denkliği kabul edilen uluslararası geçerli belge) zorunludur. En az iki programlama dilini bildiğini belgelemek gerekir; bunlardan biri güncel olmalıdır. Başvurular 11–25 Kasım 2026 tarihleri arasında yalnızca e-Devlet Kariyer Kapısı üzerinden alınır. Sözlü sınava, şartları sağlayan adaylar arasından kontenjanın 10 katı çağrılacaktır. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
     updated: '17 Kasım 2026',
   },
 ]
