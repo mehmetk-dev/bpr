@@ -1,0 +1,104 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, X } from 'lucide-react'
+
+type Posting = {
+  id: number
+  kurum: string
+  sehir: string
+  donem: string
+  tur: string
+  tarih: string
+  kontenjan: number
+  tabanPuan: number | null
+  notlar: string
+  updated: string
+}
+
+export const POSTINGS: Posting[] = [
+  { id: 1, kurum: 'Sağlık Bakanlığı', sehir: 'Ankara / Merkez', donem: 'KPSS 2026/1', tur: 'Merkezi yerleştirme', tarih: '12 – 19 Kasım 2026', kontenjan: 42, tabanPuan: 86.42, notlar: 'Mülakatsız · ÖSYM merkezi yerleştirme', updated: '17 Kasım 2026' },
+  { id: 2, kurum: 'Adalet Bakanlığı', sehir: 'Ankara / Tüm iller', donem: 'KPSS 2026/1', tur: 'Sözleşmeli', tarih: '3 – 10 Kasım 2026', kontenjan: 28, tabanPuan: 84.16, notlar: 'Uygulamalı sınav ve sözlü mülakat', updated: '16 Kasım 2026' },
+  { id: 3, kurum: 'Gençlik ve Spor Bakanlığı', sehir: '81 il', donem: 'Açıktan Alım', tur: 'Sözleşmeli', tarih: '20 – 27 Ekim 2026', kontenjan: 16, tabanPuan: null, notlar: 'Sonuçlar kurum tarafından açıklanacak', updated: '14 Kasım 2026' },
+  { id: 4, kurum: 'Ankara Üniversitesi', sehir: 'Ankara / Çankaya', donem: 'Açıktan Alım', tur: 'Sözleşmeli', tarih: '8 – 15 Ekim 2026', kontenjan: 4, tabanPuan: 79.38, notlar: 'Mülakatsız · KPSS P93 puan sıralaması', updated: '10 Kasım 2026' },
+  { id: 5, kurum: 'İstanbul Büyükşehir Belediyesi', sehir: 'İstanbul / İBB', donem: 'Açıktan Alım', tur: 'Kurum sınavı', tarih: '22 – 29 Eylül 2026', kontenjan: 8, tabanPuan: null, notlar: 'Uygulamalı sınav yapılacaktır', updated: '8 Kasım 2026' },
+  { id: 6, kurum: 'Sosyal Güvenlik Kurumu', sehir: 'Ankara / Merkez', donem: 'KPSS 2026/2', tur: 'Merkezi yerleştirme', tarih: '1 – 8 Eylül 2026', kontenjan: 12, tabanPuan: 82.75, notlar: 'Mülakatsız · ÖSYM merkezi yerleştirme', updated: '5 Kasım 2026' },
+]
+
+const tabs = [
+  { id: 'all', label: 'Tümü' },
+  { id: 'announced', label: 'Sonucu Açıklananlar' },
+  { id: 'pending', label: 'Sonuç Bekleniyor' },
+]
+
+export default function Page() {
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState('all')
+  const [period, setPeriod] = useState('all')
+  const [dark, setDark] = useState(false)
+  const [expanded, setExpanded] = useState<number | null>(null)
+  const periods = Array.from(new Set(POSTINGS.map((posting) => posting.donem)))
+  const stats = useMemo(() => {
+    const scores = POSTINGS.flatMap((posting) => posting.tabanPuan === null ? [] : [posting.tabanPuan])
+    return { institutions: POSTINGS.length, positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0), lowest: Math.min(...scores) }
+  }, [])
+  const filtered = POSTINGS.filter((posting) => {
+    const matchesQuery = `${posting.kurum} ${posting.sehir}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
+    const matchesStatus = status === 'all' || (status === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
+    return matchesQuery && matchesStatus && (period === 'all' || posting.donem === period)
+  })
+
+  return (
+    <main className={dark ? 'app-shell dark-mode' : 'app-shell'}>
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
+      <header className="topbar">
+        <a className="brand" href="#top" aria-label="PuanPusula ana sayfa">
+          <span className="brand-mark"><GraduationCap size={19} strokeWidth={2.2} /></span>
+          <span>Puan<span className="brand-accent">Pusula</span></span>
+        </a>
+        <div className="topbar-right">
+          <span className="live-indicator"><i /> 2026 yerleştirme takibi</span>
+          <span className="topbar-divider" />
+          <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Açık temaya geç' : 'Koyu temaya geç'}>
+            {dark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+        </div>
+      </header>
+
+      <section id="top" className="hero">
+        <div className="eyebrow"><span className="eyebrow-icon"><Building2 size={13} /></span> KPSS TERCİH REHBERİ <span className="eyebrow-code">3249</span></div>
+        <div className="hero-row">
+          <div>
+            <h1>Bilgisayar Programcılığı<br className="desktop-break" /> <span className="hero-muted">KPSS alım ve taban puan takibi</span></h1>
+            <p className="hero-description">Güncel ve geçmiş dönem kamu alım ilanları, kontenjan sayıları ve yerleştirme taban puanları.</p>
+          </div>
+          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>17 Kasım 2026</strong></div>
+        </div>
+
+        <div className="stats-grid">
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kurum / ilan</span><span className="stat-icon indigo"><Building2 size={17} /></span></div><div className="stat-value">{stats.institutions}<span className="stat-unit"> ilan</span></div><div className="stat-foot"><span className="trend-mark"><ArrowUpRight size={13} /></span> Takip edilen kurumlar</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kontenjan</span><span className="stat-icon blue"><Users size={17} /></span></div><div className="stat-value">{stats.positions}<span className="stat-unit"> kişi</span></div><div className="stat-foot">Tüm dönemlerdeki alımlar</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">En düşük taban puan</span><span className="stat-icon green"><ArrowUpRight size={17} /></span></div><div className="stat-value score-value">{stats.lowest.toFixed(2)}</div><div className="stat-foot"><span className="score-pip" /> Sonucu açıklanan ilanlar</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">Son güncelleme</span><span className="stat-icon amber"><Clock3 size={17} /></span></div><div className="stat-value date-value">17 Kasım</div><div className="stat-foot">2026 · Salı</div></article>
+        </div>
+      </section>
+
+      <section className="list-section" aria-label="İlan listesi">
+        <div className="section-heading"><div><div className="section-kicker">FIRSATLARI KEŞFEDİN</div><h2>Kamu alım ilanları</h2></div><span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span></div>
+        <div className="filter-panel">
+          <div className="filter-topline"><div className="tabs" role="tablist" aria-label="Sonuç durumuna göre filtrele">{tabs.map((tab) => <button key={tab.id} role="tab" aria-selected={status === tab.id} className={`tab ${status === tab.id ? 'tab-active' : ''}`} onClick={() => setStatus(tab.id)}>{tab.label}{tab.id === 'pending' && <span className="tab-count">{POSTINGS.filter((p) => p.tabanPuan === null).length}</span>}</button>)}</div><div className="filter-caption"><SlidersHorizontal size={14} /> Filtrele</div></div>
+          <div className="filter-controls"><label className="search-box"><Search size={16} /><span className="sr-only">Kurum veya şehir ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Kurum veya şehir ara..." /><kbd>⌘ K</kbd>{query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Aramayı temizle"><X size={13} /></button>}</label><label className="period-select"><CalendarDays size={15} /><span className="sr-only">Alım dönemi</span><select value={period} onChange={(event) => setPeriod(event.target.value)}><option value="all">Tüm alım dönemleri</option>{periods.map((item) => <option key={item} value={item}>{item}</option>)}</select><ChevronDown size={14} /></label></div>
+        </div>
+
+        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => <tr key={posting.id} className={expanded === posting.id ? 'row-expanded' : ''}><td><div className="institution-cell"><span className="institution-logo">{posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>)}</tbody></table>
+          {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button onClick={() => { setQuery(''); setPeriod('all'); setStatus('all') }}>Filtreleri temizle</button></div>}
+        </div>
+        {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.notlar} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
+        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 17 Kasım 2026</span></div>
+      </section>
+
+      <footer className="footer"><div className="footer-brand"><span className="footer-mark"><GraduationCap size={16} /></span><span>Puan<span className="brand-accent">Pusula</span></span><span className="footer-copy">· 3249 nitelik kodu</span></div><p>Bilgilendirme amaçlıdır. Resmî sonuçlar için ÖSYM ve ilgili kurum duyurularını kontrol ediniz.</p><a href="#top">Başa dön <ArrowUpRight size={13} /></a></footer>
+    </main>
+  )
+}
