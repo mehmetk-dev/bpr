@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
-import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, X } from 'lucide-react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X } from 'lucide-react'
+import BranchRankingDialog from '@/components/branch-ranking-dialog'
 
 type Posting = {
   id: number
@@ -98,6 +99,7 @@ export default function Page() {
   const [period, setPeriod] = useState('all')
   const [dark, setDark] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
+  const [branchRanksOpen, setBranchRanksOpen] = useState(false)
   const periods = Array.from(new Set(POSTINGS.map((posting) => posting.donem)))
   const stats = useMemo(() => {
     const scores = POSTINGS.flatMap((posting) => posting.tabanPuan === null ? [] : [posting.tabanPuan])
@@ -126,6 +128,7 @@ export default function Page() {
           </button>
         </div>
       </header>
+      <BranchRankingDialog open={branchRanksOpen} onClose={() => setBranchRanksOpen(false)} />
 
       <section id="top" className="hero">
         <div className="eyebrow"><span className="eyebrow-icon"><Building2 size={13} /></span> KPSS TERCİH REHBERİ <span className="eyebrow-code">3249</span></div>
@@ -133,6 +136,11 @@ export default function Page() {
           <div>
             <h1>Bilgisayar Programcılığı<br className="desktop-break" /> <span className="hero-muted">KPSS alım ve taban puan takibi</span></h1>
             <p className="hero-description">Bu sayfa, 2026 KPSS sınavından sonra yayımlanan kamu alım ilanlarını, kontenjanları ve taban puanlarını takip eder.</p>
+            <button className="rank-launch-button" type="button" onClick={() => setBranchRanksOpen(true)} aria-haspopup="dialog">
+              <TrendingUp size={16} />
+              <span>Branş sıralamasını incele</span>
+              <ArrowUpRight size={14} />
+            </button>
           </div>
           <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>27 Kasım 2026</strong></div>
         </div>
