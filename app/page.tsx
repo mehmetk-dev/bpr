@@ -11,6 +11,8 @@ type Posting = {
   donem: string
   tur: string
   tarih: string
+  dateStart: string
+  dateEnd: string
   kontenjan: number
   tabanPuan: number | null
   notlar: string
@@ -28,6 +30,8 @@ const GIB_COMPUTER_POSTING: Posting = {
   donem: 'Açıktan Alım',
   tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
   tarih: '2 – 9 Aralık 2026',
+  dateStart: '2026-12-02',
+  dateEnd: '2026-12-09',
   kontenjan: GIB_COMPUTER_LOCATIONS.length,
   tabanPuan: null,
   notlar: 'Bilgisayar ön lisans mezuniyeti · Sözlü sınav',
@@ -43,6 +47,8 @@ export const POSTINGS: Posting[] = [
     donem: 'Açıktan Alım',
     tur: '4/B Sözleşmeli Tekniker · T02',
     tarih: '6 – 20 Kasım 2026',
+    dateStart: '2026-11-06',
+    dateEnd: '2026-11-20',
     kontenjan: 4,
     tabanPuan: null,
     notlar: 'Örgün lisans öğrencisi olmamalı · Askerlik şartı · Sözlü sınav · Evraklar şahsen teslim edilmeli',
@@ -56,6 +62,8 @@ export const POSTINGS: Posting[] = [
     donem: 'Açıktan Alım',
     tur: '4/B Sözleşmeli Programcı · Ön lisans',
     tarih: '11 – 25 Kasım 2026',
+    dateStart: '2026-11-11',
+    dateEnd: '2026-11-25',
     kontenjan: 4,
     tabanPuan: null,
     notlar: 'YDS en az D zorunlu (veya denk belge) · En az 2 programlama dili',
@@ -69,6 +77,8 @@ export const POSTINGS: Posting[] = [
     donem: 'KPSS 2026/2',
     tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
     tarih: '30 Kasım – 6 Aralık 2026',
+    dateStart: '2026-11-30',
+    dateEnd: '2026-12-06',
     kontenjan: 1,
     tabanPuan: null,
     notlar: 'Bilgisayar Programcılığı ön lisans · Sözlü sınav',
@@ -91,11 +101,21 @@ export default function Page() {
   const [dark, setDark] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
   const periods = Array.from(new Set(POSTINGS.map((posting) => posting.donem)))
+  const todayInTurkey = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Istanbul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+  const sortedPostings = useMemo(
+    () => [...POSTINGS].sort((a, b) => b.dateStart.localeCompare(a.dateStart)),
+    [],
+  )
   const stats = useMemo(() => {
     const scores = POSTINGS.flatMap((posting) => posting.tabanPuan === null ? [] : [posting.tabanPuan])
     return { institutions: POSTINGS.length, positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0), lowest: scores.length ? Math.min(...scores) : null }
   }, [])
-  const filtered = POSTINGS.filter((posting) => {
+  const filtered = sortedPostings.filter((posting) => {
     const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
     const matchesStatus = status === 'all' || (status === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
     return matchesQuery && matchesStatus && (period === 'all' || posting.donem === period)
@@ -144,7 +164,7 @@ export default function Page() {
           <div className="filter-controls"><label className="search-box"><Search size={16} /><span className="sr-only">Kurum veya şehir ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Kurum veya şehir ara..." /><kbd>⌘ K</kbd>{query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Aramayı temizle"><X size={13} /></button>}</label><label className="period-select"><CalendarDays size={15} /><span className="sr-only">Alım dönemi</span><select value={period} onChange={(event) => setPeriod(event.target.value)}><option value="all">Tüm alım dönemleri</option>{periods.map((item) => <option key={item} value={item}>{item}</option>)}</select><ChevronDown size={14} /></label></div>
         </div>
 
-        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => <tr key={posting.id} className={expanded === posting.id ? 'row-expanded' : ''}><td><div className="institution-cell"><span className="institution-logo">{posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>)}</tbody></table>
+        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => { const isExpired = posting.dateEnd < todayInTurkey; return <tr key={posting.id} className={`${expanded === posting.id ? 'row-expanded ' : ''}${isExpired ? 'row-expired' : ''}`}><td><div className="institution-cell"><span className="institution-logo">{posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} /><span className="date-copy">{posting.tarih}{isExpired && <small className="expired-label">Süresi doldu</small>}</span></span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>})}</tbody></table>
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button onClick={() => { setQuery(''); setPeriod('all'); setStatus('all') }}>Filtreleri temizle</button></div>}
         </div>
         {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.detay} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
