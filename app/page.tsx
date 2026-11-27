@@ -1,12 +1,15 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Image from 'next/image'
 import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, X } from 'lucide-react'
 
 type Posting = {
   id: number
   kurum: string
   sehir: string
+  logo?: string
+  logoVariant?: 'wordmark'
   aramaMetni?: string
   donem: string
   tur: string
@@ -24,6 +27,7 @@ const GIB_COMPUTER_POSTING: Posting = {
   id: 5,
   kurum: 'Gelir İdaresi Başkanlığı',
   sehir: 'Ankara merkez + 7 il',
+  logo: '/institution-logos/gib.svg',
   aramaMetni: GIB_COMPUTER_LOCATIONS.join(' '),
   donem: 'Açıktan Alım',
   tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
@@ -40,6 +44,8 @@ export const POSTINGS: Posting[] = [
     id: 1,
     kurum: 'Marmara Üniversitesi',
     sehir: 'İstanbul / Göztepe Yerleşkesi',
+    logo: '/institution-logos/marmara-universitesi.png',
+    logoVariant: 'wordmark',
     donem: 'Açıktan Alım',
     tur: '4/B Sözleşmeli Tekniker · T02',
     tarih: '6 – 20 Kasım 2026',
@@ -53,6 +59,7 @@ export const POSTINGS: Posting[] = [
     id: 3,
     kurum: 'Sayıştay Başkanlığı',
     sehir: 'Başkanlık · e-Devlet başvurusu',
+    logo: '/institution-logos/sayistay.png',
     donem: 'Açıktan Alım',
     tur: '4/B Sözleşmeli Programcı · Ön lisans',
     tarih: '11 – 25 Kasım 2026',
@@ -66,6 +73,7 @@ export const POSTINGS: Posting[] = [
     id: 4,
     kurum: 'Adli Tıp Kurumu Başkanlığı',
     sehir: 'Antalya Adli Tıp Grup Başkanlığı',
+    logo: '/institution-logos/adli-tip-kurumu.png',
     donem: 'KPSS 2026/2',
     tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
     tarih: '30 Kasım – 6 Aralık 2026',
@@ -144,7 +152,7 @@ export default function Page() {
           <div className="filter-controls"><label className="search-box"><Search size={16} /><span className="sr-only">Kurum veya şehir ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Kurum veya şehir ara..." /><kbd>⌘ K</kbd>{query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Aramayı temizle"><X size={13} /></button>}</label><label className="period-select"><CalendarDays size={15} /><span className="sr-only">Alım dönemi</span><select value={period} onChange={(event) => setPeriod(event.target.value)}><option value="all">Tüm alım dönemleri</option>{periods.map((item) => <option key={item} value={item}>{item}</option>)}</select><ChevronDown size={14} /></label></div>
         </div>
 
-        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => <tr key={posting.id} className={expanded === posting.id ? 'row-expanded' : ''}><td><div className="institution-cell"><span className="institution-logo">{posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>)}</tbody></table>
+        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => <tr key={posting.id} className={expanded === posting.id ? 'row-expanded' : ''}><td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>)}</tbody></table>
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button onClick={() => { setQuery(''); setPeriod('all'); setStatus('all') }}>Filtreleri temizle</button></div>}
         </div>
         {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.detay} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
