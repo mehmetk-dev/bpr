@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X } from 'lucide-react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square } from 'lucide-react'
 import BranchRankingDialog from '@/components/branch-ranking-dialog'
+import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
 
 type Posting = {
   id: number
@@ -15,10 +16,14 @@ type Posting = {
   donem: string
   tur: string
   tarih: string
+  dateStart: string
+  dateEnd: string
   kontenjan: number
   tabanPuan: number | null
   notlar: string
   detay: string
+  sartlar: string[]
+  basvuruUrl: string
   updated: string
 }
 
@@ -33,10 +38,18 @@ const GIB_COMPUTER_POSTING: Posting = {
   donem: 'Açıktan Alım',
   tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
   tarih: '2 – 9 Aralık 2026',
+  dateStart: '2026-12-02',
+  dateEnd: '2026-12-09',
   kontenjan: GIB_COMPUTER_LOCATIONS.length,
   tabanPuan: null,
   notlar: 'Bilgisayar ön lisans mezuniyeti · Sözlü sınav',
   detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun olmak gerekir. Başvurular 2–9 Aralık 2026 tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
+  sartlar: [
+    'İlgili bilgisayar ön lisans programlarından mezuniyet',
+    'Kariyer Kapısı üzerinden elektronik başvuru (en fazla 5 il tercihi)',
+    'Kontenjanın 3 katı aday için Ankara sözlü sınavı (23 Aralık 2026)',
+  ],
+  basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
   updated: '27 Kasım 2026',
 }
 
@@ -50,10 +63,20 @@ export const POSTINGS: Posting[] = [
     donem: 'Açıktan Alım',
     tur: '4/B Sözleşmeli Tekniker · T02',
     tarih: '6 – 20 Kasım 2026',
+    dateStart: '2026-11-06',
+    dateEnd: '2026-11-20',
     kontenjan: 4,
     tabanPuan: null,
     notlar: 'Örgün lisans öğrencisi olmamalı · Askerlik şartı · Sözlü sınav · Evraklar şahsen teslim edilmeli',
     detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir; örgün lisans öğrencisi olan adaylar kabul edilmez. Erkek adaylar için askerlik şartı: askerlikle ilişiği bulunmamak (tamamlanmış veya muaf olmak). Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav tarihi 17 Aralık 2026; taban puan ve sonuç henüz açıklanmadı.',
+    sartlar: [
+      'Bilgisayar Programcılığı / ilgili ön lisans mezuniyeti',
+      'Son başvuru tarihinde 30 yaşını doldurmamış olmak',
+      'Örgün lisans öğrencisi olmamak',
+      'Erkek adaylar için askerlikle ilişiği bulunmamak',
+      'Kariyer Kapısı başvurusu + Göztepe Personel Daire Bşk. şahsen evrak teslimi',
+    ],
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
     updated: '17 Kasım 2026',
   },
   {
@@ -64,10 +87,19 @@ export const POSTINGS: Posting[] = [
     donem: 'Açıktan Alım',
     tur: '4/B Sözleşmeli Programcı · Ön lisans',
     tarih: '11 – 25 Kasım 2026',
+    dateStart: '2026-11-11',
+    dateEnd: '2026-11-25',
     kontenjan: 4,
     tabanPuan: null,
     notlar: 'YDS en az D zorunlu (veya denk belge) · En az 2 programlama dili',
     detay: 'Ön lisans mezunları için 4 sözleşmeli programcı pozisyonu. Bilgisayar Programcılığı ile ilgili ön lisans programlarından mezuniyet ve İngilizce YDS’den en az D düzeyi (veya denkliği kabul edilen uluslararası geçerli belge) zorunludur. En az iki programlama dilini bildiğini belgelemek gerekir; bunlardan biri güncel olmalıdır. Başvurular 11–25 Kasım 2026 tarihleri arasında yalnızca e-Devlet Kariyer Kapısı üzerinden alınır. Sözlü sınava, şartları sağlayan adaylar arasından kontenjanın 10 katı çağrılacaktır. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
+    sartlar: [
+      'Bilgisayar Programcılığı / ilgili ön lisans mezuniyeti',
+      'İngilizce YDS en az D düzeyi (veya denk belge)',
+      'En az 2 programlama dilini belgelemek (1 tanesi güncel)',
+      'Yalnızca e-Devlet Kariyer Kapısı üzerinden başvuru',
+    ],
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
     updated: '17 Kasım 2026',
   },
   {
@@ -78,10 +110,18 @@ export const POSTINGS: Posting[] = [
     donem: 'KPSS 2026/2',
     tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
     tarih: '30 Kasım – 6 Aralık 2026',
+    dateStart: '2026-11-30',
+    dateEnd: '2026-12-06',
     kontenjan: 1,
     tabanPuan: null,
     notlar: 'Bilgisayar Programcılığı ön lisans · Sözlü sınav',
     detay: 'Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı ve ilanda belirtilen ilişkili ön lisans programlarından mezuniyet şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Sözlü sınav Adli Tıp Kurumu İstanbul merkez binasında yapılacak; tarih daha sonra ilan edilecek. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
+    sartlar: [
+      'Bilgisayar Programcılığı / ilişkili ön lisans mezuniyeti',
+      'Yalnızca e-Devlet Kariyer Kapısı üzerinden başvuru (tek pozisyon)',
+      'İstanbul merkez binasında sözlü sınav',
+    ],
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
     updated: '20 Kasım 2026',
   },
   GIB_COMPUTER_POSTING,
@@ -93,22 +133,144 @@ const tabs = [
   { id: 'pending', label: 'Sonuç Bekleniyor' },
 ]
 
+type PostingDateStatus = 'active' | 'upcoming' | 'expired'
+type DateFilter = 'all' | PostingDateStatus
+
+const CHECKLIST_STORAGE_KEY = 'puanpusula:checklist'
+
+const DATE_STATUS_ORDER: Record<PostingDateStatus, number> = {
+  active: 0,
+  upcoming: 1,
+  expired: 2,
+}
+
+function getTodayInTurkey() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Istanbul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+function diffDaysIso(fromIso: string, toIso: string) {
+  const fromUtc = Date.parse(`${fromIso}T00:00:00Z`)
+  const toUtc = Date.parse(`${toIso}T00:00:00Z`)
+  return Math.round((toUtc - fromUtc) / 86_400_000)
+}
+
+function getPostingDateStatus(posting: Posting, today: string): PostingDateStatus {
+  if (posting.dateEnd < today) return 'expired'
+  if (posting.dateStart > today) return 'upcoming'
+  return 'active'
+}
+
+function getPostingStatusMeta(posting: Posting, today: string) {
+  const status = getPostingDateStatus(posting, today)
+  if (status === 'active') {
+    const remaining = diffDaysIso(today, posting.dateEnd)
+    return {
+      status,
+      rowClass: 'row-active',
+      labelClass: 'status-label-active',
+      label: remaining === 0 ? 'Başvurular açık · Bugün son gün' : `Başvurular açık · Son ${remaining} gün`,
+    }
+  }
+  if (status === 'upcoming') {
+    const untilStart = diffDaysIso(today, posting.dateStart)
+    return {
+      status,
+      rowClass: 'row-upcoming',
+      labelClass: 'status-label-upcoming',
+      label: untilStart === 1 ? 'Yarın başlıyor' : `${untilStart} gün sonra başlıyor`,
+    }
+  }
+  const daysAgo = diffDaysIso(posting.dateEnd, today)
+  return {
+    status,
+    rowClass: 'row-expired',
+    labelClass: 'expired-label',
+    label: daysAgo === 1 ? 'Dün sona erdi' : `Süresi geçti · ${daysAgo} gün önce`,
+  }
+}
+
 export default function Page() {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('all')
+  const [dateFilter, setDateFilter] = useState<DateFilter>('all')
   const [period, setPeriod] = useState('all')
   const [dark, setDark] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
+  const [todayInTurkey, setTodayInTurkey] = useState(getTodayInTurkey)
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
+  const searchInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(CHECKLIST_STORAGE_KEY)
+      if (raw) setCheckedItems(JSON.parse(raw) as Record<string, boolean>)
+    } catch {
+      // Ignore invalid localStorage payloads
+    }
+  }, [])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setTodayInTurkey(getTodayInTurkey())
+    }, 60_000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        searchInputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  function toggleChecklistItem(postingId: number, index: number) {
+    const key = `${postingId}-${index}`
+    setCheckedItems((prev) => {
+      const next = { ...prev, [key]: !prev[key] }
+      try {
+        window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(next))
+      } catch {
+        // Ignore storage errors
+      }
+      return next
+    })
+  }
+
   const periods = Array.from(new Set(POSTINGS.map((posting) => posting.donem)))
+  const sortedPostings = useMemo(
+    () =>
+      [...POSTINGS].sort((a, b) => {
+        const aOrder = DATE_STATUS_ORDER[getPostingDateStatus(a, todayInTurkey)]
+        const bOrder = DATE_STATUS_ORDER[getPostingDateStatus(b, todayInTurkey)]
+        if (aOrder !== bOrder) return aOrder - bOrder
+        return b.dateStart.localeCompare(a.dateStart)
+      }),
+    [todayInTurkey],
+  )
   const stats = useMemo(() => {
     const scores = POSTINGS.flatMap((posting) => posting.tabanPuan === null ? [] : [posting.tabanPuan])
-    return { institutions: POSTINGS.length, positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0), lowest: scores.length ? Math.min(...scores) : null }
+    return {
+      institutions: POSTINGS.length,
+      positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0),
+      lowest: scores.length ? Math.min(...scores) : null,
+    }
   }, [])
-  const filtered = POSTINGS.filter((posting) => {
+
+  const filtered = sortedPostings.filter((posting) => {
     const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
     const matchesStatus = status === 'all' || (status === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
-    return matchesQuery && matchesStatus && (period === 'all' || posting.donem === period)
+    const matchesDateStatus = dateFilter === 'all' || getPostingDateStatus(posting, todayInTurkey) === dateFilter
+    return matchesQuery && matchesStatus && matchesDateStatus && (period === 'all' || posting.donem === period)
   })
 
   return (
@@ -136,11 +298,14 @@ export default function Page() {
           <div>
             <h1>Bilgisayar Programcılığı<br className="desktop-break" /> <span className="hero-muted">KPSS alım ve taban puan takibi</span></h1>
             <p className="hero-description">Bu sayfa, 2026 KPSS sınavından sonra yayımlanan kamu alım ilanlarını, kontenjanları ve taban puanlarını takip eder.</p>
-            <button className="rank-launch-button" type="button" onClick={() => setBranchRanksOpen(true)} aria-haspopup="dialog">
-              <TrendingUp size={16} />
-              <span>Branş sıralamasını incele</span>
-              <ArrowUpRight size={14} />
-            </button>
+            <div className="hero-actions">
+              <button className="rank-launch-button" type="button" onClick={() => setBranchRanksOpen(true)} aria-haspopup="dialog">
+                <TrendingUp size={16} />
+                <span>Branş sıralamasını incele</span>
+                <span className="rank-launch-count">{BRANCH_RANKING_SAMPLES.length} kayıt</span>
+                <ArrowUpRight size={14} />
+              </button>
+            </div>
           </div>
           <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>27 Kasım 2026</strong></div>
         </div>
@@ -157,13 +322,129 @@ export default function Page() {
         <div className="section-heading"><div><div className="section-kicker">FIRSATLARI KEŞFEDİN</div><h2>Kamu alım ilanları</h2></div><span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span></div>
         <div className="filter-panel">
           <div className="filter-topline"><div className="tabs" role="tablist" aria-label="Sonuç durumuna göre filtrele">{tabs.map((tab) => <button key={tab.id} role="tab" aria-selected={status === tab.id} className={`tab ${status === tab.id ? 'tab-active' : ''}`} onClick={() => setStatus(tab.id)}>{tab.label}{tab.id === 'pending' && <span className="tab-count">{POSTINGS.filter((p) => p.tabanPuan === null).length}</span>}</button>)}</div><div className="filter-caption"><SlidersHorizontal size={14} /> Filtrele</div></div>
-          <div className="filter-controls"><label className="search-box"><Search size={16} /><span className="sr-only">Kurum veya şehir ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Kurum veya şehir ara..." /><kbd>⌘ K</kbd>{query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Aramayı temizle"><X size={13} /></button>}</label><label className="period-select"><CalendarDays size={15} /><span className="sr-only">Alım dönemi</span><select value={period} onChange={(event) => setPeriod(event.target.value)}><option value="all">Tüm alım dönemleri</option>{periods.map((item) => <option key={item} value={item}>{item}</option>)}</select><ChevronDown size={14} /></label></div>
+          <div className="filter-controls">
+            <label className="search-box">
+              <Search size={16} />
+              <span className="sr-only">Kurum veya şehir ara</span>
+              <input ref={searchInputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Kurum veya şehir ara..." />
+              <kbd>⌘ K</kbd>
+              {query && <button type="button" className="clear-search" onClick={() => setQuery('')} aria-label="Aramayı temizle"><X size={13} /></button>}
+            </label>
+            <label className="period-select">
+              <Clock3 size={15} />
+              <span className="sr-only">Başvuru durumu</span>
+              <select value={dateFilter} onChange={(event) => setDateFilter(event.target.value as DateFilter)}>
+                <option value="all">Tüm başvuru durumları</option>
+                <option value="active">Başvurular açık</option>
+                <option value="upcoming">Yakında başlıyor</option>
+                <option value="expired">Süresi geçti</option>
+              </select>
+              <ChevronDown size={14} />
+            </label>
+            <label className="period-select">
+              <CalendarDays size={15} />
+              <span className="sr-only">Alım dönemi</span>
+              <select value={period} onChange={(event) => setPeriod(event.target.value)}>
+                <option value="all">Tüm alım dönemleri</option>
+                {periods.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select>
+              <ChevronDown size={14} />
+            </label>
+          </div>
         </div>
 
-        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => <tr key={posting.id} className={expanded === posting.id ? 'row-expanded' : ''}><td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td><td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td><td><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span></td><td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td><td>{posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}</td><td><span className="note-text">{posting.notlar}</span></td><td><button className="row-toggle" onClick={() => setExpanded(expanded === posting.id ? null : posting.id)} aria-label={`${posting.kurum} ayrıntıları`} aria-expanded={expanded === posting.id}><ChevronRight size={16} /></button></td></tr>)}</tbody></table>
-          {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button onClick={() => { setQuery(''); setPeriod('all'); setStatus('all') }}>Filtreleri temizle</button></div>}
+        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => {
+          const isExpanded = expanded === posting.id
+          const statusMeta = getPostingStatusMeta(posting, todayInTurkey)
+          const doneCount = posting.sartlar.filter((_, idx) => Boolean(checkedItems[`${posting.id}-${idx}`])).length
+          return (
+            <Fragment key={posting.id}>
+              <tr
+                className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${statusMeta.rowClass}`}
+                onClick={() => setExpanded(isExpanded ? null : posting.id)}
+              >
+                <td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td>
+                <td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td>
+                <td><div className="date-copy"><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span><span className={statusMeta.labelClass}>{statusMeta.label}</span></div></td>
+                <td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td>
+                <td>
+                  <div className="score-cell-wrap">
+                    <span className="mobile-cell-label">Taban puan</span>
+                    {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
+                  </div>
+                </td>
+                <td><span className="note-text">{posting.notlar}</span></td>
+                <td>
+                  <button
+                    type="button"
+                    className="row-toggle"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      setExpanded(isExpanded ? null : posting.id)
+                    }}
+                    aria-label={`${posting.kurum} ayrıntıları`}
+                    aria-expanded={isExpanded}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </td>
+              </tr>
+              {isExpanded && (
+                <tr className="detail-table-row">
+                  <td colSpan={7}>
+                    <div className="detail-row">
+                      <span className="detail-icon"><Check size={15} /></span>
+                      <div className="detail-body">
+                        <div className="detail-head">
+                          <strong>{posting.kurum} hakkında</strong>
+                          <a
+                            className="detail-apply-link"
+                            href={posting.basvuruUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <span>Kariyer Kapısı&apos;na git</span>
+                            <ExternalLink size={12} />
+                          </a>
+                        </div>
+                        <p>{posting.detay} · Son güncelleme: {posting.updated}</p>
+                        <div className="detail-checklist" onClick={(event) => event.stopPropagation()}>
+                          <div className="detail-checklist-header">
+                            <span>Şart &amp; Evrak Kontrol Listesi</span>
+                            <span>{doneCount}/{posting.sartlar.length} hazır</span>
+                          </div>
+                          <div className="detail-checklist-items">
+                            {posting.sartlar.map((item, idx) => {
+                              const isChecked = Boolean(checkedItems[`${posting.id}-${idx}`])
+                              return (
+                                <button
+                                  key={item}
+                                  type="button"
+                                  className={`checklist-item ${isChecked ? 'checklist-item-done' : ''}`}
+                                  onClick={() => toggleChecklistItem(posting.id, idx)}
+                                  aria-pressed={isChecked}
+                                >
+                                  {isChecked ? <CheckSquare size={14} /> : <Square size={14} />}
+                                  <span>{item}</span>
+                                </button>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" onClick={() => setExpanded(null)} aria-label="Detayı kapat">
+                        <X size={15} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              )}
+            </Fragment>
+          )
+        })}</tbody></table>
+          {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button type="button" onClick={() => { setQuery(''); setPeriod('all'); setStatus('all'); setDateFilter('all') }}>Filtreleri temizle</button></div>}
         </div>
-        {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.detay} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
         <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 27 Kasım 2026</span></div>
       </section>
 

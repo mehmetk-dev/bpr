@@ -27,6 +27,7 @@ export const BRANCH_RANKING_SAMPLES: BranchRankingSample[] = [
   { score: 89.65, rank: 368 },
   { score: 88.69, rank: 484 },
   { score: 88.5, rank: 509 },
+  { score: 88.36, rank: 532 },
   { score: 88, rank: 555 },
   { score: 87.5, rank: 653 },
   { score: 87.44, rank: 672 },
