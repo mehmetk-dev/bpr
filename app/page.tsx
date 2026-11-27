@@ -111,7 +111,7 @@ export default function Page() {
           <span>Puan<span className="brand-accent">Pusula</span></span>
         </a>
         <div className="topbar-right">
-          <span className="live-indicator"><i /> 2026 yerleştirme takibi</span>
+          <span className="live-indicator"><i /> 2026 KPSS sonrası ilan takibi</span>
           <span className="topbar-divider" />
           <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Açık temaya geç' : 'Koyu temaya geç'}>
             {dark ? <Sun size={17} /> : <Moon size={17} />}
@@ -124,7 +124,7 @@ export default function Page() {
         <div className="hero-row">
           <div>
             <h1>Bilgisayar Programcılığı<br className="desktop-break" /> <span className="hero-muted">KPSS alım ve taban puan takibi</span></h1>
-            <p className="hero-description">Güncel ve geçmiş dönem kamu alım ilanları, kontenjan sayıları ve yerleştirme taban puanları.</p>
+            <p className="hero-description">Bu sayfa, 2026 KPSS sınavından sonra yayımlanan kamu alım ilanlarını, kontenjanları ve taban puanlarını takip eder.</p>
           </div>
           <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>27 Kasım 2026</strong></div>
         </div>
