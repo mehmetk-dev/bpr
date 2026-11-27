@@ -76,7 +76,7 @@ export const POSTINGS: Posting[] = [
       'Erkek adaylar için askerlikle ilişiği bulunmamak',
       'Kariyer Kapısı başvurusu + Göztepe Personel Daire Bşk. şahsen evrak teslimi',
     ],
-    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
+    basvuruUrl: 'https://pdb.marmara.edu.tr/notice/universitemiz-sozlesmeli-personel-alimi-1',
     updated: '17 Kasım 2026',
   },
   {
@@ -404,7 +404,7 @@ export default function Page() {
                             rel="noopener noreferrer"
                             onClick={(event) => event.stopPropagation()}
                           >
-                            <span>Kariyer Kapısı&apos;na git</span>
+                            <span>Resmî ilana git</span>
                             <ExternalLink size={12} />
                           </a>
                         </div>
