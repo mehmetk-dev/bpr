@@ -49,7 +49,7 @@ const GIB_COMPUTER_POSTING: Posting = {
     'Kariyer Kapısı üzerinden elektronik başvuru (en fazla 5 il tercihi)',
     'Kontenjanın 3 katı aday için Ankara sözlü sınavı (23 Aralık 2026)',
   ],
-  basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
+  basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505',
   updated: '27 Kasım 2026',
 }
 
@@ -99,7 +99,7 @@ export const POSTINGS: Posting[] = [
       'En az 2 programlama dilini belgelemek (1 tanesi güncel)',
       'Yalnızca e-Devlet Kariyer Kapısı üzerinden başvuru',
     ],
-    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
+    basvuruUrl: 'https://www.sayistay.gov.tr/duyuru/818-sozlesmeli-cozumleyici-ve-sozlesmeli-prog',
     updated: '17 Kasım 2026',
   },
   {
@@ -121,7 +121,7 @@ export const POSTINGS: Posting[] = [
       'Yalnızca e-Devlet Kariyer Kapısı üzerinden başvuru (tek pozisyon)',
       'İstanbul merkez binasında sözlü sınav',
     ],
-    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e',
     updated: '20 Kasım 2026',
   },
   GIB_COMPUTER_POSTING,
