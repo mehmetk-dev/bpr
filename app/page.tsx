@@ -7,6 +7,7 @@ type Posting = {
   id: number
   kurum: string
   sehir: string
+  aramaMetni?: string
   donem: string
   tur: string
   tarih: string
@@ -15,6 +16,23 @@ type Posting = {
   notlar: string
   detay: string
   updated: string
+}
+
+const GIB_COMPUTER_LOCATIONS = ['Ankara Merkez', 'Ağrı', 'İstanbul', 'Kırşehir', 'Konya', 'Ordu', 'Sinop', 'Van']
+
+const GIB_COMPUTER_POSTING: Posting = {
+  id: 5,
+  kurum: 'Gelir İdaresi Başkanlığı',
+  sehir: 'Ankara merkez + 7 il',
+  aramaMetni: GIB_COMPUTER_LOCATIONS.join(' '),
+  donem: 'Açıktan Alım',
+  tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
+  tarih: '2 – 9 Aralık 2026',
+  kontenjan: GIB_COMPUTER_LOCATIONS.length,
+  tabanPuan: null,
+  notlar: 'Bilgisayar ön lisans mezuniyeti · Sözlü sınav',
+  detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun olmak gerekir. Başvurular 2–9 Aralık 2026 tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
+  updated: '27 Kasım 2026',
 }
 
 export const POSTINGS: Posting[] = [
@@ -57,6 +75,7 @@ export const POSTINGS: Posting[] = [
     detay: 'Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı ve ilanda belirtilen ilişkili ön lisans programlarından mezuniyet şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Sözlü sınav Adli Tıp Kurumu İstanbul merkez binasında yapılacak; tarih daha sonra ilan edilecek. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
     updated: '20 Kasım 2026',
   },
+  GIB_COMPUTER_POSTING,
 ]
 
 const tabs = [
@@ -77,7 +96,7 @@ export default function Page() {
     return { institutions: POSTINGS.length, positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0), lowest: scores.length ? Math.min(...scores) : null }
   }, [])
   const filtered = POSTINGS.filter((posting) => {
-    const matchesQuery = `${posting.kurum} ${posting.sehir}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
+    const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
     const matchesStatus = status === 'all' || (status === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
     return matchesQuery && matchesStatus && (period === 'all' || posting.donem === period)
   })
@@ -107,14 +126,14 @@ export default function Page() {
             <h1>Bilgisayar Programcılığı<br className="desktop-break" /> <span className="hero-muted">KPSS alım ve taban puan takibi</span></h1>
             <p className="hero-description">Güncel ve geçmiş dönem kamu alım ilanları, kontenjan sayıları ve yerleştirme taban puanları.</p>
           </div>
-          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>20 Kasım 2026</strong></div>
+          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>27 Kasım 2026</strong></div>
         </div>
 
         <div className="stats-grid">
           <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kurum / ilan</span><span className="stat-icon indigo"><Building2 size={17} /></span></div><div className="stat-value">{stats.institutions}<span className="stat-unit"> ilan</span></div><div className="stat-foot"><span className="trend-mark"><ArrowUpRight size={13} /></span> Takip edilen kurumlar</div></article>
           <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kontenjan</span><span className="stat-icon blue"><Users size={17} /></span></div><div className="stat-value">{stats.positions}<span className="stat-unit"> kişi</span></div><div className="stat-foot">Tüm dönemlerdeki alımlar</div></article>
           <article className="stat-card"><div className="stat-top"><span className="stat-label">En düşük taban puan</span><span className="stat-icon green"><ArrowUpRight size={17} /></span></div><div className="stat-value score-value">{stats.lowest === null ? '—' : stats.lowest.toFixed(2)}</div><div className="stat-foot"><span className="score-pip" /> {stats.lowest === null ? 'Henüz sonuç açıklanmadı' : 'Sonucu açıklanan ilanlar'}</div></article>
-          <article className="stat-card"><div className="stat-top"><span className="stat-label">Son güncelleme</span><span className="stat-icon amber"><Clock3 size={17} /></span></div><div className="stat-value date-value">20 Kasım</div><div className="stat-foot">2026 · Cuma</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">Son güncelleme</span><span className="stat-icon amber"><Clock3 size={17} /></span></div><div className="stat-value date-value">27 Kasım</div><div className="stat-foot">2026 · Cuma</div></article>
         </div>
       </section>
 
@@ -129,7 +148,7 @@ export default function Page() {
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button onClick={() => { setQuery(''); setPeriod('all'); setStatus('all') }}>Filtreleri temizle</button></div>}
         </div>
         {filtered.map((posting) => expanded === posting.id && <div key={`detail-${posting.id}`} className="detail-row"><span className="detail-icon"><Check size={15} /></span><div><strong>{posting.kurum} hakkında</strong><span>{posting.detay} · Son güncelleme: {posting.updated}</span></div><button onClick={() => setExpanded(null)} aria-label="Detayı kapat"><X size={15} /></button></div>)}
-        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 20 Kasım 2026</span></div>
+        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 27 Kasım 2026</span></div>
       </section>
 
       <footer className="footer"><div className="footer-brand"><span className="footer-mark"><GraduationCap size={16} /></span><span>Puan<span className="brand-accent">Pusula</span></span><span className="footer-copy">· 3249 nitelik kodu</span></div><p>Bilgilendirme amaçlıdır. Resmî sonuçlar için ÖSYM ve ilgili kurum duyurularını kontrol ediniz.</p><a href="#top">Başa dön <ArrowUpRight size={13} /></a></footer>
