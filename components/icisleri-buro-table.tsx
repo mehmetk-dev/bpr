@@ -163,6 +163,14 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
   const onlySelected = activeTab === 'selected'
   const activeSheet: IcisleriTeskilat = activeTab === 'İlçe' ? 'İlçe' : 'Valilik'
 
+  function openPostingPdf(title: string, url: string) {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      return
+    }
+    setPdfPreview({ title, url })
+  }
+
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(PREF_STORAGE_KEY)
@@ -448,7 +456,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                               aria-label={`${posting.kurum} resmî PDF ilanı`}
                               onClick={(e) => {
                                 e.stopPropagation()
-                                setPdfPreview({ title: posting.kurum, url: posting.pdfUrl! })
+                                openPostingPdf(posting.kurum, posting.pdfUrl!)
                               }}
                             >
                               <FileDown size={14} />
@@ -509,7 +517,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                                       className="detail-apply-link detail-pdf-btn"
                                       onClick={(e) => {
                                         e.stopPropagation()
-                                        setPdfPreview({ title: posting.kurum, url: posting.pdfUrl! })
+                                        openPostingPdf(posting.kurum, posting.pdfUrl!)
                                       }}
                                     >
                                       <FileDown size={12} />
@@ -598,7 +606,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
             <button
               type="button"
               className="detail-apply-link detail-pdf-btn"
-              onClick={() => setPdfPreview({ title: 'T.C. İçişleri Bakanlığı', url: '/ilan-pdfleri/icisleri-2026-4b.pdf' })}
+              onClick={() => openPostingPdf('T.C. İçişleri Bakanlığı', '/ilan-pdfleri/icisleri-2026-4b.pdf')}
             >
               <FileDown size={12} />
               <span>Resmî PDF İlanı</span>

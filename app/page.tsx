@@ -246,6 +246,14 @@ export default function Page() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
+  function openPostingPdf(title: string, url: string) {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      return
+    }
+    setPdfPreview({ title, url })
+  }
+
   function toggleChecklistItem(postingId: number, index: number) {
     const key = `${postingId}-${index}`
     setCheckedItems((prev) => {
@@ -442,7 +450,7 @@ export default function Page() {
                         aria-label={`${posting.kurum} resmî PDF ilanı`}
                         onClick={(event) => {
                           event.stopPropagation()
-                          setPdfPreview({ title: posting.kurum, url: posting.pdfUrl! })
+                          openPostingPdf(posting.kurum, posting.pdfUrl!)
                         }}
                       >
                         <FileDown size={14} />
@@ -493,7 +501,7 @@ export default function Page() {
                                 className="detail-apply-link detail-pdf-btn"
                                 onClick={(event) => {
                                   event.stopPropagation()
-                                  setPdfPreview({ title: posting.kurum, url: posting.pdfUrl! })
+                                  openPostingPdf(posting.kurum, posting.pdfUrl!)
                                 }}
                               >
                                 <FileDown size={12} />

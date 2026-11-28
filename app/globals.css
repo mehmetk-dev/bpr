@@ -26,6 +26,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 .app-shell { min-height: 100vh; position: relative; overflow: hidden; padding: 0 6.25%; color: #192333; background: radial-gradient(ellipse at 88% 4%, rgba(230,234,255,.34), transparent 32%), #fafbfc; transition: background .25s ease, color .25s ease; }
@@ -482,7 +483,7 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .detail-pdf-btn { background: #14745e; color: #fff; border-color: #14745e; }
 .detail-pdf-btn:hover { background: #105f4d; border-color: #105f4d; }
 .dark-mode .detail-pdf-btn { background: #1d6b52; color: #fff; border-color: #4d9f82; }
-.pdf-preview-dialog { position: fixed; inset: 0; margin: auto; width: min(920px, calc(100vw - 28px)); height: min(88dvh, 820px); max-width: none; max-height: none; padding: 0; overflow: hidden; border: 1px solid #d9e6de; border-radius: 18px; background: #f8fbf9; color: #17352d; box-shadow: 0 28px 110px rgba(13,39,28,.35); }
+.pdf-preview-dialog { position: fixed; inset: 0; margin: auto; width: min(920px, calc(100vw - 28px)); height: min(88dvh, 820px); max-width: none; max-height: none; padding: 0; overflow: hidden; overscroll-behavior: contain; border: 1px solid #d9e6de; border-radius: 18px; background: #f8fbf9; color: #17352d; box-shadow: 0 28px 110px rgba(13,39,28,.35); }
 .pdf-preview-dialog::backdrop { background: rgba(10,24,19,.58); backdrop-filter: blur(5px); }
 .pdf-dialog-shell { display: flex; flex-direction: column; height: 100%; }
 .pdf-dialog-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #e1ebe4; background: #fff; }
@@ -582,7 +583,7 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .rank-search-bar input::placeholder { color: #8da096; }
 .dark-mode .rank-search-bar { border-color: #34473d; background: #15201c; color: #9aafa4; }
 .dark-mode .rank-search-bar input { color: #e1ebe5; }
-.branch-rank-dialog { position: fixed; inset: 0; margin: auto; width: min(740px, calc(100vw - 32px)); max-width: none; max-height: 88dvh; padding: 0; overflow: hidden; border: 1px solid #d9e6de; border-radius: 22px; color: #1b372f; background: #f7fbf8; box-shadow: 0 28px 110px rgba(13,39,28,.32); }
+.branch-rank-dialog { position: fixed; inset: 0; margin: auto; width: min(740px, calc(100vw - 32px)); max-width: none; max-height: 88dvh; padding: 0; overflow: hidden; overscroll-behavior: contain; border: 1px solid #d9e6de; border-radius: 22px; color: #1b372f; background: #f7fbf8; box-shadow: 0 28px 110px rgba(13,39,28,.32); }
 .branch-rank-dialog::backdrop { background: rgba(10,24,19,.56); backdrop-filter: blur(6px); }
 .rank-dialog-content { overflow: hidden; }
 .rank-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 24px 26px 20px; border-bottom: 1px solid #e3ece6; background: linear-gradient(135deg,#ecf6f0,#fff 72%); }
