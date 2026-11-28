@@ -26,7 +26,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
-body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 .app-shell { min-height: 100vh; position: relative; overflow: hidden; padding: 0 6.25%; color: #192333; background: radial-gradient(ellipse at 88% 4%, rgba(230,234,255,.34), transparent 32%), #fafbfc; transition: background .25s ease, color .25s ease; }
@@ -586,14 +586,14 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .dark-mode .rank-search-bar input { color: #e1ebe5; }
 .branch-rank-dialog { position: fixed; inset: 0; margin: auto; width: min(740px, calc(100vw - 32px)); max-width: none; max-height: 88dvh; padding: 0; overflow: hidden; overscroll-behavior: contain; border: 1px solid #d9e6de; border-radius: 22px; color: #1b372f; background: #f7fbf8; box-shadow: 0 28px 110px rgba(13,39,28,.32); }
 .branch-rank-dialog::backdrop { background: rgba(10,24,19,.56); backdrop-filter: blur(6px); }
-.rank-dialog-content { overflow: hidden; }
-.rank-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 24px 26px 20px; border-bottom: 1px solid #e3ece6; background: linear-gradient(135deg,#ecf6f0,#fff 72%); }
+.rank-dialog-content { display: flex; flex-direction: column; max-height: 88dvh; overflow: hidden; }
+.rank-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 24px 26px 20px; border-bottom: 1px solid #e3ece6; background: linear-gradient(135deg,#ecf6f0,#fff 72%); flex: 0 0 auto; }
 .rank-dialog-kicker { color: #14745e; font-size: 10px; font-weight: 750; letter-spacing: 1.25px; text-transform: uppercase; }
 .rank-dialog-header h2 { margin: 7px 0 5px; color: #1c392f; font-size: 25px; letter-spacing: -.7px; }
 .rank-dialog-header p { max-width: 520px; margin: 0; color: #71847b; font-size: 12px; line-height: 1.55; }
-.rank-dialog-close { display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border: 1px solid #dce8e0; border-radius: 10px; color: #587267; background: #fff; transition: background .15s ease, color .15s ease; }
+.rank-dialog-close { display: grid; flex: 0 0 auto; place-items: center; width: 38px; height: 38px; border: 1px solid #dce8e0; border-radius: 10px; color: #587267; background: #fff; transition: background .15s ease, color .15s ease; }
 .rank-dialog-close:hover { color: #14745e; background: #eff7f2; }
-.rank-dialog-scroll { max-height: calc(88dvh - 132px); overflow-y: auto; padding: 18px 24px 22px; }
+.rank-dialog-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 24px 22px; }
 .rank-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
 .rank-summary-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #e1ebe4; border-radius: 13px; background: #fff; }
 .rank-summary-card-highlight { border-color: #bfe0cd; background: linear-gradient(145deg,#eff8f2,#ffffff); }
@@ -681,10 +681,12 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 @media (max-width: 600px) {
   .rank-launch-button { width: 100%; justify-content: center; margin-top: 14px; padding: 11px 13px; font-size: 12px; }
   .branch-rank-dialog { width: calc(100vw - 16px); max-height: 92dvh; border-radius: 18px; }
-  .rank-dialog-header { padding: 18px 16px 15px; }
+  .rank-dialog-content { max-height: 92dvh; }
+  .rank-dialog-header { padding: 16px 16px 14px; }
   .rank-dialog-header h2 { font-size: 21px; }
   .rank-dialog-header p { max-width: none; font-size: 11px; }
-  .rank-dialog-scroll { max-height: calc(92dvh - 116px); padding: 14px 14px 18px; }
+  .rank-dialog-close { width: 42px; height: 42px; }
+  .rank-dialog-scroll { padding: 14px 14px 18px; }
   .rank-summary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .rank-summary-card { padding: 10px 12px; }
   .rank-summary-card:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
