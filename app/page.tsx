@@ -2,8 +2,10 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square } from 'lucide-react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown } from 'lucide-react'
 import BranchRankingDialog from '@/components/branch-ranking-dialog'
+import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-table'
+import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
 
 type Posting = {
@@ -24,6 +26,7 @@ type Posting = {
   detay: string
   sartlar: string[]
   basvuruUrl: string
+  pdfUrl?: string
   updated: string
 }
 
@@ -42,14 +45,17 @@ const GIB_COMPUTER_POSTING: Posting = {
   dateEnd: '2026-12-09',
   kontenjan: GIB_COMPUTER_LOCATIONS.length,
   tabanPuan: null,
-  notlar: 'Bilgisayar ön lisans mezuniyeti · Sözlü sınav',
-  detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun olmak gerekir. Başvurular 2–9 Aralık 2026 tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
+  notlar: 'KPSSP93 ≥ 70 · 35 yaş altı · En fazla 5 il tercihi · Sözlü sınav',
+  detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun, 01.01.1991 ve sonrası doğumlu (35 yaşını doldurmamış) adaylar 2026 KPSSP93 ≥ 70 puanıyla başvurabilir. Başvurular 2–9 Aralık 2026 (saat 17.00) tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
   sartlar: [
     'İlgili bilgisayar ön lisans programlarından mezuniyet',
+    '2026 KPSS P93 en az 70 puan',
+    '01.01.1991 ve sonrası doğumlu olmak (35 yaş altı)',
     'Kariyer Kapısı üzerinden elektronik başvuru (en fazla 5 il tercihi)',
     'Kontenjanın 3 katı aday için Ankara sözlü sınavı (23 Aralık 2026)',
   ],
   basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505',
+  pdfUrl: '/ilan-pdfleri/gib-2026.pdf',
   updated: '27 Kasım 2026',
 }
 
@@ -77,6 +83,7 @@ export const POSTINGS: Posting[] = [
       'Kariyer Kapısı başvurusu + Göztepe Personel Daire Bşk. şahsen evrak teslimi',
     ],
     basvuruUrl: 'https://pdb.marmara.edu.tr/notice/universitemiz-sozlesmeli-personel-alimi-1',
+    pdfUrl: '/ilan-pdfleri/marmara-2026.pdf',
     updated: '17 Kasım 2026',
   },
   {
@@ -100,6 +107,7 @@ export const POSTINGS: Posting[] = [
       'Yalnızca e-Devlet Kariyer Kapısı üzerinden başvuru',
     ],
     basvuruUrl: 'https://www.sayistay.gov.tr/duyuru/818-sozlesmeli-cozumleyici-ve-sozlesmeli-prog',
+    pdfUrl: '/ilan-pdfleri/sayistay-2026.pdf',
     updated: '17 Kasım 2026',
   },
   {
@@ -114,14 +122,16 @@ export const POSTINGS: Posting[] = [
     dateEnd: '2026-12-06',
     kontenjan: 1,
     tabanPuan: null,
-    notlar: 'Bilgisayar Programcılığı ön lisans · Sözlü sınav',
-    detay: 'Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı ve ilanda belirtilen ilişkili ön lisans programlarından mezuniyet şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Sözlü sınav Adli Tıp Kurumu İstanbul merkez binasında yapılacak; tarih daha sonra ilan edilecek. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
+    notlar: 'KPSSP93 ≥ 70 · Bilgisayar Programcılığı ön lisans · Sözlü sınav (3 katı)',
+    detay: 'Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı, Bilgisayar Programcılığı (İnternet), Bilgisayar Programlama, Bilgisayar Teknolojisi ve Programlama veya Web Teknolojileri ve Programlama ön lisans programlarından mezuniyet ve 2026 KPSS P93 en az 70 puan şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Kontenjanın 3 katı aday İstanbul merkez binasında yapılacak sözlü sınava çağrılır.',
     sartlar: [
       'Bilgisayar Programcılığı / ilişkili ön lisans mezuniyeti',
+      '2026 KPSS P93 en az 70 puan',
       'Yalnızca e-Devlet Kariyer Kapısı üzerinden başvuru (tek pozisyon)',
-      'İstanbul merkez binasında sözlü sınav',
+      'İstanbul merkez binasında sözlü sınav (3 katı aday)',
     ],
     basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e',
+    pdfUrl: '/ilan-pdfleri/adli-tip-2026-2.pdf',
     updated: '20 Kasım 2026',
   },
   GIB_COMPUTER_POSTING,
@@ -201,7 +211,10 @@ export default function Page() {
   const [period, setPeriod] = useState('all')
   const [dark, setDark] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
+  const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
+  const [activeWorkspace, setActiveWorkspace] = useState<'postings' | 'icisleri'>('postings')
   const [todayInTurkey, setTodayInTurkey] = useState(getTodayInTurkey)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -258,13 +271,17 @@ export default function Page() {
     [todayInTurkey],
   )
   const stats = useMemo(() => {
-    const scores = POSTINGS.flatMap((posting) => posting.tabanPuan === null ? [] : [posting.tabanPuan])
+    const activeList = activeWorkspace === 'icisleri' ? BURO_POSTINGS : POSTINGS
+    const scores = activeList.flatMap((posting) => (posting.tabanPuan === null ? [] : [posting.tabanPuan]))
     return {
-      institutions: POSTINGS.length,
-      positions: POSTINGS.reduce((sum, posting) => sum + posting.kontenjan, 0),
+      institutions: activeList.length,
+      positions: activeList.reduce((sum, posting) => sum + posting.kontenjan, 0),
       lowest: scores.length ? Math.min(...scores) : null,
+      updatedLabel: activeWorkspace === 'icisleri' ? '28 Kasım' : '27 Kasım',
+      updatedDay: activeWorkspace === 'icisleri' ? '2026 · Cumartesi' : '2026 · Cuma',
+      scopeLabel: activeWorkspace === 'icisleri' ? 'Büro personeli alımları' : '3249 alan alımları',
     }
-  }, [])
+  }, [activeWorkspace])
 
   const filtered = sortedPostings.filter((posting) => {
     const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
@@ -312,17 +329,58 @@ export default function Page() {
 
         <div className="stats-grid">
           <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kurum / ilan</span><span className="stat-icon indigo"><Building2 size={17} /></span></div><div className="stat-value">{stats.institutions}<span className="stat-unit"> ilan</span></div><div className="stat-foot"><span className="trend-mark"><ArrowUpRight size={13} /></span> Takip edilen kurumlar</div></article>
-          <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kontenjan</span><span className="stat-icon blue"><Users size={17} /></span></div><div className="stat-value">{stats.positions}<span className="stat-unit"> kişi</span></div><div className="stat-foot">Tüm dönemlerdeki alımlar</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">Toplam kontenjan</span><span className="stat-icon blue"><Users size={17} /></span></div><div className="stat-value">{stats.positions}<span className="stat-unit"> kişi</span></div><div className="stat-foot">{stats.scopeLabel}</div></article>
           <article className="stat-card"><div className="stat-top"><span className="stat-label">En düşük taban puan</span><span className="stat-icon green"><ArrowUpRight size={17} /></span></div><div className="stat-value score-value">{stats.lowest === null ? '—' : stats.lowest.toFixed(2)}</div><div className="stat-foot"><span className="score-pip" /> {stats.lowest === null ? 'Henüz sonuç açıklanmadı' : 'Sonucu açıklanan ilanlar'}</div></article>
-          <article className="stat-card"><div className="stat-top"><span className="stat-label">Son güncelleme</span><span className="stat-icon amber"><Clock3 size={17} /></span></div><div className="stat-value date-value">27 Kasım</div><div className="stat-foot">2026 · Cuma</div></article>
+          <article className="stat-card"><div className="stat-top"><span className="stat-label">Son güncelleme</span><span className="stat-icon amber"><Clock3 size={17} /></span></div><div className="stat-value date-value">{stats.updatedLabel}</div><div className="stat-foot">{stats.updatedDay}</div></article>
         </div>
       </section>
 
-      <section className="list-section" aria-label="İlan listesi">
-        <div className="section-heading"><div><div className="section-kicker">FIRSATLARI KEŞFEDİN</div><h2>Kamu alım ilanları</h2></div><span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span></div>
+      <div className="workspace-tabs-bar" role="tablist" aria-label="Görünüm seçimi">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeWorkspace === 'postings'}
+          className={`workspace-tab ${activeWorkspace === 'postings' ? 'workspace-tab-active' : ''}`}
+          onClick={() => setActiveWorkspace('postings')}
+        >
+          <Building2 size={14} />
+          <span>3249 Tekniker &amp; Programcı</span>
+          <span className="workspace-tab-badge">{POSTINGS.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeWorkspace === 'icisleri'}
+          className={`workspace-tab ${activeWorkspace === 'icisleri' ? 'workspace-tab-active' : ''}`}
+          onClick={() => setActiveWorkspace('icisleri')}
+        >
+          <FileSpreadsheet size={14} />
+          <span>Büro Personeli İlanları</span>
+          <span className="workspace-tab-badge">{BURO_POSTINGS.length}</span>
+        </button>
+      </div>
+
+      {activeWorkspace === 'icisleri' ? (
+        <IcisleriBuroTable todayInTurkey={todayInTurkey} />
+      ) : (
+        <section className="list-section" aria-label="3249 Tekniker ve Programcı ilan listesi">
+        <div className="section-heading"><div><div className="section-kicker">3249 NİTELİK KODU · ALAN İLANLARI</div><h2>Tekniker &amp; Programcı İlanları</h2></div><span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span></div>
         <div className="filter-panel">
-          <div className="filter-topline"><div className="tabs" role="tablist" aria-label="Sonuç durumuna göre filtrele">{tabs.map((tab) => <button key={tab.id} role="tab" aria-selected={status === tab.id} className={`tab ${status === tab.id ? 'tab-active' : ''}`} onClick={() => setStatus(tab.id)}>{tab.label}{tab.id === 'pending' && <span className="tab-count">{POSTINGS.filter((p) => p.tabanPuan === null).length}</span>}</button>)}</div><div className="filter-caption"><SlidersHorizontal size={14} /> Filtrele</div></div>
-          <div className="filter-controls">
+          <div className="filter-topline">
+            <div className="tabs" role="tablist" aria-label="Sonuç durumuna göre filtrele">{tabs.map((tab) => <button key={tab.id} role="tab" aria-selected={status === tab.id} className={`tab ${status === tab.id ? 'tab-active' : ''}`} onClick={() => setStatus(tab.id)}>{tab.label}{tab.id === 'pending' && <span className="tab-count">{POSTINGS.filter((p) => p.tabanPuan === null).length}</span>}</button>)}</div>
+            <div className="filter-caption"><SlidersHorizontal size={14} /> Filtrele</div>
+            <button
+              type="button"
+              className={`mobile-filter-toggle ${mobileFiltersOpen || query || dateFilter !== 'all' || period !== 'all' ? 'mobile-filter-toggle-active' : ''}`}
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              aria-expanded={mobileFiltersOpen}
+              aria-label="Arama ve filtreleri aç veya kapat"
+            >
+              <SlidersHorizontal size={14} />
+              {(query || dateFilter !== 'all' || period !== 'all') && <span className="mobile-filter-dot" />}
+            </button>
+          </div>
+          <div className={`filter-controls ${mobileFiltersOpen ? 'filter-controls-open' : ''}`}>
             <label className="search-box">
               <Search size={16} />
               <span className="sr-only">Kurum veya şehir ara</span>
@@ -353,7 +411,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => {
+        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th>İLAN PDF</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => {
           const isExpanded = expanded === posting.id
           const statusMeta = getPostingStatusMeta(posting, todayInTurkey)
           const doneCount = posting.sartlar.filter((_, idx) => Boolean(checkedItems[`${posting.id}-${idx}`])).length
@@ -375,6 +433,37 @@ export default function Page() {
                 </td>
                 <td><span className="note-text">{posting.notlar}</span></td>
                 <td>
+                  <div className="pdf-cell-actions">
+                    {posting.pdfUrl && (
+                      <button
+                        type="button"
+                        className="table-icon-btn table-icon-pdf"
+                        title="Resmî İlan PDF'ini aç / indir"
+                        aria-label={`${posting.kurum} resmî PDF ilanı`}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          setPdfPreview({ title: posting.kurum, url: posting.pdfUrl! })
+                        }}
+                      >
+                        <FileDown size={14} />
+                        <span className="table-icon-label">PDF Aç</span>
+                      </button>
+                    )}
+                    <a
+                      className="table-icon-btn"
+                      href={posting.basvuruUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Resmî duyuru sayfasına git"
+                      aria-label={`${posting.kurum} resmî duyuru sayfası`}
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <ExternalLink size={13} />
+                      <span className="table-icon-label">Duyuru Sayfası</span>
+                    </a>
+                  </div>
+                </td>
+                <td>
                   <button
                     type="button"
                     className="row-toggle"
@@ -391,22 +480,37 @@ export default function Page() {
               </tr>
               {isExpanded && (
                 <tr className="detail-table-row">
-                  <td colSpan={7}>
+                  <td colSpan={8}>
                     <div className="detail-row">
                       <span className="detail-icon"><Check size={15} /></span>
                       <div className="detail-body">
                         <div className="detail-head">
                           <strong>{posting.kurum} hakkında</strong>
-                          <a
-                            className="detail-apply-link"
-                            href={posting.basvuruUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(event) => event.stopPropagation()}
-                          >
-                            <span>Resmî ilana git</span>
-                            <ExternalLink size={12} />
-                          </a>
+                          <div className="detail-head-actions">
+                            {posting.pdfUrl && (
+                              <button
+                                type="button"
+                                className="detail-apply-link detail-pdf-btn"
+                                onClick={(event) => {
+                                  event.stopPropagation()
+                                  setPdfPreview({ title: posting.kurum, url: posting.pdfUrl! })
+                                }}
+                              >
+                                <FileDown size={12} />
+                                <span>Resmî PDF İlanı</span>
+                              </button>
+                            )}
+                            <a
+                              className="detail-apply-link"
+                              href={posting.basvuruUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              <span>Resmî ilana git</span>
+                              <ExternalLink size={12} />
+                            </a>
+                          </div>
                         </div>
                         <p>{posting.detay} · Son güncelleme: {posting.updated}</p>
                         <div className="detail-checklist" onClick={(event) => event.stopPropagation()}>
@@ -447,8 +551,15 @@ export default function Page() {
         </div>
         <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 27 Kasım 2026</span></div>
       </section>
+      )}
 
       <footer className="footer"><div className="footer-brand"><span className="footer-mark"><GraduationCap size={16} /></span><span>Puan<span className="brand-accent">Pusula</span></span><span className="footer-copy">· 3249 nitelik kodu</span></div><p>Bilgilendirme amaçlıdır. Resmî sonuçlar için ÖSYM ve ilgili kurum duyurularını kontrol ediniz.</p><a href="#top">Başa dön <ArrowUpRight size={13} /></a></footer>
+      <PdfPreviewDialog
+        open={Boolean(pdfPreview)}
+        title={pdfPreview?.title ?? ''}
+        pdfUrl={pdfPreview?.url ?? null}
+        onClose={() => setPdfPreview(null)}
+      />
     </main>
   )
 }
