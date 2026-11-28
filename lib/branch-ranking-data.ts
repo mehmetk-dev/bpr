@@ -3,6 +3,8 @@ export type BranchRankingSample = {
   rank: number
 }
 
+export type RankingYear = '2026' | '2024' | '2022'
+
 export const BRANCH_RANKING_SAMPLES: BranchRankingSample[] = [
   { score: 96.7, rank: 10 },
   { score: 96.67, rank: 13 },
@@ -42,3 +44,47 @@ export const BRANCH_RANKING_SAMPLES: BranchRankingSample[] = [
   { score: 80.81, rank: 3092 },
   { score: 78.89, rank: 4432 },
 ]
+
+export const BRANCH_RANKING_2024: BranchRankingSample[] = [
+  { score: 94.54, rank: 13 },
+  { score: 92.44, rank: 39 },
+  { score: 89.86, rank: 99 },
+  { score: 86.7, rank: 278 },
+  { score: 85.8, rank: 359 },
+  { score: 85.8, rank: 400 },
+  { score: 84.23, rank: 554 },
+  { score: 82.78, rank: 738 },
+  { score: 82.26, rank: 890 },
+  { score: 81, rank: 1116 },
+]
+
+export const BRANCH_RANKING_2022: BranchRankingSample[] = [
+  { score: 94, rank: 15 },
+  { score: 92.82, rank: 25 },
+  { score: 85.65, rank: 249 },
+  { score: 82.81, rank: 508 },
+  { score: 82.3, rank: 560 },
+]
+
+export const BRANCH_RANKING_2018_BENCHMARK: BranchRankingSample = {
+  score: 82.3,
+  rank: 350,
+}
+
+export const RANKING_DATASETS: Record<RankingYear, { label: string; samples: BranchRankingSample[]; note: string }> = {
+  '2026': {
+    label: '2026 KPSS',
+    samples: BRANCH_RANKING_SAMPLES,
+    note: '37 paylaşım · 78,89 – 96,70 puan aralığı (yüksek yoğunluk)',
+  },
+  '2024': {
+    label: '2024 KPSS',
+    samples: BRANCH_RANKING_2024,
+    note: '10 paylaşım · 81,00 – 94,54 puan aralığı (85,80’de 359 ve 400 bildirimleri ortalanır)',
+  },
+  '2022': {
+    label: '2022 KPSS',
+    samples: BRANCH_RANKING_2022,
+    note: '5 paylaşım · 82,30 – 94,00 puan aralığı (85,65–92,82 arası boşlukta üstel kestirim)',
+  },
+}

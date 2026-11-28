@@ -1,21 +1,26 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Award, Search, Sparkles, TrendingDown, Users, X } from 'lucide-react'
-import { BRANCH_RANKING_SAMPLES, type BranchRankingSample } from '@/lib/branch-ranking-data'
+import { Award, GitCompare, Info, Search, Sparkles, TrendingDown, Users, X } from 'lucide-react'
+import {
+  BRANCH_RANKING_2018_BENCHMARK,
+  RANKING_DATASETS,
+  type BranchRankingSample,
+  type RankingYear,
+} from '@/lib/branch-ranking-data'
 
-type RankEstimate =
-  | { kind: 'exact'; score: number; rank: number; slopePerPoint: number }
-  | {
-      kind: 'between'
-      score: number
-      estimatedRank: number
-      upper: BranchRankingSample
-      lower: BranchRankingSample
-      slopePerPoint: number
-    }
-  | { kind: 'above'; score: number; estimatedRank: number; boundary: BranchRankingSample; slopePerPoint: number }
-  | { kind: 'below'; score: number; estimatedRank: number; boundary: BranchRankingSample; slopePerPoint: number }
+type ConfidenceLevel = 'exact' | 'high' | 'medium' | 'low'
+
+type RankEstimate = {
+  score: number
+  estimatedRank: number
+  kind: 'exact' | 'between' | 'above' | 'below'
+  confidence: ConfidenceLevel
+  upper?: BranchRankingSample
+  lower?: BranchRankingSample
+  boundary?: BranchRankingSample
+  slopePerPoint: number
+}
 
 function formatScore(score: number) {
   return score.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -29,8 +34,8 @@ function parseSearchScore(raw: string): number | null {
 }
 
 /**
- * Merges duplicate scores by averaging their ranks and ensures strict
- * descending score order for stable linear interpolation.
+ * Merges duplicate scores by averaging their ranks and enforces strict
+ * descending score + non-decreasing rank monotonicity.
  */
 function buildMonotonicAnchors(samples: BranchRankingSample[]): BranchRankingSample[] {
   const grouped = new Map<number, number[]>()
@@ -40,43 +45,51 @@ function buildMonotonicAnchors(samples: BranchRankingSample[]): BranchRankingSam
     grouped.set(item.score, list)
   }
 
-  return Array.from(grouped.entries())
+  const sorted = Array.from(grouped.entries())
     .map(([score, ranks]) => ({
       score,
       rank: Math.round(ranks.reduce((sum, r) => sum + r, 0) / ranks.length),
     }))
     .sort((a, b) => b.score - a.score)
+
+  // Guarantee monotonic ranks so interpolation never inverts
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i].rank < sorted[i - 1].rank) {
+      sorted[i].rank = sorted[i - 1].rank
+    }
+  }
+  return sorted
 }
 
 /**
- * Fits an ordinary least squares (OLS) line `rank = m * score + b` on a local
- * window of anchor points to smooth single-sample noise while preserving
- * monotonicity within the bounding interval.
+ * Fits a local log-linear regression `ln(rank) = a * score + b` on an anchor window.
+ * Because KPSS branch rank grows approximately exponentially as score drops,
+ * log-linear extrapolation remains accurate across wide gaps and never predicts <= 0.
  */
-function fitLocalLinearRank(targetScore: number, anchors: BranchRankingSample[], centerIndex: number): { rank: number; slopePerPoint: number } {
-  const start = Math.max(0, centerIndex - 1)
-  const end = Math.min(anchors.length, centerIndex + 3)
-  const window = anchors.slice(start, end)
+function fitLocalLogLinear(targetScore: number, anchors: BranchRankingSample[], startIdx: number, count = 4) {
+  const start = Math.max(0, Math.min(anchors.length - 2, startIdx))
+  const window = anchors.slice(start, Math.min(anchors.length, start + count))
 
   const n = window.length
   const meanScore = window.reduce((s, p) => s + p.score, 0) / n
-  const meanRank = window.reduce((s, p) => s + p.rank, 0) / n
+  const meanLogRank = window.reduce((s, p) => s + Math.log(Math.max(1, p.rank)), 0) / n
 
-  let numerator = 0
-  let denominator = 0
+  let num = 0
+  let den = 0
   for (const p of window) {
     const dx = p.score - meanScore
-    numerator += dx * (p.rank - meanRank)
-    denominator += dx * dx
+    num += dx * (Math.log(Math.max(1, p.rank)) - meanLogRank)
+    den += dx * dx
   }
 
-  const slope = denominator > 0 ? numerator / denominator : 0
-  const intercept = meanRank - slope * meanScore
-  const predicted = slope * targetScore + intercept
+  const slopeLog = den > 0 ? num / den : -0.35
+  const interceptLog = meanLogRank - slopeLog * meanScore
+  const predicted = Math.exp(slopeLog * targetScore + interceptLog)
+  const slopePerPoint = Math.round(Math.abs(slopeLog) * predicted)
 
   return {
-    rank: Math.round(predicted),
-    slopePerPoint: Math.round(Math.abs(slope)),
+    rank: Math.max(1, Math.round(predicted)),
+    slopePerPoint,
   }
 }
 
@@ -84,19 +97,26 @@ function estimateRankForScore(targetScore: number, samples: BranchRankingSample[
   const anchors = buildMonotonicAnchors(samples)
   if (anchors.length < 2) return null
 
-  const exactIdx = anchors.findIndex((item) => Math.abs(item.score - targetScore) < 0.001)
+  const exactIdx = anchors.findIndex((item) => Math.abs(item.score - targetScore) < 0.005)
   if (exactIdx !== -1) {
-    const { slopePerPoint } = fitLocalLinearRank(targetScore, anchors, Math.max(0, exactIdx - 1))
-    return { kind: 'exact', score: targetScore, rank: anchors[exactIdx].rank, slopePerPoint }
+    const { slopePerPoint } = fitLocalLogLinear(targetScore, anchors, Math.max(0, exactIdx - 1))
+    return {
+      score: targetScore,
+      estimatedRank: anchors[exactIdx].rank,
+      kind: 'exact',
+      confidence: 'exact',
+      slopePerPoint,
+    }
   }
 
   const highest = anchors[0]
   if (targetScore > highest.score) {
-    const { rank, slopePerPoint } = fitLocalLinearRank(targetScore, anchors, 0)
+    const { rank, slopePerPoint } = fitLocalLogLinear(targetScore, anchors, 0)
     return {
-      kind: 'above',
       score: targetScore,
       estimatedRank: Math.max(1, Math.min(highest.rank, rank)),
+      kind: 'above',
+      confidence: targetScore - highest.score <= 1.5 ? 'medium' : 'low',
       boundary: highest,
       slopePerPoint,
     }
@@ -104,11 +124,12 @@ function estimateRankForScore(targetScore: number, samples: BranchRankingSample[
 
   const lowest = anchors[anchors.length - 1]
   if (targetScore < lowest.score) {
-    const { rank, slopePerPoint } = fitLocalLinearRank(targetScore, anchors, anchors.length - 2)
+    const { rank, slopePerPoint } = fitLocalLogLinear(targetScore, anchors, anchors.length - 3)
     return {
-      kind: 'below',
       score: targetScore,
       estimatedRank: Math.max(lowest.rank, rank),
+      kind: 'below',
+      confidence: lowest.score - targetScore <= 1.5 ? 'medium' : 'low',
       boundary: lowest,
       slopePerPoint,
     }
@@ -120,21 +141,36 @@ function estimateRankForScore(targetScore: number, samples: BranchRankingSample[
     if (upper.score >= targetScore && targetScore >= lower.score) {
       const span = upper.score - lower.score
       const t = span > 0 ? (upper.score - targetScore) / span : 0
-      const linearInterp = Math.round(upper.rank + t * (lower.rank - upper.rank))
-      const { slopePerPoint } = fitLocalLinearRank(targetScore, anchors, i)
-      const segmentSlope = span > 0 ? Math.round(Math.abs(lower.rank - upper.rank) / span) : slopePerPoint
+
+      // Use direct linear on tight intervals (<= 1.5 pts), log-linear on wider gaps
+      const estimatedRank =
+        span <= 1.5
+          ? Math.round(upper.rank + t * (lower.rank - upper.rank))
+          : Math.round(Math.exp(Math.log(upper.rank) + t * (Math.log(lower.rank) - Math.log(upper.rank))))
+
+      const segmentSlope = span > 0 ? Math.round(Math.abs(lower.rank - upper.rank) / span) : 0
+      const confidence: ConfidenceLevel = span <= 1.5 ? 'high' : span <= 4 ? 'medium' : 'low'
+
       return {
-        kind: 'between',
         score: targetScore,
-        estimatedRank: linearInterp,
+        estimatedRank,
+        kind: 'between',
+        confidence,
         upper,
         lower,
-        slopePerPoint: segmentSlope || slopePerPoint,
+        slopePerPoint: segmentSlope,
       }
     }
   }
 
   return null
+}
+
+const CONFIDENCE_LABEL: Record<ConfidenceLevel, string> = {
+  exact: 'Birebir kayıt',
+  high: 'Yüksek güven',
+  medium: 'Orta güven',
+  low: 'Geniş aralık kestirimi',
 }
 
 type BranchRankingDialogProps = {
@@ -144,6 +180,7 @@ type BranchRankingDialogProps = {
 
 export default function BranchRankingDialog({ open, onClose }: BranchRankingDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const [selectedYear, setSelectedYear] = useState<RankingYear>('2026')
   const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
@@ -153,16 +190,29 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
     if (!open && dialog.open) dialog.close()
   }, [open])
 
+  const activeDataset = RANKING_DATASETS[selectedYear]
+
   const records = useMemo(
-    () => [...BRANCH_RANKING_SAMPLES].sort((first, second) => first.rank - second.rank || second.score - first.score),
-    [],
+    () => [...activeDataset.samples].sort((first, second) => first.rank - second.rank || second.score - first.score),
+    [activeDataset],
   )
 
   const parsedScore = useMemo(() => parseSearchScore(searchTerm), [searchTerm])
-  const rankEstimate = useMemo(
-    () => (parsedScore !== null ? estimateRankForScore(parsedScore, BRANCH_RANKING_SAMPLES) : null),
-    [parsedScore],
-  )
+
+  const comparison = useMemo(() => {
+    if (parsedScore === null) return null
+    const est2026 = estimateRankForScore(parsedScore, RANKING_DATASETS['2026'].samples)
+    const est2024 = estimateRankForScore(parsedScore, RANKING_DATASETS['2024'].samples)
+    const est2022 = estimateRankForScore(parsedScore, RANKING_DATASETS['2022'].samples)
+    return {
+      score: parsedScore,
+      '2026': est2026,
+      '2024': est2024,
+      '2022': est2022,
+    }
+  }, [parsedScore])
+
+  const activeEstimate = comparison ? comparison[selectedYear] : null
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = searchTerm.trim().replace('.', ',')
@@ -180,6 +230,10 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
   const maxScore = topRecord?.score ?? 100
   const scoreSpread = Math.max(1, maxScore - minScore)
 
+  const benchmark2022 = estimateRankForScore(BRANCH_RANKING_2018_BENCHMARK.score, RANKING_DATASETS['2022'].samples)
+  const benchmark2024 = estimateRankForScore(BRANCH_RANKING_2018_BENCHMARK.score, RANKING_DATASETS['2024'].samples)
+  const benchmark2026 = estimateRankForScore(BRANCH_RANKING_2018_BENCHMARK.score, RANKING_DATASETS['2026'].samples)
+
   return (
     <dialog
       ref={dialogRef}
@@ -194,9 +248,9 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
       <div className="rank-dialog-content">
         <header className="rank-dialog-header">
           <div>
-            <span className="rank-dialog-kicker">KPSS · 3249 · ANONİM VERİ</span>
+            <span className="rank-dialog-kicker">KPSS · 3249 · ÇOK YILLI TAHMİN</span>
             <h2 id="branch-rank-title">Branş sıralaması</h2>
-            <p id="branch-rank-description">Grup paylaşımlarındaki isimler gizlenerek yalnızca anonim puan ve branş sırası eşleşmeleri listelenir.</p>
+            <p id="branch-rank-description">Bu veriler aday paylaşımlarından derlenen <strong>tahmini sıralamalardır</strong>; resmî ÖSYM verisi değildir. Puan yazarak 2026, 2024 ve 2022 kestirimlerini kıyaslayabilirsiniz.</p>
           </div>
           <button className="rank-dialog-close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Branş sıralaması penceresini kapat">
             <X size={18} />
@@ -204,21 +258,41 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
         </header>
 
         <div className="rank-dialog-scroll">
+          <div className="rank-estimate-disclaimer" role="note">
+            <Info size={14} />
+            <span>Buradaki sıralamalar kesin veya resmî ÖSYM sonucu değil; paylaşılan örnek puanlara göre yapılan yaklaşık tahminlerdir.</span>
+          </div>
+          <div className="rank-year-tabs" role="tablist" aria-label="KPSS Yılı Seçimi">
+            {(['2026', '2024', '2022'] as RankingYear[]).map((year) => (
+              <button
+                key={year}
+                type="button"
+                role="tab"
+                aria-selected={selectedYear === year}
+                className={`rank-year-tab ${selectedYear === year ? 'rank-year-tab-active' : ''}`}
+                onClick={() => setSelectedYear(year)}
+              >
+                <span>{year} KPSS</span>
+                <span className="rank-year-count">{RANKING_DATASETS[year].samples.length}</span>
+              </button>
+            ))}
+          </div>
+
           <div className="rank-summary-grid">
             <div className="rank-summary-card rank-summary-card-highlight">
-              <span className="rank-summary-label"><Award size={13} /> En yüksek örnek</span>
+              <span className="rank-summary-label"><Award size={13} /> {selectedYear} En yüksek</span>
               <strong>{topRecord ? formatScore(topRecord.score) : '—'}</strong>
               <span>{topRecord ? `${topRecord.rank.toLocaleString('tr-TR')}. sıra` : ''}</span>
             </div>
             <div className="rank-summary-card">
-              <span className="rank-summary-label"><TrendingDown size={13} /> En düşük örnek</span>
+              <span className="rank-summary-label"><TrendingDown size={13} /> {selectedYear} En düşük</span>
               <strong>{lowestRecord ? formatScore(lowestRecord.score) : '—'}</strong>
               <span>{lowestRecord ? `${lowestRecord.rank.toLocaleString('tr-TR')}. sıra` : ''}</span>
             </div>
             <div className="rank-summary-card">
-              <span className="rank-summary-label"><Users size={13} /> Toplam kayıt</span>
+              <span className="rank-summary-label"><Users size={13} /> Veri noktası</span>
               <strong>{records.length}</strong>
-              <span>Anonim paylaşım</span>
+              <span>{selectedYear} anonim kayıt</span>
             </div>
           </div>
 
@@ -228,7 +302,7 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
               type="text"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Puan yazıp tahmini sıra gör (örn. 89,10) veya sıra ara..."
+              placeholder="Puan yazıp 2022–2024–2026 karşılaştır (örn. 85,80 veya 89,86)"
               aria-label="Puan veya sıra ara"
             />
             {searchTerm && (
@@ -238,52 +312,77 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
             )}
           </div>
 
-          {rankEstimate && (
-            <div className="rank-estimate-banner" role="status">
-              <span className="rank-estimate-icon"><Sparkles size={15} /></span>
-              <div className="rank-estimate-copy">
-                {rankEstimate.kind === 'exact' && (
-                  <>
-                    <strong>{formatScore(rankEstimate.score)} puan → {rankEstimate.rank.toLocaleString('tr-TR')}. sıra</strong>
-                    <span>Anonim listede birebir eşleşen kayıt · Bu bölgede 1 puan ≈ {rankEstimate.slopePerPoint.toLocaleString('tr-TR')} sıra</span>
-                  </>
-                )}
-                {rankEstimate.kind === 'between' && (
-                  <>
-                    <strong>{formatScore(rankEstimate.score)} puan için doğrusal tahmin: ~{rankEstimate.estimatedRank.toLocaleString('tr-TR')}. sıra</strong>
-                    <span>
-                      {rankEstimate.upper.rank.toLocaleString('tr-TR')}. ({formatScore(rankEstimate.upper.score)}) –{' '}
-                      {rankEstimate.lower.rank.toLocaleString('tr-TR')}. ({formatScore(rankEstimate.lower.score)}) aralığı · 1 puan ≈ {rankEstimate.slopePerPoint.toLocaleString('tr-TR')} sıra
-                    </span>
-                  </>
-                )}
-                {rankEstimate.kind === 'above' && (
-                  <>
-                    <strong>{formatScore(rankEstimate.score)} puan için doğrusal tahmin: ~{rankEstimate.estimatedRank.toLocaleString('tr-TR')}. sıra</strong>
-                    <span>En yüksek örnekten ({formatScore(rankEstimate.boundary.score)}) yukarıda · 1 puan ≈ {rankEstimate.slopePerPoint.toLocaleString('tr-TR')} sıra</span>
-                  </>
-                )}
-                {rankEstimate.kind === 'below' && (
-                  <>
-                    <strong>{formatScore(rankEstimate.score)} puan için doğrusal tahmin: ~{rankEstimate.estimatedRank.toLocaleString('tr-TR')}. sıra</strong>
-                    <span>En düşük örnekten ({formatScore(rankEstimate.boundary.score)}) aşağıda · 1 puan ≈ {rankEstimate.slopePerPoint.toLocaleString('tr-TR')} sıra</span>
-                  </>
-                )}
+          {comparison ? (
+            <div className="rank-compare-panel" role="status">
+              <div className="rank-compare-head">
+                <span className="rank-estimate-icon"><GitCompare size={15} /></span>
+                <div>
+                  <strong>{formatScore(comparison.score)} puan için yıllar arası branş sırası kestirimi</strong>
+                  <span>Sık aralıklarda doğrusal, geniş aralıklarda log-doğrusal (üstel) KPSS eğrisi kullanılır.</span>
+                </div>
+              </div>
+              <div className="rank-compare-grid">
+                {(['2026', '2024', '2022'] as RankingYear[]).map((yr) => {
+                  const est = comparison[yr]
+                  const est24 = comparison['2024']
+                  const ratioVs24 =
+                    yr === '2026' && est && est24 && est24.estimatedRank > 0
+                      ? (est.estimatedRank / est24.estimatedRank).toFixed(1)
+                      : null
+                  const ratioVs22 =
+                    yr === '2026' && est && comparison['2022'] && comparison['2022'].estimatedRank > 0
+                      ? (est.estimatedRank / comparison['2022'].estimatedRank).toFixed(1)
+                      : null
+                  return (
+                    <div key={yr} className={`rank-compare-card ${yr === selectedYear ? 'rank-compare-card-active' : ''}`}>
+                      <div className="rank-compare-card-top">
+                        <span>{yr} KPSS</span>
+                        {est && <span className={`rank-conf-pill rank-conf-${est.confidence}`}>{CONFIDENCE_LABEL[est.confidence]}</span>}
+                      </div>
+                      <strong>{est ? `~${est.estimatedRank.toLocaleString('tr-TR')}. sıra` : '—'}</strong>
+                      {est?.kind === 'between' && est.upper && est.lower && (
+                        <small>{est.upper.rank}. ({formatScore(est.upper.score)}) – {est.lower.rank}. ({formatScore(est.lower.score)})</small>
+                      )}
+                      {est?.kind === 'exact' && <small>Birebir örnek · ~{est.slopePerPoint} sıra/puan</small>}
+                      {(est?.kind === 'above' || est?.kind === 'below') && est.boundary && (
+                        <small>Sınır dışı kestirim (ref: {formatScore(est.boundary.score)} → {est.boundary.rank}.)</small>
+                      )}
+                      {yr === '2026' && (ratioVs24 || ratioVs22) && (
+                        <span className="rank-compare-ratio">
+                          <Sparkles size={11} />
+                          {ratioVs24 ? `2024’e göre ~${ratioVs24}x` : ''}
+                          {ratioVs24 && ratioVs22 ? ' · ' : ''}
+                          {ratioVs22 ? `2022’ye göre ~${ratioVs22}x yığılma` : ''}
+                        </span>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="rank-benchmark-strip">
+              <span className="rank-benchmark-title">Örnek Yığılma Karşılaştırması ({formatScore(BRANCH_RANKING_2018_BENCHMARK.score)} puan):</span>
+              <div className="rank-benchmark-pills">
+                <span>2018: <strong>{BRANCH_RANKING_2018_BENCHMARK.rank}.</strong></span>
+                <span>2022: <strong>{benchmark2022?.estimatedRank.toLocaleString('tr-TR')}.</strong></span>
+                <span>2024: <strong>~{benchmark2024?.estimatedRank.toLocaleString('tr-TR')}.</strong></span>
+                <span>2026: <strong>~{benchmark2026?.estimatedRank.toLocaleString('tr-TR')}.</strong></span>
               </div>
             </div>
           )}
 
           <div className="rank-list-heading">
             <div>
-              <h3>Anonim puan listesi</h3>
-              <p>Branş sırasına göre en iyiden başlayarak</p>
+              <h3>{selectedYear} Anonim puan listesi</h3>
+              <p>{activeDataset.note}</p>
             </div>
             <span className="rank-list-count">{filteredRecords.length} kayıt</span>
           </div>
 
           <div className="rank-table-wrap">
             <table className="rank-table">
-              <caption className="sr-only">Anonim KPSS puanları ve branş sıralamaları</caption>
+              <caption className="sr-only">{selectedYear} Anonim KPSS puanları ve branş sıralamaları</caption>
               <thead>
                 <tr>
                   <th scope="col">Branş sırası</th>
@@ -296,12 +395,12 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
                   const widthPercent = Math.max(10, Math.min(100, Math.round(((record.score - minScore) / scoreSpread) * 100)))
                   const isTopThree = !searchTerm && index < 3
                   const isNeighbor =
-                    rankEstimate?.kind === 'between' &&
-                    (record.rank === rankEstimate.upper.rank || record.rank === rankEstimate.lower.rank)
-                  const isExact = rankEstimate?.kind === 'exact' && record.rank === rankEstimate.rank
+                    activeEstimate?.kind === 'between' &&
+                    (record.rank === activeEstimate.upper?.rank || record.rank === activeEstimate.lower?.rank)
+                  const isExact = activeEstimate?.kind === 'exact' && record.rank === activeEstimate.estimatedRank
                   return (
                     <tr
-                      key={`${record.score}-${record.rank}`}
+                      key={`${selectedYear}-${record.score}-${record.rank}`}
                       className={isExact ? 'rank-exact-row' : isNeighbor ? 'rank-neighbor-row' : undefined}
                     >
                       <td>
@@ -309,7 +408,6 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
                           <span className={`rank-position-badge ${isTopThree ? 'rank-position-top' : ''}`}>
                             #{record.rank.toLocaleString('tr-TR')}
                           </span>
-                          {isNeighbor && <span className="rank-neighbor-tag">Sınır</span>}
                         </div>
                       </td>
                       <td className="rank-score-num">{formatScore(record.score)}</td>
@@ -323,13 +421,12 @@ export default function BranchRankingDialog({ open, onClose }: BranchRankingDial
                 })}
                 {filteredRecords.length === 0 && (
                   <tr>
-                    <td colSpan={3} className="rank-empty-row">Bu arama veya puan aralığında kayıt bulunamadı.</td>
+                    <td colSpan={3} className="rank-empty-row">Bu arama için kayıt bulunamadı.</td>
                   </tr>
                 )}
               </tbody>
             </table>
           </div>
-          <p className="rank-data-note">Grup tarafından paylaşılan, tutarlı görünen puan-sıra eşleşmeleri gösteriliyor; resmî ÖSYM verisi değildir. 88,45 / 389 ve çelişkili 86 / 933 kayıtları listeye alınmadı.</p>
         </div>
       </div>
     </dialog>

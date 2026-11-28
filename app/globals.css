@@ -521,6 +521,53 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .dark-mode .checklist-item-done { color: #748c80; }
 .dark-mode .checklist-item-done svg { color: #75c8aa; }
 .rank-list-count { padding: 4px 10px; border: 1px solid #dce8e0; border-radius: 999px; background: #fff; color: #4b685c; font-size: 10px; font-weight: 680; }
+.rank-estimate-disclaimer { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; padding: 9px 12px; border: 1px solid #f0d7a7; border-radius: 11px; background: #fff9ec; color: #7a5216; font-size: 11px; font-weight: 550; line-height: 1.45; }
+.rank-estimate-disclaimer svg { flex: 0 0 auto; margin-top: 2px; color: #b5771c; }
+.dark-mode .rank-estimate-disclaimer { border-color: #5a4420; background: #261f12; color: #edd19b; }
+.dark-mode .rank-estimate-disclaimer svg { color: #e2b15a; }
+.rank-year-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.rank-year-tab { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border: 1px solid #dce7e0; border-radius: 11px; background: #fff; color: #4d695c; font-size: 12px; font-weight: 680; transition: all .15s ease; }
+.rank-year-tab:hover { border-color: #a9cfba; color: #14745e; }
+.rank-year-tab-active { border-color: #14745e; background: #14745e; color: #fff; box-shadow: 0 3px 10px rgba(20,116,94,.16); }
+.rank-year-tab-active:hover { color: #fff; }
+.rank-year-count { padding: 2px 7px; border-radius: 999px; background: #eaf5ee; color: #14745e; font-size: 10px; font-weight: 700; }
+.rank-year-tab-active .rank-year-count { background: rgba(255,255,255,.22); color: #fff; }
+.rank-compare-panel { margin-bottom: 14px; padding: 12px 14px; border: 1px solid #b5dec6; border-radius: 13px; background: linear-gradient(135deg,#ecf8f1,#f8fcf9); }
+.rank-compare-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.rank-compare-head > div > strong { display: block; font-size: 12px; color: #124d3b; }
+.rank-compare-head > div > span { display: block; font-size: 10px; color: #4c6f60; margin-top: 2px; }
+.rank-compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rank-compare-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 11px; border: 1px solid #d5e8dc; border-radius: 10px; background: #fff; }
+.rank-compare-card-active { border-color: #14745e; box-shadow: 0 2px 8px rgba(20,116,94,.1); }
+.rank-compare-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10px; font-weight: 700; color: #36594b; }
+.rank-compare-card strong { font-size: 16px; color: #17352d; font-variant-numeric: tabular-nums; }
+.rank-compare-card small { font-size: 9px; color: #677f73; line-height: 1.35; }
+.rank-compare-ratio { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 9.5px; font-weight: 680; color: #14745e; }
+.rank-conf-pill { padding: 2px 6px; border-radius: 999px; font-size: 8.5px; font-weight: 700; }
+.rank-conf-exact, .rank-conf-high { background: #dff5e9; color: #0f684e; }
+.rank-conf-medium { background: #fff5e3; color: #9c621b; }
+.rank-conf-low { background: #fde8e6; color: #9c2b23; }
+.rank-benchmark-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding: 9px 12px; border: 1px solid #e1ebe4; border-radius: 11px; background: #fff; font-size: 10.5px; color: #476457; }
+.rank-benchmark-title { font-weight: 680; color: #28483d; }
+.rank-benchmark-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rank-benchmark-pills span { padding: 3px 8px; border-radius: 999px; background: #f2f8f4; border: 1px solid #deebe3; font-variant-numeric: tabular-nums; }
+.rank-benchmark-pills strong { color: #14745e; }
+.dark-mode .rank-year-tab { border-color: #2b3b34; background: #192522; color: #9aafa4; }
+.dark-mode .rank-year-tab-active { border-color: #4d9f82; background: #1d6b52; color: #fff; }
+.dark-mode .rank-year-count { background: #20372e; color: #8bd2b8; }
+.dark-mode .rank-compare-panel { border-color: #345c4b; background: linear-gradient(135deg,#1b3329,#15251f); }
+.dark-mode .rank-compare-head strong { color: #b6ebd2; }
+.dark-mode .rank-compare-head span { color: #96b8a7; }
+.dark-mode .rank-compare-card { border-color: #2b3b34; background: #192522; }
+.dark-mode .rank-compare-card-active { border-color: #4d9f82; }
+.dark-mode .rank-compare-card-top { color: #b8ccc1; }
+.dark-mode .rank-compare-card strong { color: #e1ebe5; }
+.dark-mode .rank-compare-card small { color: #9aafa4; }
+.dark-mode .rank-compare-ratio { color: #8bd2b8; }
+.dark-mode .rank-benchmark-strip { border-color: #2b3b34; background: #192522; color: #9aafa4; }
+.dark-mode .rank-benchmark-title { color: #d6e6dd; }
+.dark-mode .rank-benchmark-pills span { background: #15201c; border-color: #2b3b34; }
+.dark-mode .rank-benchmark-pills strong { color: #8bd2b8; }
 .rank-estimate-banner { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; padding: 12px 14px; border: 1px solid #b5dec6; border-radius: 12px; background: linear-gradient(135deg,#ecf8f1,#f8fcf9); color: #164b3b; }
 .rank-estimate-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 8px; background: #d5efe0; color: #14745e; }
 .rank-estimate-copy { display: flex; flex-direction: column; gap: 3px; }
@@ -688,6 +735,8 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .rank-dialog-close { width: 42px; height: 42px; }
   .rank-dialog-scroll { padding: 14px 14px 18px; }
   .rank-summary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .rank-compare-grid { grid-template-columns: 1fr; }
+  .rank-year-tab { padding: 8px 6px; font-size: 11px; flex-direction: column; gap: 3px; }
   .rank-summary-card { padding: 10px 12px; }
   .rank-summary-card:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .rank-summary-card strong { font-size: 17px; }
