@@ -521,6 +521,9 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .dark-mode .checklist-item-done { color: #748c80; }
 .dark-mode .checklist-item-done svg { color: #75c8aa; }
 .rank-list-count { padding: 4px 10px; border: 1px solid #dce8e0; border-radius: 999px; background: #fff; color: #4b685c; font-size: 10px; font-weight: 680; }
+.note-list { margin: 0; padding-left: 14px; list-style: disc; display: flex; flex-direction: column; gap: 3px; font-size: 11px; line-height: 1.4; color: #4a665a; }
+.note-list li { margin: 0; }
+.dark-mode .note-list { color: #a8bfb2; }
 .rank-estimate-disclaimer { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; padding: 9px 12px; border: 1px solid #f0d7a7; border-radius: 11px; background: #fff9ec; color: #7a5216; font-size: 11px; font-weight: 550; line-height: 1.45; }
 .rank-estimate-disclaimer svg { flex: 0 0 auto; margin-top: 2px; color: #b5771c; }
 .dark-mode .rank-estimate-disclaimer { border-color: #5a4420; background: #261f12; color: #edd19b; }

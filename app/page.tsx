@@ -45,7 +45,7 @@ const GIB_COMPUTER_POSTING: Posting = {
   dateEnd: '2026-12-09',
   kontenjan: GIB_COMPUTER_LOCATIONS.length,
   tabanPuan: null,
-  notlar: 'KPSSP93 ≥ 70 · 35 yaş altı · En fazla 5 il tercihi · Sözlü sınav',
+  notlar: 'KPSSP93 ≥ 70 · 35 yaş altı · Sözlü sınav',
   detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun, 01.01.1991 ve sonrası doğumlu (35 yaşını doldurmamış) adaylar 2026 KPSSP93 ≥ 70 puanıyla başvurabilir. Başvurular 2–9 Aralık 2026 (saat 17.00) tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
   sartlar: [
     'İlgili bilgisayar ön lisans programlarından mezuniyet',
@@ -73,7 +73,7 @@ export const POSTINGS: Posting[] = [
     dateEnd: '2026-11-20',
     kontenjan: 4,
     tabanPuan: null,
-    notlar: 'Örgün lisans öğrencisi olmamalı · Askerlik şartı · Sözlü sınav · Evraklar şahsen teslim edilmeli',
+    notlar: 'Örgün lisans yok · Askerlik şartı · Sözlü sınav · Şahsen teslim',
     detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir; örgün lisans öğrencisi olan adaylar kabul edilmez. Erkek adaylar için askerlik şartı: askerlikle ilişiği bulunmamak (tamamlanmış veya muaf olmak). Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav tarihi 17 Aralık 2026; taban puan ve sonuç henüz açıklanmadı.',
     sartlar: [
       'Bilgisayar Programcılığı / ilgili ön lisans mezuniyeti',
@@ -98,7 +98,7 @@ export const POSTINGS: Posting[] = [
     dateEnd: '2026-11-25',
     kontenjan: 4,
     tabanPuan: null,
-    notlar: 'YDS en az D zorunlu (veya denk belge) · En az 2 programlama dili',
+    notlar: 'YDS ≥ D (60) · 2+ yazılım dili',
     detay: 'Ön lisans mezunları için 4 sözleşmeli programcı pozisyonu. Bilgisayar Programcılığı ile ilgili ön lisans programlarından mezuniyet ve İngilizce YDS’den en az D düzeyi (veya denkliği kabul edilen uluslararası geçerli belge) zorunludur. En az iki programlama dilini bildiğini belgelemek gerekir; bunlardan biri güncel olmalıdır. Başvurular 11–25 Kasım 2026 tarihleri arasında yalnızca e-Devlet Kariyer Kapısı üzerinden alınır. Sözlü sınava, şartları sağlayan adaylar arasından kontenjanın 10 katı çağrılacaktır. Taban puan ve yerleştirme sonucu henüz açıklanmadı.',
     sartlar: [
       'Bilgisayar Programcılığı / ilgili ön lisans mezuniyeti',
@@ -122,7 +122,7 @@ export const POSTINGS: Posting[] = [
     dateEnd: '2026-12-06',
     kontenjan: 1,
     tabanPuan: null,
-    notlar: 'KPSSP93 ≥ 70 · Bilgisayar Programcılığı ön lisans · Sözlü sınav (3 katı)',
+    notlar: 'KPSSP93 ≥ 70 · Sözlü sınav',
     detay: 'Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı, Bilgisayar Programcılığı (İnternet), Bilgisayar Programlama, Bilgisayar Teknolojisi ve Programlama veya Web Teknolojileri ve Programlama ön lisans programlarından mezuniyet ve 2026 KPSS P93 en az 70 puan şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Kontenjanın 3 katı aday İstanbul merkez binasında yapılacak sözlü sınava çağrılır.',
     sartlar: [
       'Bilgisayar Programcılığı / ilişkili ön lisans mezuniyeti',
@@ -439,7 +439,13 @@ export default function Page() {
                     {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
                   </div>
                 </td>
-                <td><span className="note-text">{posting.notlar}</span></td>
+                <td>
+                  <ul className="note-list">
+                    {posting.notlar.split(' · ').map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </td>
                 <td>
                   <div className="pdf-cell-actions">
                     {posting.pdfUrl && (
