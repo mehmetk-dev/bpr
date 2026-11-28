@@ -487,10 +487,11 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .pdf-preview-dialog::backdrop { background: rgba(10,24,19,.58); backdrop-filter: blur(5px); }
 .pdf-dialog-shell { display: flex; flex-direction: column; height: 100%; }
 .pdf-dialog-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #e1ebe4; background: #fff; }
-.pdf-dialog-title-wrap { display: flex; align-items: center; gap: 10px; }
-.pdf-dialog-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #e8f5ee; color: #14745e; }
+.pdf-dialog-title-wrap { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.pdf-dialog-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #e8f5ee; color: #14745e; flex: 0 0 auto; }
 .pdf-dialog-header h2 { margin: 2px 0 0; font-size: 16px; color: #17352d; }
 .pdf-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pdf-dialog-close-btn { flex: 0 0 auto; }
 .pdf-frame-wrap { flex: 1; min-height: 0; background: #edf2ef; }
 .pdf-frame { width: 100%; height: 100%; border: 0; display: block; }
 .dark-mode .pdf-preview-dialog { border-color: #2b3b34; background: #111a18; color: #e1ebe5; }
@@ -657,6 +658,7 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .dark-mode .rank-summary-card-highlight { border-color: #345c4b; background: linear-gradient(145deg,#1d352b,#192522); }
 .dark-mode .rank-summary-card-highlight strong, .dark-mode .rank-summary-card-highlight .rank-summary-label { color: #8bd2b8; }
 .dark-mode .rank-dialog-close { color: #c4d8cd; }
+.dark-mode .rank-dialog-close:hover { background: #23382e; color: #e1ebe5; border-color: #3d6352; }
 .dark-mode .rank-entry-card { box-shadow: none; }
 .dark-mode .rank-locate-button { border-color: #345346; color: #8bd2b8; background: #20372e; }
 .dark-mode .rank-locate-button:hover { background: #28453a; }

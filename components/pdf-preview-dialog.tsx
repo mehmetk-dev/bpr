@@ -57,15 +57,16 @@ export default function PdfPreviewDialog({ open, title, pdfUrl, onClose }: PdfPr
                 </a>
               </>
             )}
-            <button
-              type="button"
-              className="rank-dialog-close"
-              onClick={() => dialogRef.current?.close()}
-              aria-label="PDF penceresini kapat"
-            >
-              <X size={18} />
-            </button>
           </div>
+          <button
+            type="button"
+            className="rank-dialog-close pdf-dialog-close-btn"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="PDF penceresini kapat"
+            title="Kapat (Esc)"
+          >
+            <X size={18} />
+          </button>
         </header>
 
         <div className="pdf-frame-wrap">
