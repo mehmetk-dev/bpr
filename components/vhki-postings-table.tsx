@@ -100,7 +100,7 @@ export default function VhkiPostingsTable({ todayInTurkey }: { todayInTurkey: st
   const [dateFilter, setDateFilter] = useState<'all' | 'active' | 'upcoming' | 'expired'>('all')
   const [period, setPeriod] = useState('all')
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
-  const [expandedId, setExpandedId] = useState<string | null>(VHKI_POSTINGS[0]?.id ?? null)
+  const [expandedId, setExpandedId] = useState<string | null>(null)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
 
