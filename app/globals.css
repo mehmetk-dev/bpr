@@ -752,8 +752,9 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .tabs { overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .mobile-filter-toggle { display: inline-flex; }
-  .filter-controls { display: none; }
-  .filter-controls.filter-controls-open { display: flex; }
+  .filter-controls { display: none; width: 100%; max-width: 100%; }
+  .filter-controls.filter-controls-open { display: flex; flex-direction: column; }
+  .search-box, .period-select { width: 100%; max-width: 100%; min-width: 0; }
   .postings-table tr { position: relative; border-radius: 14px; padding: 14px; gap: 6px 10px; }
   .postings-table tr.row-active { background: #f2fbf6 !important; border-color: #bce4cf !important; }
   .postings-table tr.row-upcoming { background: #f4f8ff !important; border-color: #c9dcfb !important; }

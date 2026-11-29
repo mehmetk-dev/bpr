@@ -2,9 +2,10 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown } from 'lucide-react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown, Keyboard } from 'lucide-react'
 import BranchRankingDialog from '@/components/branch-ranking-dialog'
 import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-table'
+import VhkiPostingsTable, { VHKI_POSTINGS } from '@/components/vhki-postings-table'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
 
@@ -214,7 +215,7 @@ export default function Page() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
-  const [activeWorkspace, setActiveWorkspace] = useState<'postings' | 'icisleri'>('postings')
+  const [activeWorkspace, setActiveWorkspace] = useState<'postings' | 'icisleri' | 'vhki'>('postings')
   const [todayInTurkey, setTodayInTurkey] = useState(getTodayInTurkey)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -279,15 +280,15 @@ export default function Page() {
     [todayInTurkey],
   )
   const stats = useMemo(() => {
-    const activeList = activeWorkspace === 'icisleri' ? BURO_POSTINGS : POSTINGS
+    const activeList = activeWorkspace === 'icisleri' ? BURO_POSTINGS : activeWorkspace === 'vhki' ? VHKI_POSTINGS : POSTINGS
     const scores = activeList.flatMap((posting) => (posting.tabanPuan === null ? [] : [posting.tabanPuan]))
     return {
       institutions: activeList.length,
       positions: activeList.reduce((sum, posting) => sum + posting.kontenjan, 0),
       lowest: scores.length ? Math.min(...scores) : null,
-      updatedLabel: activeWorkspace === 'icisleri' ? '28 Kasım' : '27 Kasım',
-      updatedDay: activeWorkspace === 'icisleri' ? '2026 · Cumartesi' : '2026 · Cuma',
-      scopeLabel: activeWorkspace === 'icisleri' ? 'Büro personeli alımları' : '3249 alan alımları',
+      updatedLabel: activeWorkspace === 'vhki' ? '29 Kasım' : activeWorkspace === 'icisleri' ? '28 Kasım' : '27 Kasım',
+      updatedDay: activeWorkspace === 'vhki' ? '2026 · Pazar' : activeWorkspace === 'icisleri' ? '2026 · Cumartesi' : '2026 · Cuma',
+      scopeLabel: activeWorkspace === 'vhki' ? 'VHKİ kadro alımları' : activeWorkspace === 'icisleri' ? 'Büro personeli alımları' : '3249 alan alımları',
     }
   }, [activeWorkspace])
 
@@ -366,10 +367,23 @@ export default function Page() {
           <span>Büro Personeli İlanları</span>
           <span className="workspace-tab-badge">{BURO_POSTINGS.length}</span>
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeWorkspace === 'vhki'}
+          className={`workspace-tab ${activeWorkspace === 'vhki' ? 'workspace-tab-active' : ''}`}
+          onClick={() => setActiveWorkspace('vhki')}
+        >
+          <Keyboard size={14} />
+          <span>VHKİ İlanları</span>
+          <span className="workspace-tab-badge">{VHKI_POSTINGS.length}</span>
+        </button>
       </div>
 
       {activeWorkspace === 'icisleri' ? (
         <IcisleriBuroTable todayInTurkey={todayInTurkey} />
+      ) : activeWorkspace === 'vhki' ? (
+        <VhkiPostingsTable todayInTurkey={todayInTurkey} />
       ) : (
         <section className="list-section" aria-label="3249 Tekniker ve Programcı ilan listesi">
         <div className="section-heading"><div><div className="section-kicker">3249 NİTELİK KODU · ALAN İLANLARI</div><h2>Tekniker &amp; Programcı İlanları</h2></div><span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span></div>
