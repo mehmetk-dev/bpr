@@ -1,0 +1,31 @@
+# Tüm Kamu Alım İlanları Arşivi
+
+Bu dosya, **PuanPusula** üzerinde takip edilen tüm ilanların GitHub üzerinden tek bakışta okunabilmesi için tutulur. Site arayüzündeki verilerle birebir eşleşir.
+
+---
+
+## 1. 3249 Tekniker & Programcı İlanları
+
+| Kurum | Kadro / Tür | Şehir | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| **Gelir İdaresi Başkanlığı** | 4/B Sözleşmeli Tekniker · Bilgisayar | Ankara merkez + 7 il *(Ankara, Ağrı, İstanbul, Kırşehir, Konya, Ordu, Sinop, Van)* | 2 – 9 Aralık 2026 | 8 | Bekleniyor | KPSSP93 ≥ 70 · 35 yaş altı · Sözlü sınav | [gib-2026.pdf](./public/ilan-pdfleri/gib-2026.pdf) | [Kariyer Kapısı](https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505) |
+| **Adli Tıp Kurumu Başkanlığı** | 4/B Sözleşmeli Tekniker · Bilgisayar *(KPSS 2026/2)* | Antalya Adli Tıp Grup Başkanlığı | 30 Kasım – 6 Aralık 2026 | 1 | Bekleniyor | KPSSP93 ≥ 70 · Sözlü sınav | [adli-tip-2026-2.pdf](./public/ilan-pdfleri/adli-tip-2026-2.pdf) | [Kariyer Kapısı](https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e) |
+| **Sayıştay Başkanlığı** | 4/B Sözleşmeli Programcı · Ön lisans | Başkanlık · e-Devlet başvurusu | 11 – 25 Kasım 2026 | 4 | Bekleniyor | YDS ≥ D (60) · 2+ yazılım dili | [sayistay-2026.pdf](./public/ilan-pdfleri/sayistay-2026.pdf) | [Sayıştay Duyuru](https://www.sayistay.gov.tr/duyuru/818-sozlesmeli-cozumleyici-ve-sozlesmeli-prog) |
+| **Marmara Üniversitesi** | 4/B Sözleşmeli Tekniker · T02 | İstanbul / Göztepe Yerleşkesi | 6 – 20 Kasım 2026 | 4 | Bekleniyor | Örgün lisans yok · Askerlik şartı · Sözlü sınav · Şahsen teslim | [marmara-2026.pdf](./public/ilan-pdfleri/marmara-2026.pdf) | [Marmara PDB](https://pdb.marmara.edu.tr/notice/universitemiz-sozlesmeli-personel-alimi-1) |
+
+---
+
+## 2. Büro Personeli İlanları *(3249 Dahil / Herhangi Bir Ön Lisans)*
+
+| Kurum | Kadro / Tür | Şehir / Dağılım | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| **T.C. İçişleri Bakanlığı** | 4/B Sözleşmeli Büro Personeli · Ön Lisans | Valilik (50) + 74 İl İlçeleri (307) | 07 – 11 Aralık 2026 | 357 | Bekleniyor | 3249 dahil ilgili ön lisans · KPSSP93 ≥ 60 · 4 katı sözlü · En fazla 30 tercih | [icisleri-2026-4b.pdf](./public/ilan-pdfleri/icisleri-2026-4b.pdf) | [İçişleri Duyuru](https://www.icisleri.gov.tr/2026-yili-4b-sozlesmeli-personel-alimi-sinav-ilani) |
+| **Bartın Üniversitesi** | 4/B Sözleşmeli Büro Personeli · Ön Lisans *(2026-04)* | Bartın · Rektörlük | 20 Kasım – 5 Aralık 2026 | 1 | Bekleniyor | Herhangi bir ön lisans · Mülakatsız (KPSSP93 ≥ 60) · Evraklar şahsen teslim | [bartin-2026-04.pdf](./public/ilan-pdfleri/bartin-2026-04.pdf) | [Bartın Duyuru](https://www.bartin.edu.tr/duyurular/sozlesmelipersonelalimilani202604.html) |
+
+---
+
+## 3. VHKİ (Veri Hazırlama ve Kontrol İşletmeni) İlanları
+
+| Kurum | Kadro / Tür | Şehir | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| **Hâkimler ve Savcılar Kurulu (HSK)** | 9. Derece VHKİ · Lise / Ön Lisans / Lisans | Ankara · Genel Sekreterlik | 14 – 18 Aralık 2026 | 7 | Bekleniyor | KPSSP93 ≥ 70 (veya P3/P94) · Klavye (3 dk / 90 kelime, 09.01.2027) · Sözlü sınav (28.01.2027) · 35 yaş altı | [hsk-2026-vhki.pdf](./public/ilan-pdfleri/hsk-2026-vhki.pdf) | [HSK](https://www.hsk.gov.tr) |
