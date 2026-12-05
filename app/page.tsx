@@ -2,11 +2,12 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown, Keyboard, Shield } from 'lucide-react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown, Keyboard, Shield, List } from 'lucide-react'
 import BranchRankingDialog from '@/components/branch-ranking-dialog'
 import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-table'
 import VhkiPostingsTable, { VHKI_POSTINGS } from '@/components/vhki-postings-table'
 import ZabitaPostingsTable, { ZABITA_POSTINGS } from '@/components/zabita-postings-table'
+import RecruitmentPostingsTable, { type RecruitmentPosting } from '@/components/recruitment-postings-table'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
 
@@ -171,10 +172,26 @@ function diffDaysIso(fromIso: string, toIso: string) {
   return Math.round((toUtc - fromUtc) / 86_400_000)
 }
 
-function getPostingDateStatus(posting: Posting, today: string): PostingDateStatus {
+function getPostingDateStatus(posting: Pick<Posting, 'dateStart' | 'dateEnd'>, today: string): PostingDateStatus {
   if (posting.dateEnd < today) return 'expired'
   if (posting.dateStart > today) return 'upcoming'
   return 'active'
+}
+
+const ALL_POSTINGS: RecruitmentPosting[] = [
+  ...POSTINGS.map((posting) => ({ ...posting, id: `3249-${posting.id}` })),
+  ...BURO_POSTINGS,
+  ...VHKI_POSTINGS,
+  ...ZABITA_POSTINGS,
+]
+
+function compareApplications(a: RecruitmentPosting, b: RecruitmentPosting, today: string) {
+  const aStatus = getPostingDateStatus(a, today)
+  const bStatus = getPostingDateStatus(b, today)
+  if (aStatus !== bStatus) return DATE_STATUS_ORDER[aStatus] - DATE_STATUS_ORDER[bStatus]
+  if (aStatus === 'active') return a.dateEnd.localeCompare(b.dateEnd)
+  if (aStatus === 'upcoming') return a.dateStart.localeCompare(b.dateStart)
+  return b.dateEnd.localeCompare(a.dateEnd)
 }
 
 function getPostingStatusMeta(posting: Posting, today: string) {
@@ -216,7 +233,7 @@ export default function Page() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
-  const [activeWorkspace, setActiveWorkspace] = useState<'postings' | 'icisleri' | 'vhki' | 'zabita'>('postings')
+  const [activeWorkspace, setActiveWorkspace] = useState<'all' | 'postings' | 'icisleri' | 'vhki' | 'zabita'>('all')
   const [todayInTurkey, setTodayInTurkey] = useState(getTodayInTurkey)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -280,8 +297,13 @@ export default function Page() {
       }),
     [todayInTurkey],
   )
+  const allPostings = useMemo(
+    () => [...ALL_POSTINGS].sort((a, b) => compareApplications(a, b, todayInTurkey)),
+    [todayInTurkey],
+  )
   const stats = useMemo(() => {
     const workspaces = {
+      all: { postings: ALL_POSTINGS, updatedLabel: '5 Aralık', updatedDay: '2026 · Cumartesi', scopeLabel: 'Takip edilen tüm alımlar' },
       postings: { postings: POSTINGS, updatedLabel: '27 Kasım', updatedDay: '2026 · Cuma', scopeLabel: '3249 alan alımları' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '28 Kasım', updatedDay: '2026 · Cumartesi', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
@@ -355,6 +377,17 @@ export default function Page() {
         <button
           type="button"
           role="tab"
+          aria-selected={activeWorkspace === 'all'}
+          className={`workspace-tab ${activeWorkspace === 'all' ? 'workspace-tab-active' : ''}`}
+          onClick={() => setActiveWorkspace('all')}
+        >
+          <List size={14} />
+          <span>Tümü</span>
+          <span className="workspace-tab-badge">{ALL_POSTINGS.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={activeWorkspace === 'postings'}
           className={`workspace-tab ${activeWorkspace === 'postings' ? 'workspace-tab-active' : ''}`}
           onClick={() => setActiveWorkspace('postings')}
@@ -398,7 +431,14 @@ export default function Page() {
         </button>
       </div>
 
-      {activeWorkspace === 'icisleri' ? (
+      {activeWorkspace === 'all' ? (
+        <RecruitmentPostingsTable
+          todayInTurkey={todayInTurkey}
+          postings={allPostings}
+          title="Tüm İlanlar"
+          lastChecked="5 Aralık 2026"
+        />
+      ) : activeWorkspace === 'icisleri' ? (
         <IcisleriBuroTable todayInTurkey={todayInTurkey} />
       ) : activeWorkspace === 'vhki' ? (
         <VhkiPostingsTable todayInTurkey={todayInTurkey} />

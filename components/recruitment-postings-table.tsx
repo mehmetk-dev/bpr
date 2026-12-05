@@ -9,8 +9,10 @@ export type RecruitmentPosting = {
   id: string
   kurum: string
   logo?: string
-  logoBg: string
-  logoText: string
+  logoBg?: string
+  logoText?: string
+  logoVariant?: 'wordmark'
+  aramaMetni?: string
   sehir: string
   donem: string
   tur: string
@@ -20,11 +22,11 @@ export type RecruitmentPosting = {
   kontenjan: number
   tabanPuan: number | null
   notlar: string
-  detay: string
-  sartlar: string[]
+  detay?: string
+  sartlar?: string[]
   basvuruUrl: string
   pdfUrl?: string
-  updated: string
+  updated?: string
 }
 
 function diffDaysIso(fromIso: string, toIso: string) {
@@ -65,10 +67,10 @@ type RecruitmentPostingsTableProps = {
   todayInTurkey: string
   postings: RecruitmentPosting[]
   title: string
-  kicker: string
-  summary: string
+  kicker?: string
+  summary?: string
   lastChecked: string
-  storageKey: string
+  storageKey?: string
 }
 
 export default function RecruitmentPostingsTable({
@@ -84,6 +86,7 @@ export default function RecruitmentPostingsTable({
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
 
   useEffect(() => {
+    if (!storageKey) return
     try {
       const raw = window.localStorage.getItem(storageKey)
       if (raw) setCheckedItems(JSON.parse(raw) as Record<string, boolean>)
@@ -93,6 +96,7 @@ export default function RecruitmentPostingsTable({
   }, [storageKey])
 
   const toggleChecklistItem = (postingId: string, idx: number) => {
+    if (!storageKey) return
     const key = `${postingId}-${idx}`
     setCheckedItems((prev) => {
       const next = { ...prev, [key]: !prev[key] }
@@ -109,7 +113,7 @@ export default function RecruitmentPostingsTable({
 
   const filtered = useMemo(() => {
     return postings.filter((posting) => {
-      const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.notlar}`
+      const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.notlar} ${posting.tur} ${posting.aramaMetni ?? ''}`
         .toLocaleLowerCase('tr')
         .includes(query.toLocaleLowerCase('tr'))
       const matchesStatus = status === 'all' || (status === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
@@ -131,7 +135,7 @@ export default function RecruitmentPostingsTable({
     <section className="list-section" aria-label={title}>
       <div className="section-heading">
         <div>
-          <div className="section-kicker">{kicker}</div>
+          {kicker && <div className="section-kicker">{kicker}</div>}
           <h2>{title}</h2>
         </div>
         <span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span>
@@ -212,7 +216,8 @@ export default function RecruitmentPostingsTable({
             {filtered.map((posting) => {
               const isExpanded = expandedId === posting.id
               const dateMeta = getDateStatus(posting, todayInTurkey)
-              const doneCount = posting.sartlar.filter((_, idx) => checkedItems[`${posting.id}-${idx}`]).length
+              const checklist = storageKey ? posting.sartlar : undefined
+              const doneCount = checklist?.filter((_, idx) => checkedItems[`${posting.id}-${idx}`]).length
               return (
                 <Fragment key={posting.id}>
                   <tr
@@ -221,8 +226,10 @@ export default function RecruitmentPostingsTable({
                   >
                     <td>
                       <div className="institution-cell">
-                        <span className="institution-logo" aria-hidden="true">
-                          {posting.logo ? <Image src={posting.logo} alt="" width={36} height={36} /> : posting.logoText}
+                        <span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">
+                          {posting.logo ? (
+                            <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} />
+                          ) : posting.logoText}
                         </span>
                         <span className="institution-copy">
                           <strong>{posting.kurum}</strong>
@@ -333,14 +340,15 @@ export default function RecruitmentPostingsTable({
                                 </a>
                               </div>
                             </div>
-                            <p>{posting.detay} · Son güncelleme: {posting.updated}</p>
-                            <div className="detail-checklist" onClick={(e) => e.stopPropagation()}>
+                            {posting.detay && <p>{posting.detay}</p>}
+                            {posting.updated && <p>Son güncelleme: {posting.updated}</p>}
+                            {checklist && <div className="detail-checklist" onClick={(e) => e.stopPropagation()}>
                               <div className="detail-checklist-header">
                                 <span>Şart &amp; Evrak Kontrol Listesi</span>
-                                <span>{doneCount}/{posting.sartlar.length} hazır</span>
+                                <span>{doneCount}/{checklist.length} hazır</span>
                               </div>
                               <div className="detail-checklist-items">
-                                {posting.sartlar.map((item, idx) => {
+                                {checklist.map((item, idx) => {
                                   const isChecked = Boolean(checkedItems[`${posting.id}-${idx}`])
                                   return (
                                     <button key={item} type="button" className={`checklist-item ${isChecked ? 'checklist-item-done' : ''}`} onClick={() => toggleChecklistItem(posting.id, idx)} aria-pressed={isChecked}>
@@ -350,7 +358,7 @@ export default function RecruitmentPostingsTable({
                                   )
                                 })}
                               </div>
-                            </div>
+                            </div>}
                           </div>
                           <button type="button" onClick={() => setExpandedId(null)} aria-label="Detayı kapat">
                             <X size={15} />
@@ -375,7 +383,7 @@ export default function RecruitmentPostingsTable({
       </div>
 
       <div className="table-bottom">
-        <span><span className="bottom-dot" /> {summary}</span>
+        {summary && <span><span className="bottom-dot" /> {summary}</span>}
         <span>Son kontrol: {lastChecked}</span>
       </div>
 
