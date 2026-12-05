@@ -62,7 +62,7 @@ const GIB_COMPUTER_POSTING: Posting = {
   updated: '27 Kasım 2026',
 }
 
-export const POSTINGS: Posting[] = [
+const POSTINGS: Posting[] = [
   {
     id: 1,
     kurum: 'Marmara Üniversitesi',

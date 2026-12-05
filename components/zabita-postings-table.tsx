@@ -6,6 +6,7 @@ export const ZABITA_POSTINGS: RecruitmentPosting[] = [
   {
     id: 'zeytinburnu-2027-zabita',
     kurum: 'Zeytinburnu Belediye Başkanlığı',
+    logo: '/institution-logos/zeytinburnu-belediyesi.png',
     logoBg: '#14745e',
     logoText: 'ZB',
     sehir: 'İstanbul · Zeytinburnu',
