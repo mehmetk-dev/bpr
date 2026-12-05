@@ -301,7 +301,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `icisleri_buro_${onlySelected ? 'tercihlerim' : activeSheet.toLowerCase('tr')}_${rowsToExport.length}.csv`
+    link.download = `icisleri_buro_${onlySelected ? 'tercihlerim' : activeSheet.toLocaleLowerCase('tr')}_${rowsToExport.length}.csv`
     document.body.appendChild(link)
     link.click()
     link.remove()
