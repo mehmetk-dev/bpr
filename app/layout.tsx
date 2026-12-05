@@ -5,23 +5,9 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Bilgisayar Programcılığı KPSS 3249 | PuanPusula',
   description: 'Bilgisayar Programcılığı 3249 KPSS kamu alımları, kontenjanları ve taban puanlarını takip edin.',
-  generator: 'v0.app',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: { url: '/puanpusula-icon.svg', type: 'image/svg+xml', sizes: 'any' },
+    apple: { url: '/puanpusula-apple-icon.png', sizes: '180x180' },
   },
 }
 
