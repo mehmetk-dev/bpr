@@ -393,7 +393,7 @@ export default function Page() {
           onClick={() => setActiveWorkspace('postings')}
         >
           <Building2 size={14} />
-          <span>3249 Tekniker &amp; Programcı</span>
+          <span>3249<span className="workspace-label-detail"> Tekniker &amp; Programcı</span></span>
           <span className="workspace-tab-badge">{POSTINGS.length}</span>
         </button>
         <button
@@ -404,7 +404,7 @@ export default function Page() {
           onClick={() => setActiveWorkspace('icisleri')}
         >
           <FileSpreadsheet size={14} />
-          <span>Büro Personeli İlanları</span>
+          <span>Büro Personeli<span className="workspace-label-detail"> İlanları</span></span>
           <span className="workspace-tab-badge">{BURO_POSTINGS.length}</span>
         </button>
         <button
@@ -415,7 +415,7 @@ export default function Page() {
           onClick={() => setActiveWorkspace('vhki')}
         >
           <Keyboard size={14} />
-          <span>VHKİ İlanları</span>
+          <span>VHKİ<span className="workspace-label-detail"> İlanları</span></span>
           <span className="workspace-tab-badge">{VHKI_POSTINGS.length}</span>
         </button>
         <button
@@ -426,7 +426,7 @@ export default function Page() {
           onClick={() => setActiveWorkspace('zabita')}
         >
           <Shield size={14} />
-          <span>Zabıta İlanları</span>
+          <span>Zabıta<span className="workspace-label-detail"> İlanları</span></span>
           <span className="workspace-tab-badge">{ZABITA_POSTINGS.length}</span>
         </button>
       </div>

@@ -293,8 +293,39 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
   .centers-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .workspace-tabs-bar { margin-top: 24px; }
-  .workspace-tab { flex: 1; justify-content: center; font-size: 11px; padding: 9px 10px; }
+  .workspace-tabs-bar {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid #cddbd4;
+  }
+  .dark-mode .workspace-tabs-bar { border-color: #344a40; }
+  .workspace-tabs-bar .workspace-tab {
+    position: relative;
+    flex: 1 0 auto;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .workspace-tabs-bar .workspace-tab-active { color: #12664f; }
+  .dark-mode .workspace-tabs-bar .workspace-tab-active { color: #8edbbe; }
+  .workspace-tab-active::after {
+    content: "";
+    position: absolute;
+    inset: auto 4px 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: currentColor;
+  }
+  .workspace-tab svg, .workspace-tab-badge, .workspace-label-detail { display: none; }
+  .workspace-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
   .excel-hero-card { padding: 15px; }
   .excel-hero-card h2 { font-size: 18px; }
   .excel-sheet-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
