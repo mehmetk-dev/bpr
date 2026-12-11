@@ -7,7 +7,7 @@ import BranchRankingDialog from '@/components/branch-ranking-dialog'
 import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-table'
 import VhkiPostingsTable, { VHKI_POSTINGS } from '@/components/vhki-postings-table'
 import ZabitaPostingsTable, { ZABITA_POSTINGS } from '@/components/zabita-postings-table'
-import RecruitmentPostingsTable, { type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import RecruitmentPostingsTable, { OralExamLocations, OralExamScore, OralExamScoreRow, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
 
@@ -30,7 +30,7 @@ type Posting = {
   sartlar: string[]
   basvuruUrl: string
   pdfUrl?: string
-  sozluSinav?: { pdfUrl: string; puanlar: { yer: string; puan: number }[] }
+  sozluSinav?: RecruitmentPosting['sozluSinav']
   updated: string
 }
 
@@ -45,7 +45,6 @@ const GIB_COMPUTER_SCORES = [
   { yer: 'Van', puan: 90.35176 },
 ]
 const GIB_COMPUTER_LOCATIONS = GIB_COMPUTER_SCORES.map(({ yer }) => yer)
-const preciseScore = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 5, maximumFractionDigits: 5 })
 
 const GIB_COMPUTER_POSTING: Posting = {
   id: 5,
@@ -70,7 +69,11 @@ const GIB_COMPUTER_POSTING: Posting = {
   ],
   basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505',
   pdfUrl: '/ilan-pdfleri/gib-2026.pdf',
-  sozluSinav: { pdfUrl: '/ilan-pdfleri/gib-2026-sozlu-sinav.pdf', puanlar: GIB_COMPUTER_SCORES },
+  sozluSinav: {
+    pdfUrl: '/ilan-pdfleri/gib-2026-sozlu-sinav.pdf',
+    schedule: 'Her görev yerine 3 aday çağrıldı. Sınav 23 Aralık 2026 saat 09.00’da GİB Eğitim Merkezi’nde (Yenimahalle, Ankara).',
+    puanlar: GIB_COMPUTER_SCORES,
+  },
   updated: '11 Aralık 2026',
 }
 
@@ -241,6 +244,7 @@ export default function Page() {
   const [dateFilter, setDateFilter] = useState<DateFilter>('all')
   const [period, setPeriod] = useState('all')
   const [dark, setDark] = useState(false)
+  const [expandedScoreId, setExpandedScoreId] = useState<number | null>(null)
   const [expanded, setExpanded] = useState<number | null>(null)
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
@@ -507,6 +511,9 @@ export default function Page() {
 
         <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th>İLAN PDF</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => {
           const isExpanded = expanded === posting.id
+          const exam = posting.sozluSinav
+          const scoreExpanded = expandedScoreId === posting.id
+          const scorePanelId = `3249-oral-exam-${posting.id}`
           const statusMeta = getPostingStatusMeta(posting, todayInTurkey)
           const doneCount = posting.sartlar.filter((_, idx) => Boolean(checkedItems[`${posting.id}-${idx}`])).length
           return (
@@ -522,24 +529,15 @@ export default function Page() {
                 <td>
                   <div className="score-cell-wrap">
                     <span className="mobile-cell-label">Taban puan</span>
-                    <div className="score-actions">
-                      {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.sozluSinav ? preciseScore.format(posting.tabanPuan) : posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
-                      {posting.sozluSinav && (
-                        <button
-                          type="button"
-                          className="detail-apply-link detail-pdf-btn"
-                          title="Sözlü sınava çağrı PDF’i"
-                          aria-label={`${posting.kurum} sözlü sınava çağrı PDF’i`}
-                          onClick={(event) => {
-                            event.stopPropagation()
-                            openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, posting.sozluSinav!.pdfUrl)
-                          }}
-                        >
-                          <FileDown size={12} />
-                          <span>PDF</span>
-                        </button>
-                      )}
-                    </div>
+                    {exam && posting.tabanPuan !== null ? (
+                      <OralExamScore score={posting.tabanPuan} expanded={scoreExpanded} panelId={scorePanelId}
+                        onToggle={() => setExpandedScoreId(scoreExpanded ? null : posting.id)}
+                        onPdf={() => openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, exam.pdfUrl)} />
+                    ) : posting.tabanPuan !== null ? (
+                      <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span>
+                    ) : (
+                      <span className="pending-badge"><span />Bekleniyor</span>
+                    )}
                   </div>
                 </td>
                 <td>
@@ -596,10 +594,11 @@ export default function Page() {
                   </button>
                 </td>
               </tr>
+              {exam && <OralExamScoreRow exam={exam} panelId={scorePanelId} expanded={scoreExpanded} />}
               {isExpanded && (
                 <tr className="detail-table-row">
                   <td colSpan={8}>
-                    <div className="detail-row">
+                    <div className={`detail-row${exam ? ' oral-exam-detail' : ''}`}>
                       <span className="detail-icon"><Check size={15} /></span>
                       <div className="detail-body">
                         <div className="detail-head">
@@ -631,16 +630,7 @@ export default function Page() {
                           </div>
                         </div>
                         <p>{posting.detay}</p>
-                        {posting.sozluSinav && (
-                          <section className="posting-detail-section">
-                            <h3>Görev yerleri</h3>
-                            <ul className="posting-location-list">
-                              {posting.sozluSinav.puanlar.map(({ yer }) => (
-                                <li key={yer}><MapPin size={12} aria-hidden="true" />{yer}</li>
-                              ))}
-                            </ul>
-                          </section>
-                        )}
+                        {exam && <OralExamLocations exam={exam} />}
                         <div className="detail-checklist" onClick={(event) => event.stopPropagation()}>
                           <div className="detail-checklist-header">
                             <span>{posting.sozluSinav ? 'Başvuru şartları' : 'Şart & Evrak Kontrol Listesi'}</span>
@@ -664,15 +654,10 @@ export default function Page() {
                             })}
                           </div>
                         </div>
-                        {posting.sozluSinav && (
+                        {exam && (
                           <section className="posting-detail-section">
-                            <h3>Sözlü sınava çağrı taban puanları</h3>
-                            <p>Her görev yerine 3 aday çağrıldı. Sınav 23 Aralık 2026 saat 09.00’da GİB Eğitim Merkezi’nde (Yenimahalle, Ankara).</p>
-                            <ul className="posting-score-list">
-                              {posting.sozluSinav.puanlar.map(({ yer, puan }) => (
-                                <li key={yer}><span>{yer}</span><strong>{preciseScore.format(puan)}</strong></li>
-                              ))}
-                            </ul>
+                            <h3>Sözlü sınav</h3>
+                            <p>{exam.schedule}</p>
                           </section>
                         )}
                         <p className="posting-updated">Son güncelleme · {posting.updated}</p>

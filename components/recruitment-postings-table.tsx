@@ -26,7 +26,69 @@ export type RecruitmentPosting = {
   sartlar?: string[]
   basvuruUrl: string
   pdfUrl?: string
+  sozluSinav?: OralExam
   updated?: string
+}
+
+type OralExam = {
+  pdfUrl: string
+  schedule: string
+  puanlar: { yer: string; puan: number }[]
+}
+
+const preciseScore = new Intl.NumberFormat('tr-TR', {
+  minimumFractionDigits: 5,
+  maximumFractionDigits: 5,
+})
+
+export function OralExamScore({ score, expanded, panelId, onToggle, onPdf }: {
+  score: number
+  expanded: boolean
+  panelId: string
+  onToggle: () => void
+  onPdf: () => void
+}) {
+  return (
+    <div className="score-actions" onClick={(event) => event.stopPropagation()}>
+      <button type="button" className="score-badge score-toggle" aria-expanded={expanded} aria-controls={panelId} onClick={onToggle}>
+        <span className="sr-only">Görev yerine göre sözlü sınava çağrı puanları</span>
+        {preciseScore.format(score)} <ChevronDown size={13} />
+      </button>
+      <button type="button" className="detail-apply-link detail-pdf-btn" aria-label="Sözlü sınava çağrı PDF’i" onClick={onPdf}>
+        <FileDown size={12} /> PDF
+      </button>
+    </div>
+  )
+}
+
+export function OralExamScoreRow({ exam, panelId, expanded }: { exam: OralExam; panelId: string; expanded: boolean }) {
+  return (
+    <tr className="detail-table-row oral-exam-row" id={panelId} hidden={!expanded}>
+      <td colSpan={8}>
+        <section className="posting-detail-section oral-exam-panel">
+          <h3>Sözlü sınava çağrı taban puanları · KPSS P93</h3>
+          <ul className="posting-score-list">
+            {exam.puanlar.map(({ yer, puan }) => (
+              <li key={yer}><span>{yer}</span><strong>{preciseScore.format(puan)}</strong></li>
+            ))}
+          </ul>
+        </section>
+      </td>
+    </tr>
+  )
+}
+
+export function OralExamLocations({ exam }: { exam: OralExam }) {
+  return (
+    <section className="posting-detail-section">
+      <h3>Görev yerleri</h3>
+      <ul className="posting-location-list">
+        {exam.puanlar.map(({ yer }) => (
+          <li key={yer}><MapPin size={12} aria-hidden="true" />{yer}</li>
+        ))}
+      </ul>
+    </section>
+  )
 }
 
 function diffDaysIso(fromIso: string, toIso: string) {
@@ -81,6 +143,7 @@ export default function RecruitmentPostingsTable({
   const [dateFilter, setDateFilter] = useState<'all' | 'active' | 'upcoming' | 'expired'>('all')
   const [period, setPeriod] = useState('all')
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+  const [expandedScoreId, setExpandedScoreId] = useState<string | null>(null)
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
@@ -216,6 +279,9 @@ export default function RecruitmentPostingsTable({
           <tbody>
             {filtered.map((posting) => {
               const isExpanded = expandedId === posting.id
+              const exam = posting.sozluSinav
+              const scoreExpanded = expandedScoreId === posting.id
+              const scorePanelId = `all-oral-exam-${posting.id}`
               const dateMeta = getDateStatus(posting, todayInTurkey)
               const checklist = storageKey ? posting.sartlar : undefined
               const doneCount = checklist?.filter((_, idx) => checkedItems[`${posting.id}-${idx}`]).length
@@ -252,7 +318,11 @@ export default function RecruitmentPostingsTable({
                     <td>
                       <div className="score-cell-wrap">
                         <span className="mobile-cell-label">Taban puan</span>
-                        {posting.tabanPuan !== null ? (
+                        {exam && posting.tabanPuan !== null ? (
+                          <OralExamScore score={posting.tabanPuan} expanded={scoreExpanded} panelId={scorePanelId}
+                            onToggle={() => setExpandedScoreId(scoreExpanded ? null : posting.id)}
+                            onPdf={() => openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, exam.pdfUrl)} />
+                        ) : posting.tabanPuan !== null ? (
                           <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span>
                         ) : (
                           <span className="pending-badge"><span />Bekleniyor</span>
@@ -261,6 +331,7 @@ export default function RecruitmentPostingsTable({
                     </td>
                     <td>
                       <ul className="note-list">
+                        {exam && <li>Sözlüye çağrı tabanı</li>}
                         {posting.notlar.split(' · ').map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -313,10 +384,11 @@ export default function RecruitmentPostingsTable({
                     </td>
                   </tr>
 
+                  {exam && <OralExamScoreRow exam={exam} panelId={scorePanelId} expanded={scoreExpanded} />}
                   {isExpanded && (
                     <tr className="detail-table-row">
                       <td colSpan={8}>
-                        <div className="detail-row">
+                        <div className={`detail-row${exam ? ' oral-exam-detail' : ''}`}>
                           <span className="detail-icon"><Check size={15} /></span>
                           <div className="detail-body">
                             <div className="detail-head">
@@ -342,7 +414,24 @@ export default function RecruitmentPostingsTable({
                               </div>
                             </div>
                             {posting.detay && <p>{posting.detay}</p>}
-                            {posting.updated && <p>Son güncelleme: {posting.updated}</p>}
+                            {exam && (
+                              <>
+                                <OralExamLocations exam={exam} />
+                                {!checklist && posting.sartlar && (
+                                  <section className="posting-detail-section">
+                                    <h3>Başvuru şartları</h3>
+                                    <ul className="posting-requirements">
+                                      {posting.sartlar.map((item) => <li key={item}>{item}</li>)}
+                                    </ul>
+                                  </section>
+                                )}
+                                <section className="posting-detail-section">
+                                  <h3>Sözlü sınav</h3>
+                                  <p>{exam.schedule}</p>
+                                </section>
+                              </>
+                            )}
+                            {posting.updated && <p>Son güncelleme · {posting.updated}</p>}
                             {checklist && <div className="detail-checklist" onClick={(e) => e.stopPropagation()}>
                               <div className="detail-checklist-header">
                                 <span>Şart &amp; Evrak Kontrol Listesi</span>

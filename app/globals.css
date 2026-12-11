@@ -835,3 +835,12 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .posting-score-list strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dark-mode .posting-location-list > li, .dark-mode .posting-score-list > li { border-color: #2b3b34; background: #192522; }
 .posting-updated { font-size: 11px; }
+.score-toggle { cursor: pointer; }
+.score-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.postings-table .oral-exam-row[hidden] { display: none !important; }
+.oral-exam-panel { padding: 12px 16px; background: #f2f8f4; color: #28483d; }
+.dark-mode .oral-exam-panel { background: #1b2b24; color: #e0eee5; }
+.oral-exam-detail { align-items: flex-start; }
+.oral-exam-detail .detail-head, .oral-exam-detail .detail-head-actions { flex-direction: row; gap: 8px; }
+.oral-exam-detail .detail-head-actions .detail-pdf-btn { margin-left: 0; padding: 5px 10px; background: #14745e; color: #fff; }
+.posting-requirements { margin: 0; padding-left: 18px; }
