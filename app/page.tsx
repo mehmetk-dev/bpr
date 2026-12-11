@@ -83,6 +83,7 @@ const POSTINGS: Posting[] = [
     id: 6,
     kurum: 'Doğa Koruma ve Milli Parklar Genel Müdürlüğü',
     sehir: 'Ankara · Merkez Teşkilatı',
+    logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Republic_of_Turkey_General_Directorate_of_Nature_Conservation_and_National_Parks_logo.svg/250px-Republic_of_Turkey_General_Directorate_of_Nature_Conservation_and_National_Parks_logo.svg.png',
     logoText: 'DKMP',
     aramaMetni: 'DKMP Tarım ve Orman Bakanlığı',
     donem: 'Açıktan Alım · 2026',
@@ -348,9 +349,9 @@ export default function Page() {
   )
   const stats = useMemo(() => {
     const workspaces = {
-      all: { postings: ALL_POSTINGS, updatedLabel: '5 Aralık', updatedDay: '2026 · Cumartesi', scopeLabel: 'Takip edilen tüm alımlar' },
-      postings: { postings: POSTINGS, updatedLabel: '27 Kasım', updatedDay: '2026 · Cuma', scopeLabel: '3249 alan alımları' },
-      icisleri: { postings: BURO_POSTINGS, updatedLabel: '28 Kasım', updatedDay: '2026 · Cumartesi', scopeLabel: 'Büro personeli alımları' },
+      all: { postings: ALL_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Takip edilen tüm alımlar' },
+      postings: { postings: POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: '3249 alan alımları' },
+      icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
       zabita: { postings: ZABITA_POSTINGS, updatedLabel: '5 Aralık', updatedDay: '2026 · Cumartesi', scopeLabel: 'Zabıta memuru alımları' },
     }
@@ -481,7 +482,7 @@ export default function Page() {
           todayInTurkey={todayInTurkey}
           postings={allPostings}
           title="Tüm İlanlar"
-          lastChecked="5 Aralık 2026"
+          lastChecked="11 Aralık 2026"
         />
       ) : activeWorkspace === 'icisleri' ? (
         <IcisleriBuroTable todayInTurkey={todayInTurkey} />
@@ -703,7 +704,7 @@ export default function Page() {
         })}</tbody></table>
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button type="button" onClick={() => { setQuery(''); setPeriod('all'); setStatus('all'); setDateFilter('all') }}>Filtreleri temizle</button></div>}
         </div>
-        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 27 Kasım 2026</span></div>
+        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 11 Aralık 2026</span></div>
       </section>
       )}
 

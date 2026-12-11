@@ -56,6 +56,7 @@ export const BURO_POSTINGS: BuroPosting[] = [
   {
     id: 'tarim-orman-2026-buro',
     kurum: 'Tarım ve Orman Bakanlığı',
+    logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tar%C4%B1m_ve_Orman_Bakanl%C4%B1%C4%9F%C4%B1_logo.svg/250px-Tar%C4%B1m_ve_Orman_Bakanl%C4%B1%C4%9F%C4%B1_logo.svg.png',
     logoText: 'TOB',
     sehir: 'Taşra · 13 görev yeri',
     aramaMetni: TARIM_BURO_GOREV_YERLERI.map(({ yer }) => yer).join(' '),
