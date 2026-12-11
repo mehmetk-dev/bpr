@@ -10,7 +10,7 @@ export const ZABITA_POSTINGS: RecruitmentPosting[] = [
     logoBg: '#14745e',
     logoText: 'ZB',
     sehir: 'İstanbul · Zeytinburnu',
-    donem: 'Açıktan Atama · 2027',
+    donem: 'Açıktan Alım · 2027',
     tur: '8. Derece Zabıta Memuru · Ön Lisans',
     tarih: '11 – 13 Ocak 2027',
     dateStart: '2027-01-11',
