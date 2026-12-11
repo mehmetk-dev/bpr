@@ -61,13 +61,12 @@ const GIB_COMPUTER_POSTING: Posting = {
   kontenjan: GIB_COMPUTER_LOCATIONS.length,
   tabanPuan: Math.min(...GIB_COMPUTER_SCORES.map(({ puan }) => puan)),
   notlar: 'KPSSP93 ≥ 70 · 35 yaş altı · Sözlü sınav',
-  detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun, 01.01.1991 ve sonrası doğumlu (35 yaşını doldurmamış) adaylar 2026 KPSSP93 ≥ 70 puanıyla başvurabilir. Başvurular 2–9 Aralık 2026 (saat 17.00) tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
+  detay: '8 Bilgisayar Teknikeri alınacak. Başvurular 9 Aralık 2026 saat 17.00’de sona erdi.',
   sartlar: [
-    'İlgili bilgisayar ön lisans programlarından mezuniyet',
+    'Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans mezuniyeti',
     '2026 KPSS P93 en az 70 puan',
     '01.01.1991 ve sonrası doğumlu olmak (35 yaş altı)',
-    'Kariyer Kapısı üzerinden elektronik başvuru (en fazla 5 il tercihi)',
-    'Kontenjanın 3 katı aday için Ankara sözlü sınavı (23 Aralık 2026)',
+    'Kariyer Kapısı üzerinden en fazla 5 görev yeri tercihi',
   ],
   basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505',
   pdfUrl: '/ilan-pdfleri/gib-2026.pdf',
@@ -462,7 +461,7 @@ export default function Page() {
         <div className="section-heading"><div><div className="section-kicker">3249 NİTELİK KODU · ALAN İLANLARI</div><h2>Tekniker &amp; Programcı İlanları</h2></div><span className="result-count"><span>{filtered.length}</span> ilan listeleniyor</span></div>
         <div className="filter-panel">
           <div className="filter-topline">
-            <div className="tabs" role="tablist" aria-label="Sonuç durumuna göre filtrele">{tabs.map((tab) => <button key={tab.id} role="tab" aria-selected={status === tab.id} className={`tab ${status === tab.id ? 'tab-active' : ''}`} onClick={() => setStatus(tab.id)}>{tab.label}{tab.id === 'pending' && <span className="tab-count">{POSTINGS.filter((p) => p.tabanPuan === null).length}</span>}</button>)}</div>
+            <div className="tabs" role="tablist" aria-label="Sonuç durumuna göre filtrele">{tabs.map((tab) => <button key={tab.id} role="tab" aria-selected={status === tab.id} className={`tab ${status === tab.id ? 'tab-active' : ''}`} onClick={() => setStatus(tab.id)}>{tab.label}{tab.id !== 'all' && <span className="tab-count">{POSTINGS.filter((p) => (p.tabanPuan === null) === (tab.id === 'pending')).length}</span>}</button>)}</div>
             <div className="filter-caption"><SlidersHorizontal size={14} /> Filtrele</div>
             <button
               type="button"
@@ -523,7 +522,24 @@ export default function Page() {
                 <td>
                   <div className="score-cell-wrap">
                     <span className="mobile-cell-label">Taban puan</span>
-                    {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.sozluSinav ? preciseScore.format(posting.tabanPuan) : posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
+                    <div className="score-actions">
+                      {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.sozluSinav ? preciseScore.format(posting.tabanPuan) : posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
+                      {posting.sozluSinav && (
+                        <button
+                          type="button"
+                          className="detail-apply-link detail-pdf-btn"
+                          title="Sözlü sınava çağrı PDF’i"
+                          aria-label={`${posting.kurum} sözlü sınava çağrı PDF’i`}
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, posting.sozluSinav!.pdfUrl)
+                          }}
+                        >
+                          <FileDown size={12} />
+                          <span>PDF</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </td>
                 <td>
@@ -549,20 +565,6 @@ export default function Page() {
                       >
                         <FileDown size={14} />
                         <span className="table-icon-label">PDF Aç</span>
-                      </button>
-                    )}
-                    {posting.sozluSinav && (
-                      <button
-                        type="button"
-                        className="table-icon-btn table-icon-pdf"
-                        aria-label={`${posting.kurum} sözlü sınava çağrı PDF’i`}
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, posting.sozluSinav!.pdfUrl)
-                        }}
-                      >
-                        <FileDown size={14} />
-                        <span className="table-icon-label">Çağrı PDF’i</span>
                       </button>
                     )}
                     <a
@@ -628,21 +630,20 @@ export default function Page() {
                             </a>
                           </div>
                         </div>
-                        <p>{posting.detay} · Son güncelleme: {posting.updated}</p>
+                        <p>{posting.detay}</p>
                         {posting.sozluSinav && (
-                          <section>
-                            <strong>İl bazında sözlü sınava çağrı taban puanları (KPSS P93)</strong>
-                            <p>Sınav 23 Aralık 2026 saat 09.00’da GİB Eğitim Merkezi, Yenimahalle / Ankara’da yapılacak.</p>
-                            <ul className="note-list">
-                              {posting.sozluSinav.puanlar.map(({ yer, puan }) => (
-                                <li key={yer}>{yer} · {preciseScore.format(puan)}</li>
+                          <section className="posting-detail-section">
+                            <h3>Görev yerleri</h3>
+                            <ul className="posting-location-list">
+                              {posting.sozluSinav.puanlar.map(({ yer }) => (
+                                <li key={yer}><MapPin size={12} aria-hidden="true" />{yer}</li>
                               ))}
                             </ul>
                           </section>
                         )}
                         <div className="detail-checklist" onClick={(event) => event.stopPropagation()}>
                           <div className="detail-checklist-header">
-                            <span>Şart &amp; Evrak Kontrol Listesi</span>
+                            <span>{posting.sozluSinav ? 'Başvuru şartları' : 'Şart & Evrak Kontrol Listesi'}</span>
                             <span>{doneCount}/{posting.sartlar.length} hazır</span>
                           </div>
                           <div className="detail-checklist-items">
@@ -663,6 +664,18 @@ export default function Page() {
                             })}
                           </div>
                         </div>
+                        {posting.sozluSinav && (
+                          <section className="posting-detail-section">
+                            <h3>Sözlü sınava çağrı taban puanları</h3>
+                            <p>Her görev yerine 3 aday çağrıldı. Sınav 23 Aralık 2026 saat 09.00’da GİB Eğitim Merkezi’nde (Yenimahalle, Ankara).</p>
+                            <ul className="posting-score-list">
+                              {posting.sozluSinav.puanlar.map(({ yer, puan }) => (
+                                <li key={yer}><span>{yer}</span><strong>{preciseScore.format(puan)}</strong></li>
+                              ))}
+                            </ul>
+                          </section>
+                        )}
+                        <p className="posting-updated">Son güncelleme · {posting.updated}</p>
                       </div>
                       <button type="button" onClick={() => setExpanded(null)} aria-label="Detayı kapat">
                         <X size={15} />

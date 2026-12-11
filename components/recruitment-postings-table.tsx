@@ -149,6 +149,7 @@ export default function RecruitmentPostingsTable({
             </button>
             <button role="tab" aria-selected={status === 'announced'} className={`tab ${status === 'announced' ? 'tab-active' : ''}`} onClick={() => setStatus('announced')}>
               Sonucu Açıklananlar
+              <span className="tab-count">{postings.filter((p) => p.tabanPuan !== null).length}</span>
             </button>
             <button role="tab" aria-selected={status === 'pending'} className={`tab ${status === 'pending' ? 'tab-active' : ''}`} onClick={() => setStatus('pending')}>
               Sonuç Bekleniyor

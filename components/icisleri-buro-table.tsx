@@ -332,8 +332,8 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                   onClick={() => setBuroStatus(tab.id)}
                 >
                   {tab.label}
-                  {tab.id === 'pending' && (
-                    <span className="tab-count">{BURO_POSTINGS.filter((p) => p.tabanPuan === null).length}</span>
+                  {tab.id !== 'all' && (
+                    <span className="tab-count">{BURO_POSTINGS.filter((p) => (p.tabanPuan === null) === (tab.id === 'pending')).length}</span>
                   )}
                 </button>
               ))}
