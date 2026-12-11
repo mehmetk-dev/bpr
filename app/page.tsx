@@ -30,10 +30,22 @@ type Posting = {
   sartlar: string[]
   basvuruUrl: string
   pdfUrl?: string
+  sozluSinav?: { pdfUrl: string; puanlar: { yer: string; puan: number }[] }
   updated: string
 }
 
-const GIB_COMPUTER_LOCATIONS = ['Ankara Merkez', 'Ağrı', 'İstanbul', 'Kırşehir', 'Konya', 'Ordu', 'Sinop', 'Van']
+const GIB_COMPUTER_SCORES = [
+  { yer: 'Ankara Merkez', puan: 93.95444 },
+  { yer: 'Ağrı', puan: 89.19764 },
+  { yer: 'İstanbul', puan: 92.72957 },
+  { yer: 'Kırşehir', puan: 91.29619 },
+  { yer: 'Konya', puan: 94.07811 },
+  { yer: 'Ordu', puan: 91.05454 },
+  { yer: 'Sinop', puan: 91.03201 },
+  { yer: 'Van', puan: 90.35176 },
+]
+const GIB_COMPUTER_LOCATIONS = GIB_COMPUTER_SCORES.map(({ yer }) => yer)
+const preciseScore = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 5, maximumFractionDigits: 5 })
 
 const GIB_COMPUTER_POSTING: Posting = {
   id: 5,
@@ -47,7 +59,7 @@ const GIB_COMPUTER_POSTING: Posting = {
   dateStart: '2026-12-02',
   dateEnd: '2026-12-09',
   kontenjan: GIB_COMPUTER_LOCATIONS.length,
-  tabanPuan: null,
+  tabanPuan: Math.min(...GIB_COMPUTER_SCORES.map(({ puan }) => puan)),
   notlar: 'KPSSP93 ≥ 70 · 35 yaş altı · Sözlü sınav',
   detay: `Toplam 8 Bilgisayar Teknikeri alımı yapılacaktır. Görev yerleri: ${GIB_COMPUTER_LOCATIONS.join(', ')}. Bilgisayar Programcılığı, Bilgisayar Teknolojisi, Bilgisayar Destekli Tasarım ve Animasyon veya Bilgisayar Operatörlüğü ön lisans programlarından mezun, 01.01.1991 ve sonrası doğumlu (35 yaşını doldurmamış) adaylar 2026 KPSSP93 ≥ 70 puanıyla başvurabilir. Başvurular 2–9 Aralık 2026 (saat 17.00) tarihleri arasında Kariyer Kapısı üzerinden elektronik ortamda alınır; adaylar en fazla 5 görev yeri tercih edebilir. Her görev yerindeki kontenjanın 3 katı aday sözlü sınava çağrılır. Sözlü sınav 23 Aralık 2026'da Ankara'da yapılır.`,
   sartlar: [
@@ -59,7 +71,8 @@ const GIB_COMPUTER_POSTING: Posting = {
   ],
   basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505',
   pdfUrl: '/ilan-pdfleri/gib-2026.pdf',
-  updated: '27 Kasım 2026',
+  sozluSinav: { pdfUrl: '/ilan-pdfleri/gib-2026-sozlu-sinav.pdf', puanlar: GIB_COMPUTER_SCORES },
+  updated: '11 Aralık 2026',
 }
 
 const POSTINGS: Posting[] = [
@@ -510,11 +523,12 @@ export default function Page() {
                 <td>
                   <div className="score-cell-wrap">
                     <span className="mobile-cell-label">Taban puan</span>
-                    {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
+                    {posting.tabanPuan !== null ? <span className="score-badge"><Check size={12} />{posting.sozluSinav ? preciseScore.format(posting.tabanPuan) : posting.tabanPuan.toFixed(2)}</span> : <span className="pending-badge"><span />Bekleniyor</span>}
                   </div>
                 </td>
                 <td>
                   <ul className="note-list">
+                    {posting.sozluSinav && <li>Sözlüye çağrı tabanı</li>}
                     {posting.notlar.split(' · ').map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -535,6 +549,20 @@ export default function Page() {
                       >
                         <FileDown size={14} />
                         <span className="table-icon-label">PDF Aç</span>
+                      </button>
+                    )}
+                    {posting.sozluSinav && (
+                      <button
+                        type="button"
+                        className="table-icon-btn table-icon-pdf"
+                        aria-label={`${posting.kurum} sözlü sınava çağrı PDF’i`}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, posting.sozluSinav!.pdfUrl)
+                        }}
+                      >
+                        <FileDown size={14} />
+                        <span className="table-icon-label">Çağrı PDF’i</span>
                       </button>
                     )}
                     <a
@@ -601,6 +629,17 @@ export default function Page() {
                           </div>
                         </div>
                         <p>{posting.detay} · Son güncelleme: {posting.updated}</p>
+                        {posting.sozluSinav && (
+                          <section>
+                            <strong>İl bazında sözlü sınava çağrı taban puanları (KPSS P93)</strong>
+                            <p>Sınav 23 Aralık 2026 saat 09.00’da GİB Eğitim Merkezi, Yenimahalle / Ankara’da yapılacak.</p>
+                            <ul className="note-list">
+                              {posting.sozluSinav.puanlar.map(({ yer, puan }) => (
+                                <li key={yer}>{yer} · {preciseScore.format(puan)}</li>
+                              ))}
+                            </ul>
+                          </section>
+                        )}
                         <div className="detail-checklist" onClick={(event) => event.stopPropagation()}>
                           <div className="detail-checklist-header">
                             <span>Şart &amp; Evrak Kontrol Listesi</span>

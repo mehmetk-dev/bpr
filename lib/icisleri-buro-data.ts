@@ -423,9 +423,9 @@ export const ICISLERI_BURO_ROWS: IcisleriBuroRow[] = RAW_ROWS.map(([il, teskilat
 }))
 
 export const ICISLERI_META = {
-  basvuruTarihi: '07 – 11 Aralık 2026 (Saat 16:00)',
+  basvuruTarihi: '07 – 18 Aralık 2026',
   dateStart: '2026-12-07',
-  dateEnd: '2026-12-11',
+  dateEnd: '2026-12-18',
   kpssSarti: 'KPSSP93 ≥ 60 · 4 katı aday sözlü sınava çağrılır',
   maxTercih: 30,
   duyuruUrl: 'https://www.icisleri.gov.tr',

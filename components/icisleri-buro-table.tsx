@@ -70,7 +70,7 @@ export const BURO_POSTINGS: BuroPosting[] = [
     sehir: 'Valilik (50) + 74 İl İlçeleri (307)',
     donem: 'Açıktan Alım · KPSSP93 ≥ 60',
     tur: '4/B Sözleşmeli Büro Personeli · Ön Lisans',
-    tarih: '07 – 11 Aralık 2026',
+    tarih: ICISLERI_META.basvuruTarihi,
     dateStart: ICISLERI_META.dateStart,
     dateEnd: ICISLERI_META.dateEnd,
     kontenjan: ICISLERI_BURO_ROWS.reduce((sum, r) => sum + r.kontenjan, 0),
@@ -630,8 +630,8 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
           </div>
           <div className="excel-kpi">
             <span>Başvuru Tarihleri</span>
-            <strong>07 – 11 Aralık 2026</strong>
-            <small>e-Devlet · Son saat 16:00</small>
+            <strong>{ICISLERI_META.basvuruTarihi}</strong>
+            <small>e-Devlet</small>
           </div>
           <div className="excel-kpi">
             <span>{onlySelected ? 'Seçilen Kadro' : `${activeSheet} Filtresi`}</span>
@@ -699,7 +699,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
             <div>
               <strong>Elektronik Başvuru Yeri ve İletişim</strong>
               <p>
-                Başvurular <strong>07 – 11 Aralık 2026 (saat 16:00)</strong> tarihleri arasında{' '}
+                Başvurular <strong>{ICISLERI_META.basvuruTarihi}</strong> tarihleri arasında{' '}
                 <a href={ICISLERI_META.duyuruUrl} target="_blank" rel="noopener noreferrer">www.icisleri.gov.tr</a>{' '}
                 Duyurular bölümündeki <em>“{ICISLERI_META.basvuruModulu}”</em> linki üzerinden e-Devlet ile yapılır (posta/şahsen başvuru kabul edilmez).
               </p>

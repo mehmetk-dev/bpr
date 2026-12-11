@@ -8,10 +8,25 @@ Bu dosya, **PuanPusula** üzerinde takip edilen tüm ilanların GitHub üzerinde
 
 | Kurum | Kadro / Tür | Şehir | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| **Gelir İdaresi Başkanlığı** | 4/B Sözleşmeli Tekniker · Bilgisayar | Ankara merkez + 7 il *(Ankara, Ağrı, İstanbul, Kırşehir, Konya, Ordu, Sinop, Van)* | 2 – 9 Aralık 2026 | 8 | Bekleniyor | KPSSP93 ≥ 70 · 35 yaş altı · Sözlü sınav | [gib-2026.pdf](./public/ilan-pdfleri/gib-2026.pdf) | [Kariyer Kapısı](https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505) |
+| **Gelir İdaresi Başkanlığı** | 4/B Sözleşmeli Tekniker · Bilgisayar | Ankara merkez + 7 il *(Ağrı, İstanbul, Kırşehir, Konya, Ordu, Sinop, Van)* | 2 – 9 Aralık 2026 | 8 | **89,19764** (Ağrı, sözlüye çağrı tabanı) | KPSSP93 ≥ 70 · 35 yaş altı · Sözlü sınav | [gib-2026.pdf](./public/ilan-pdfleri/gib-2026.pdf) · [Sözlü sınava çağrı PDF’i](./public/ilan-pdfleri/gib-2026-sozlu-sinav.pdf) | [Kariyer Kapısı](https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505) |
 | **Adli Tıp Kurumu Başkanlığı** | 4/B Sözleşmeli Tekniker · Bilgisayar *(KPSS 2026/2)* | Antalya Adli Tıp Grup Başkanlığı | 30 Kasım – 6 Aralık 2026 | 1 | Bekleniyor | KPSSP93 ≥ 70 · Sözlü sınav | [adli-tip-2026-2.pdf](./public/ilan-pdfleri/adli-tip-2026-2.pdf) | [Kariyer Kapısı](https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e) |
 | **Sayıştay Başkanlığı** | 4/B Sözleşmeli Programcı · Ön lisans | Başkanlık · e-Devlet başvurusu | 11 – 25 Kasım 2026 | 4 | Bekleniyor | YDS ≥ D (60) · 2+ yazılım dili | [sayistay-2026.pdf](./public/ilan-pdfleri/sayistay-2026.pdf) | [Sayıştay Duyuru](https://www.sayistay.gov.tr/duyuru/818-sozlesmeli-cozumleyici-ve-sozlesmeli-prog) |
 | **Marmara Üniversitesi** | 4/B Sözleşmeli Tekniker · T02 | İstanbul / Göztepe Yerleşkesi | 6 – 20 Kasım 2026 | 4 | Bekleniyor | Örgün lisans yok · Askerlik şartı · Sözlü sınav · Şahsen teslim | [marmara-2026.pdf](./public/ilan-pdfleri/marmara-2026.pdf) | [Marmara PDB](https://pdb.marmara.edu.tr/notice/universitemiz-sozlesmeli-personel-alimi-1) |
+
+### GİB sözlü sınava çağrı taban puanları
+
+11 Aralık 2026 tarihli duyuruda her görev yeri için sözlü sınava çağrılan 3. adayın KPSS P93 puanı açıklandı. Sınav 23 Aralık 2026 saat 09.00’da GİB Eğitim Merkezi, Yenimahalle / Ankara’da yapılacak.
+
+| Görev yeri | KPSS P93 |
+| :--- | ---: |
+| Ankara Merkez | 93,95444 |
+| Ağrı | 89,19764 |
+| İstanbul | 92,72957 |
+| Kırşehir | 91,29619 |
+| Konya | 94,07811 |
+| Ordu | 91,05454 |
+| Sinop | 91,03201 |
+| Van | 90,35176 |
 
 ---
 
@@ -19,7 +34,7 @@ Bu dosya, **PuanPusula** üzerinde takip edilen tüm ilanların GitHub üzerinde
 
 | Kurum | Kadro / Tür | Şehir / Dağılım | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| **T.C. İçişleri Bakanlığı** | 4/B Sözleşmeli Büro Personeli · Ön Lisans | Valilik (50) + 74 İl İlçeleri (307) | 07 – 11 Aralık 2026 | 357 | Bekleniyor | 3249 dahil ilgili ön lisans · KPSSP93 ≥ 60 · 4 katı sözlü · En fazla 30 tercih | [icisleri-2026-4b.pdf](./public/ilan-pdfleri/icisleri-2026-4b.pdf) | [İçişleri Duyuru](https://www.icisleri.gov.tr/2026-yili-4b-sozlesmeli-personel-alimi-sinav-ilani) |
+| **T.C. İçişleri Bakanlığı** | 4/B Sözleşmeli Büro Personeli · Ön Lisans | Valilik (50) + 74 İl İlçeleri (307) | 07 – 18 Aralık 2026 | 357 | Bekleniyor | 3249 dahil ilgili ön lisans · KPSSP93 ≥ 60 · 4 katı sözlü · En fazla 30 tercih | [icisleri-2026-4b.pdf](./public/ilan-pdfleri/icisleri-2026-4b.pdf) | [İçişleri Duyuru](https://www.icisleri.gov.tr/2026-yili-4b-sozlesmeli-personel-alimi-sinav-ilani) |
 | **Bartın Üniversitesi** | 4/B Sözleşmeli Büro Personeli · Ön Lisans *(2026-04)* | Bartın · Rektörlük | 20 Kasım – 5 Aralık 2026 | 1 | Bekleniyor | Herhangi bir ön lisans · Mülakatsız (KPSSP93 ≥ 60) · Evraklar şahsen teslim | [bartin-2026-04.pdf](./public/ilan-pdfleri/bartin-2026-04.pdf) | [Bartın Duyuru](https://www.bartin.edu.tr/duyurular/sozlesmelipersonelalimilani202604.html) |
 
 ---
