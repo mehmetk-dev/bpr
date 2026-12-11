@@ -863,3 +863,24 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .posting-score-list { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .posting-score-list > li { min-height: 34px; }
 }
+
+.posting-quota-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.posting-quota-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid #dce8e0;
+  border-radius: 8px;
+  background: #fff;
+}
+.posting-quota-list .quota-badge { flex: none; white-space: nowrap; }
+.dark-mode .posting-quota-list > li { border-color: #2b3b34; background: #192522; }

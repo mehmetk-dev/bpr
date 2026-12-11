@@ -27,6 +27,7 @@ export type RecruitmentPosting = {
   basvuruUrl: string
   pdfUrl?: string
   sozluSinav?: OralExam
+  gorevYerleri?: { yer: string; kontenjan: number }[]
   updated?: string
 }
 
@@ -85,6 +86,19 @@ export function OralExamLocations({ exam }: { exam: OralExam }) {
       <ul className="posting-location-list">
         {exam.puanlar.map(({ yer }) => (
           <li key={yer}><MapPin size={12} aria-hidden="true" />{yer}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function PostingLocations({ locations }: { locations: NonNullable<RecruitmentPosting['gorevYerleri']> }) {
+  return (
+    <section className="posting-detail-section">
+      <h3>Görev yerleri ve kontenjanlar</h3>
+      <ul className="posting-quota-list">
+        {locations.map(({ yer, kontenjan }) => (
+          <li key={yer}><span>{yer}</span><strong className="quota-badge">{kontenjan} kişi</strong></li>
         ))}
       </ul>
     </section>
@@ -434,6 +448,15 @@ export default function RecruitmentPostingsTable({
                                   <p>{exam.schedule}</p>
                                 </section>
                               </>
+                            )}
+                            {posting.gorevYerleri && <PostingLocations locations={posting.gorevYerleri} />}
+                            {posting.gorevYerleri && !checklist && posting.sartlar && (
+                              <section className="posting-detail-section">
+                                <h3>Başvuru şartları</h3>
+                                <ul className="posting-requirements">
+                                  {posting.sartlar.map((item) => <li key={item}>{item}</li>)}
+                                </ul>
+                              </section>
                             )}
                             {posting.updated && <p>Son güncelleme · {posting.updated}</p>}
                             {checklist && <div className="detail-checklist" onClick={(e) => e.stopPropagation()}>

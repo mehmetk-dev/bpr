@@ -35,6 +35,7 @@ Bu dosya, **PuanPusula** üzerinde takip edilen tüm ilanların GitHub üzerinde
 
 | Kurum | Kadro / Tür | Şehir / Dağılım | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| **Tarım ve Orman Bakanlığı** | 4/B Sözleşmeli Büro Personeli · Ön Lisans | Taşra · 13 görev yeri | 14 – 20 Aralık 2026 (23.59) | 14 | Bekleniyor | 3249 dahil ilgili ön lisans · KPSS P93 ≥ 50 · KPSS sıralaması | [Nitelik tablosu](https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-nitelik.pdf#page=3) · [Kontenjan tablosu](https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-kontenjan.pdf#page=2) | [Kariyer Kapısı](https://kariyerkapisi.gov.tr/isealim) |
 | **T.C. İçişleri Bakanlığı** | 4/B Sözleşmeli Büro Personeli · Ön Lisans | Valilik (50) + 74 İl İlçeleri (307) | 07 – 18 Aralık 2026 | 357 | Bekleniyor | 3249 dahil ilgili ön lisans · KPSSP93 ≥ 60 · 4 katı sözlü · En fazla 30 tercih | [icisleri-2026-4b.pdf](./public/ilan-pdfleri/icisleri-2026-4b.pdf) | [İçişleri Duyuru](https://www.icisleri.gov.tr/2026-yili-4b-sozlesmeli-personel-alimi-sinav-ilani) |
 | **Bartın Üniversitesi** | 4/B Sözleşmeli Büro Personeli · Ön Lisans *(2026-04)* | Bartın · Rektörlük | 20 Kasım – 5 Aralık 2026 | 1 | Bekleniyor | Herhangi bir ön lisans · Mülakatsız (KPSSP93 ≥ 60) · Evraklar şahsen teslim | [bartin-2026-04.pdf](./public/ilan-pdfleri/bartin-2026-04.pdf) | [Bartın Duyuru](https://www.bartin.edu.tr/duyurular/sozlesmelipersonelalimilani202604.html) |
 

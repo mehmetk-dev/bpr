@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowUpDown, Building2, CalendarDays, Check, CheckSquare, ChevronDown, ChevronRight, ChevronUp, Clock3, Compass, Download, ExternalLink, FileDown, FileSpreadsheet, Landmark, Mail, MapPin, Phone, Search, SlidersHorizontal, Square, Trash2, X } from 'lucide-react'
 import { EXAM_CENTERS_EK2, ICISLERI_BURO_ROWS, ICISLERI_META, type IcisleriBuroRow, type IcisleriTeskilat } from '@/lib/icisleri-buro-data'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
+import { PostingLocations, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 
 type SortKey = 'il' | 'birim' | 'gorevYeri' | 'sinavMerkezi' | 'kontenjan'
 type SortDir = 'asc' | 'desc'
@@ -30,10 +31,53 @@ type BuroPosting = {
   basvuruUrl: string
   pdfUrl?: string
   updated?: string
+  gorevYerleri?: RecruitmentPosting['gorevYerleri']
+  aramaMetni?: string
   hasExcelBreakdown?: boolean
 }
 
+const TARIM_BURO_GOREV_YERLERI = [
+  { yer: 'Ağrı İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Amasya İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Ardahan İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Artvin · Sarp Veteriner Sınır Kontrol Noktası Müdürlüğü', kontenjan: 1 },
+  { yer: 'Balıkesir · Bandırma Koyunculuk Araştırma Enstitüsü Müdürlüğü', kontenjan: 1 },
+  { yer: 'Erzincan İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Erzurum İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Hakkâri İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'İzmir · Bornova Veteriner Kontrol Enstitüsü Müdürlüğü', kontenjan: 1 },
+  { yer: 'Manisa İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Niğde İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+  { yer: 'Şırnak Zirai Karantina Müdürlüğü', kontenjan: 2 },
+  { yer: 'Tekirdağ İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
+]
+
 export const BURO_POSTINGS: BuroPosting[] = [
+  {
+    id: 'tarim-orman-2026-buro',
+    kurum: 'Tarım ve Orman Bakanlığı',
+    logoText: 'TOB',
+    sehir: 'Taşra · 13 görev yeri',
+    aramaMetni: TARIM_BURO_GOREV_YERLERI.map(({ yer }) => yer).join(' '),
+    donem: 'Açıktan Alım · 2026',
+    tur: '4/B Sözleşmeli Büro Personeli · Ön Lisans',
+    tarih: '14 – 20 Aralık 2026',
+    dateStart: '2026-12-14',
+    dateEnd: '2026-12-20',
+    kontenjan: TARIM_BURO_GOREV_YERLERI.reduce((toplam, yer) => toplam + yer.kontenjan, 0),
+    tabanPuan: null,
+    notlar: 'KPSS P93 ≥ 50 · 3249 dahil · KPSS sıralaması',
+    detay: '12. alt ilan kapsamında taşra teşkilatına 14 Büro Personeli alınacak. Başvurular 20 Aralık 2026 saat 23.59’a kadar Kariyer Kapısı üzerinden yapılacak.',
+    sartlar: [
+      'Bilgisayar Programcılığı veya nitelik tablosunda belirtilen diğer ön lisans programlarından mezun olmak',
+      '2026 KPSS P93 puanı en az 50 olmak',
+      'Görevini yapmaya engel sağlık sorunu bulunmamak',
+    ],
+    gorevYerleri: TARIM_BURO_GOREV_YERLERI,
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
+    pdfUrl: 'https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-nitelik.pdf#page=3',
+    updated: '11 Aralık 2026',
+  },
   {
     id: 'bartin-2026-04',
     kurum: 'Bartın Üniversitesi',
@@ -164,6 +208,10 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
   const activeSheet: IcisleriTeskilat = activeTab === 'İlçe' ? 'İlçe' : 'Valilik'
 
   function openPostingPdf(title: string, url: string) {
+    if (url.startsWith('https://')) {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      return
+    }
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
       window.open(url, '_blank', 'noopener,noreferrer')
       return
@@ -271,7 +319,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
         return b.dateStart.localeCompare(a.dateStart)
       })
       .filter((posting) => {
-        const matchesQuery = `${posting.kurum} ${posting.sehir}`.toLocaleLowerCase('tr').includes(q)
+        const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(q)
         const matchesStatus = buroStatus === 'all' || (buroStatus === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
         const matchesDateStatus = buroDateFilter === 'all' || getBuroDateStatusKey(posting, todayInTurkey) === buroDateFilter
         return matchesQuery && matchesStatus && matchesDateStatus && (buroPeriod === 'all' || posting.donem === buroPeriod)
@@ -537,6 +585,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                                 </div>
                               </div>
                               <p>{posting.detay}{posting.updated ? ` · Son güncelleme: ${posting.updated}` : ''}</p>
+                              {posting.gorevYerleri && <PostingLocations locations={posting.gorevYerleri} />}
                               {posting.sartlar && posting.sartlar.length > 0 && (
                                 <div className="detail-checklist" onClick={(e) => e.stopPropagation()}>
                                   <div className="detail-checklist-header">
