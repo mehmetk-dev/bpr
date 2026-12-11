@@ -187,6 +187,10 @@ export default function RecruitmentPostingsTable({
   }, [query, status, dateFilter, period, todayInTurkey, postings])
 
   const openPostingPdf = (title: string, url: string) => {
+    if (url.startsWith('https://')) {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      return
+    }
     if (typeof window !== 'undefined' && window.innerWidth <= 768) {
       window.location.assign(`/ilan-pdf?file=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`)
       return

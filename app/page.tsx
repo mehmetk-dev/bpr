@@ -16,6 +16,7 @@ type Posting = {
   kurum: string
   sehir: string
   logo?: string
+  logoText?: string
   logoVariant?: 'wordmark'
   aramaMetni?: string
   donem: string
@@ -78,6 +79,30 @@ const GIB_COMPUTER_POSTING: Posting = {
 }
 
 const POSTINGS: Posting[] = [
+  {
+    id: 6,
+    kurum: 'Doğa Koruma ve Milli Parklar Genel Müdürlüğü',
+    sehir: 'Ankara · Merkez Teşkilatı',
+    logoText: 'DKMP',
+    aramaMetni: 'DKMP Tarım ve Orman Bakanlığı',
+    donem: 'Açıktan Alım · 2026',
+    tur: '4/B Sözleşmeli Tekniker · Bilgisayar',
+    tarih: '4 – 13 Aralık 2026',
+    dateStart: '2026-12-04',
+    dateEnd: '2026-12-13',
+    kontenjan: 1,
+    tabanPuan: null,
+    notlar: 'KPSS P93 ≥ 70 · Mülakatsız · Sağlık beyanı',
+    detay: 'Ankara Merkez Teşkilatına 1 Bilgisayar Teknikeri alınacak. Başvuru Kariyer Kapısı üzerinden 13 Aralık 2026 saat 23.59’a kadar yapılabilir. Yerleştirme 2026 KPSS P93 sıralamasıyla yapılır.',
+    sartlar: [
+      'Bilgisayar Programcılığı, ilanda sayılan ilgili ön lisans programlarından biri veya YÖK onaylı dengi',
+      '2026 KPSS P93 en az 70 puan',
+      'Görevi yapmaya engel sağlık sorunu bulunmaması ve sağlık beyan formunun PDF olarak yüklenmesi',
+    ],
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959',
+    pdfUrl: 'https://kariyerkapisi.gov.tr/Ups/Evraklar/dogakoruma-031226-merkezdagilim.pdf',
+    updated: '11 Aralık 2026',
+  },
   {
     id: 1,
     kurum: 'Marmara Üniversitesi',
@@ -282,6 +307,10 @@ export default function Page() {
   }, [])
 
   function openPostingPdf(title: string, url: string) {
+    if (url.startsWith('https://')) {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      return
+    }
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
       window.open(url, '_blank', 'noopener,noreferrer')
       return
@@ -522,7 +551,7 @@ export default function Page() {
                 className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${exam ? 'posting-row-with-score-menu' : ''} ${statusMeta.rowClass}`}
                 onClick={() => setExpanded(isExpanded ? null : posting.id)}
               >
-                <td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td>
+                <td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.logoText ?? posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td>
                 <td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td>
                 <td><div className="date-copy"><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span><span className={statusMeta.labelClass}>{statusMeta.label}</span></div></td>
                 <td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td>
