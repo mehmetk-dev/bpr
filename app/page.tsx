@@ -519,7 +519,7 @@ export default function Page() {
           return (
             <Fragment key={posting.id}>
               <tr
-                className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${statusMeta.rowClass}`}
+                className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${exam ? 'posting-row-with-score-menu' : ''} ${statusMeta.rowClass}`}
                 onClick={() => setExpanded(isExpanded ? null : posting.id)}
               >
                 <td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td>

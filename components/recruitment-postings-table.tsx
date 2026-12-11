@@ -288,7 +288,7 @@ export default function RecruitmentPostingsTable({
               return (
                 <Fragment key={posting.id}>
                   <tr
-                    className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${dateMeta.rowClass}`}
+                    className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${exam ? 'posting-row-with-score-menu' : ''} ${dateMeta.rowClass}`}
                     onClick={() => setExpandedId(isExpanded ? null : posting.id)}
                   >
                     <td>
