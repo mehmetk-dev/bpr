@@ -118,9 +118,10 @@ const POSTINGS: Posting[] = [
     dateStart: '2026-11-06',
     dateEnd: '2026-11-20',
     kontenjan: 4,
-    tabanPuan: null,
-    notlar: 'Örgün lisans yok · Askerlik şartı · Sözlü sınav · Şahsen teslim',
-    detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir; örgün lisans öğrencisi olan adaylar kabul edilmez. Erkek adaylar için askerlik şartı: askerlikle ilişiği bulunmamak (tamamlanmış veya muaf olmak). Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav tarihi 17 Aralık 2026; taban puan ve sonuç henüz açıklanmadı.',
+    tabanPuan: 83.55933,
+    tavanPuan: 91.98956,
+    notlar: 'Örgün lisans yok · Askerlik şartı · Sözlüye çağrı · Şahsen teslim',
+    detay: 'T02 kodlu Tekniker pozisyonu için 4 kişi alınacaktır. Bilgisayar Programcılığı ve ilanda belirtilen diğer ilgili önlisans programlarından mezuniyet şartı aranır. Son başvuru tarihinde 30 yaşını doldurmamış olmak ve örgün lisans öğrencisi olmamak gerekir; örgün lisans öğrencisi olan adaylar kabul edilmez. Erkek adaylar için askerlik şartı: askerlikle ilişiği bulunmamak (tamamlanmış veya muaf olmak). Başvuru Kariyer Kapısı üzerinden yapılmalı; Aday Başvuru Bilgileri belgesi ve istenen evraklar başvuru süresi içinde Marmara Üniversitesi Göztepe Yerleşkesi Personel Daire Başkanlığına şahsen teslim edilmelidir. Sözlü sınav 17 Aralık 2026 saat 14.00’te yapılacak; kontenjanın 3 katı olan 12 aday KPSS P93 91,98956 tavan ve 83,55933 taban puanla sözlü sınava çağrıldı.',
     sartlar: [
       'Bilgisayar Programcılığı / ilgili ön lisans mezuniyeti',
       'Son başvuru tarihinde 30 yaşını doldurmamış olmak',
@@ -130,7 +131,7 @@ const POSTINGS: Posting[] = [
     ],
     basvuruUrl: 'https://pdb.marmara.edu.tr/notice/universitemiz-sozlesmeli-personel-alimi-1',
     pdfUrl: '/ilan-pdfleri/marmara-2026.pdf',
-    updated: '17 Kasım 2026',
+    updated: '15 Aralık 2026',
   },
   {
     id: 3,
