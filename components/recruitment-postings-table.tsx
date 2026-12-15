@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import { CalendarDays, Check, CheckSquare, ChevronDown, ChevronRight, Clock3, ExternalLink, FileDown, MapPin, Search, SlidersHorizontal, Square, X } from 'lucide-react'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
+import TablePagination, { useTablePagination } from '@/components/table-pagination'
 
 export type RecruitmentPosting = {
   id: string
@@ -21,6 +22,7 @@ export type RecruitmentPosting = {
   dateEnd: string
   kontenjan: number
   tabanPuan: number | null
+  tavanPuan?: number | null
   notlar: string
   detay?: string
   sartlar?: string[]
@@ -42,6 +44,51 @@ const preciseScore = new Intl.NumberFormat('tr-TR', {
   maximumFractionDigits: 5,
 })
 
+export function PostingScoreCell({
+  tabanPuan,
+  tavanPuan,
+  exam,
+  scoreExpanded,
+  scorePanelId,
+  onToggle,
+  onPdf,
+}: {
+  tabanPuan: number | null
+  tavanPuan?: number | null
+  exam?: OralExam
+  scoreExpanded: boolean
+  scorePanelId: string
+  onToggle: () => void
+  onPdf: () => void
+}) {
+  if (exam && tabanPuan !== null) {
+    return (
+      <OralExamScore
+        score={tabanPuan}
+        expanded={scoreExpanded}
+        panelId={scorePanelId}
+        onToggle={onToggle}
+        onPdf={onPdf}
+      />
+    )
+  }
+
+  if (tabanPuan !== null) {
+    return (
+      <>
+        <span className="score-badge">
+          <Check size={12} />
+          {preciseScore.format(tabanPuan)}
+        </span>
+        {tavanPuan != null && (
+          <span className="score-ceiling">Tavan: {preciseScore.format(tavanPuan)}</span>
+        )}
+      </>
+    )
+  }
+
+  return <span className="pending-badge"><span />Bekleniyor</span>
+}
 export function OralExamScore({ score, expanded, panelId, onToggle, onPdf }: {
   score: number
   expanded: boolean
@@ -199,6 +246,7 @@ export default function RecruitmentPostingsTable({
       return matchesQuery && matchesStatus && matchesDateStatus && (period === 'all' || posting.donem === period)
     })
   }, [query, status, dateFilter, period, todayInTurkey, postings])
+  const pagination = useTablePagination(filtered, JSON.stringify([query, status, dateFilter, period]))
 
   const openPostingPdf = (title: string, url: string) => {
     if (url.startsWith('https://')) {
@@ -280,7 +328,7 @@ export default function RecruitmentPostingsTable({
         </div>
       </div>
 
-      <div className="table-wrap">
+      <div className="table-wrap" ref={pagination.tableRef}>
         <table className="postings-table">
           <thead>
             <tr>
@@ -295,7 +343,7 @@ export default function RecruitmentPostingsTable({
             </tr>
           </thead>
           <tbody>
-            {filtered.map((posting) => {
+            {pagination.rows.map((posting) => {
               const isExpanded = expandedId === posting.id
               const exam = posting.sozluSinav
               const scoreExpanded = expandedScoreId === posting.id
@@ -336,15 +384,15 @@ export default function RecruitmentPostingsTable({
                     <td>
                       <div className="score-cell-wrap">
                         <span className="mobile-cell-label">Taban puan</span>
-                        {exam && posting.tabanPuan !== null ? (
-                          <OralExamScore score={posting.tabanPuan} expanded={scoreExpanded} panelId={scorePanelId}
-                            onToggle={() => setExpandedScoreId(scoreExpanded ? null : posting.id)}
-                            onPdf={() => openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, exam.pdfUrl)} />
-                        ) : posting.tabanPuan !== null ? (
-                          <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span>
-                        ) : (
-                          <span className="pending-badge"><span />Bekleniyor</span>
-                        )}
+                        <PostingScoreCell
+                          tabanPuan={posting.tabanPuan}
+                          tavanPuan={posting.tavanPuan}
+                          exam={exam}
+                          scoreExpanded={scoreExpanded}
+                          scorePanelId={scorePanelId}
+                          onToggle={() => setExpandedScoreId(scoreExpanded ? null : posting.id)}
+                          onPdf={() => openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, exam!.pdfUrl)}
+                        />
                       </div>
                     </td>
                     <td>
@@ -389,7 +437,7 @@ export default function RecruitmentPostingsTable({
                     <td>
                       <button
                         type="button"
-                        className="expand-btn"
+                        className="row-toggle"
                         aria-expanded={isExpanded}
                         aria-label={`${posting.kurum} detayını ${isExpanded ? 'kapat' : 'aç'}`}
                         onClick={(event) => {
@@ -499,6 +547,7 @@ export default function RecruitmentPostingsTable({
         )}
       </div>
 
+      <TablePagination label={`${title} sayfaları`} {...pagination.controls} />
       <div className="table-bottom">
         {summary && <span><span className="bottom-dot" /> {summary}</span>}
         <span>Son kontrol: {lastChecked}</span>

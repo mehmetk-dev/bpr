@@ -1,14 +1,15 @@
 'use client'
 
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown, Keyboard, Shield, List } from 'lucide-react'
 import BranchRankingDialog from '@/components/branch-ranking-dialog'
 import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-table'
 import VhkiPostingsTable, { VHKI_POSTINGS } from '@/components/vhki-postings-table'
 import ZabitaPostingsTable, { ZABITA_POSTINGS } from '@/components/zabita-postings-table'
-import RecruitmentPostingsTable, { OralExamLocations, OralExamScore, OralExamScoreRow, type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import RecruitmentPostingsTable, { OralExamLocations, OralExamScoreRow, PostingScoreCell, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
+import TablePagination, { useTablePagination } from '@/components/table-pagination'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
 
 type Posting = {
@@ -26,6 +27,7 @@ type Posting = {
   dateEnd: string
   kontenjan: number
   tabanPuan: number | null
+  tavanPuan?: number | null
   notlar: string
   detay: string
   sartlar: string[]
@@ -165,9 +167,10 @@ const POSTINGS: Posting[] = [
     dateStart: '2026-11-30',
     dateEnd: '2026-12-06',
     kontenjan: 1,
-    tabanPuan: null,
-    notlar: 'KPSSP93 ≥ 70 · Sözlü sınav',
-    detay: 'Adli Tıp Kurumunun 2026-2 ilanı kapsamında Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı, Bilgisayar Programcılığı (İnternet), Bilgisayar Programlama, Bilgisayar Teknolojisi ve Programlama veya Web Teknolojileri ve Programlama ön lisans programlarından mezuniyet ve 2026 KPSS P93 en az 70 puan şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Kontenjanın 3 katı aday İstanbul merkez binasında yapılacak sözlü sınava çağrılır.',
+    tabanPuan: 94.80088,
+    tavanPuan: 96.57076,
+    notlar: 'KPSSP93 ≥ 70 · Sözlü sınav · Sözlüye çağrı',
+    detay: 'Adli Tıp Kurumunun 2026-2 ilanı kapsamında Antalya Adli Tıp Grup Başkanlığında 1 Bilgisayar Teknikeri pozisyonu. Bilgisayar Programcılığı, Bilgisayar Programcılığı (İnternet), Bilgisayar Programlama, Bilgisayar Teknolojisi ve Programlama veya Web Teknolojileri ve Programlama ön lisans programlarından mezuniyet ve 2026 KPSS P93 en az 70 puan şartı aranır. Başvurular 30 Kasım–6 Aralık 2026 tarihleri arasında e-Devlet Kariyer Kapısı üzerinden alınır; şahsen veya posta ile başvuru kabul edilmez. Her aday yalnızca bir pozisyona başvurabilir. Kontenjanın 3 katı aday İstanbul merkez binasında yapılacak sözlü sınava çağrılır. Sözlü sınava çağrılan adaylar arasında KPSS P93 tavan puan 96,57076, taban puan 94,80088 olarak açıklandı.',
     sartlar: [
       'Bilgisayar Programcılığı / ilişkili ön lisans mezuniyeti',
       '2026 KPSS P93 en az 70 puan',
@@ -176,7 +179,7 @@ const POSTINGS: Posting[] = [
     ],
     basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e',
     pdfUrl: '/ilan-pdfleri/adli-tip-2026-2.pdf',
-    updated: '20 Kasım 2026',
+    updated: '15 Aralık 2026',
   },
   GIB_COMPUTER_POSTING,
 ]
@@ -191,6 +194,7 @@ type PostingDateStatus = 'active' | 'upcoming' | 'expired'
 type DateFilter = 'all' | PostingDateStatus
 
 const CHECKLIST_STORAGE_KEY = 'puanpusula:checklist'
+const THEME_STORAGE_KEY = 'puanpusula:theme'
 
 const DATE_STATUS_ORDER: Record<PostingDateStatus, number> = {
   active: 0,
@@ -269,7 +273,7 @@ export default function Page() {
   const [status, setStatus] = useState('all')
   const [dateFilter, setDateFilter] = useState<DateFilter>('all')
   const [period, setPeriod] = useState('all')
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(true)
   const [expandedScoreId, setExpandedScoreId] = useState<number | null>(null)
   const [expanded, setExpanded] = useState<number | null>(null)
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
@@ -279,6 +283,14 @@ export default function Page() {
   const [todayInTurkey, setTodayInTurkey] = useState(getTodayInTurkey)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const searchInputRef = useRef<HTMLInputElement>(null)
+
+  useLayoutEffect(() => {
+    try {
+      if (window.localStorage.getItem(THEME_STORAGE_KEY) === 'light') setDark(false)
+    } catch {
+      // Keep the default theme when storage is unavailable.
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -319,6 +331,16 @@ export default function Page() {
     setPdfPreview({ title, url })
   }
 
+  function toggleTheme() {
+    const nextDark = !dark
+    setDark(nextDark)
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light')
+    } catch {
+      // The theme still changes for the current page.
+    }
+  }
+
   function toggleChecklistItem(postingId: number, index: number) {
     const key = `${postingId}-${index}`
     setCheckedItems((prev) => {
@@ -349,8 +371,8 @@ export default function Page() {
   )
   const stats = useMemo(() => {
     const workspaces = {
-      all: { postings: ALL_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Takip edilen tüm alımlar' },
-      postings: { postings: POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: '3249 alan alımları' },
+      all: { postings: ALL_POSTINGS, updatedLabel: '15 Aralık', updatedDay: '2026 · Salı', scopeLabel: 'Takip edilen tüm alımlar' },
+      postings: { postings: POSTINGS, updatedLabel: '15 Aralık', updatedDay: '2026 · Salı', scopeLabel: '3249 alan alımları' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
       zabita: { postings: ZABITA_POSTINGS, updatedLabel: '5 Aralık', updatedDay: '2026 · Cumartesi', scopeLabel: 'Zabıta memuru alımları' },
@@ -373,6 +395,7 @@ export default function Page() {
     const matchesDateStatus = dateFilter === 'all' || getPostingDateStatus(posting, todayInTurkey) === dateFilter
     return matchesQuery && matchesStatus && matchesDateStatus && (period === 'all' || posting.donem === period)
   })
+  const pagination = useTablePagination(filtered, JSON.stringify([activeWorkspace, query, status, dateFilter, period]))
 
   return (
     <main className={dark ? 'app-shell dark-mode' : 'app-shell'}>
@@ -386,7 +409,7 @@ export default function Page() {
         <div className="topbar-right">
           <span className="live-indicator"><i /> 2026 KPSS sonrası ilan takibi</span>
           <span className="topbar-divider" />
-          <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Açık temaya geç' : 'Koyu temaya geç'}>
+          <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? 'Açık temaya geç' : 'Koyu temaya geç'}>
             {dark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
         </div>
@@ -539,7 +562,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="table-wrap"><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th>İLAN PDF</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{filtered.map((posting) => {
+        <div className="table-wrap" ref={pagination.tableRef}><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th>İLAN PDF</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{pagination.rows.map((posting) => {
           const isExpanded = expanded === posting.id
           const exam = posting.sozluSinav
           const scoreExpanded = expandedScoreId === posting.id
@@ -559,15 +582,15 @@ export default function Page() {
                 <td>
                   <div className="score-cell-wrap">
                     <span className="mobile-cell-label">Taban puan</span>
-                    {exam && posting.tabanPuan !== null ? (
-                      <OralExamScore score={posting.tabanPuan} expanded={scoreExpanded} panelId={scorePanelId}
-                        onToggle={() => setExpandedScoreId(scoreExpanded ? null : posting.id)}
-                        onPdf={() => openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, exam.pdfUrl)} />
-                    ) : posting.tabanPuan !== null ? (
-                      <span className="score-badge"><Check size={12} />{posting.tabanPuan.toFixed(2)}</span>
-                    ) : (
-                      <span className="pending-badge"><span />Bekleniyor</span>
-                    )}
+                    <PostingScoreCell
+                      tabanPuan={posting.tabanPuan}
+                      tavanPuan={posting.tavanPuan}
+                      exam={exam}
+                      scoreExpanded={scoreExpanded}
+                      scorePanelId={scorePanelId}
+                      onToggle={() => setExpandedScoreId(scoreExpanded ? null : posting.id)}
+                      onPdf={() => openPostingPdf(`${posting.kurum} · Sözlü sınava çağrı`, exam!.pdfUrl)}
+                    />
                   </div>
                 </td>
                 <td>
@@ -704,6 +727,7 @@ export default function Page() {
         })}</tbody></table>
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button type="button" onClick={() => { setQuery(''); setPeriod('all'); setStatus('all'); setDateFilter('all') }}>Filtreleri temizle</button></div>}
         </div>
+        <TablePagination label="Tekniker ve programcı ilanı sayfaları" {...pagination.controls} />
         <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 11 Aralık 2026</span></div>
       </section>
       )}

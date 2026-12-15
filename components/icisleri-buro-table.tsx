@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowUpDown, Building2, CalendarDays, Check, CheckSquare, ChevronDown, ChevronRight, ChevronUp, Clock3, Compass, Download, ExternalLink, FileDown, FileSpreadsheet, Landmark, Mail, MapPin, Phone, Search, SlidersHorizontal, Square, Trash2, X } from 'lucide-react'
 import { EXAM_CENTERS_EK2, ICISLERI_BURO_ROWS, ICISLERI_META, type IcisleriBuroRow, type IcisleriTeskilat } from '@/lib/icisleri-buro-data'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
+import TablePagination, { useTablePagination } from '@/components/table-pagination'
 import { PostingLocations, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 
 type SortKey = 'il' | 'birim' | 'gorevYeri' | 'sinavMerkezi' | 'kontenjan'
@@ -327,6 +328,9 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
       })
   }, [buroQuery, buroStatus, buroDateFilter, buroPeriod, todayInTurkey])
 
+  const postingPagination = useTablePagination(filteredBuroPostings, JSON.stringify([buroQuery, buroStatus, buroDateFilter, buroPeriod]))
+  const rosterPagination = useTablePagination(filteredRows, JSON.stringify([excelOpen, activeTab, query, ilFilter, birimFilter, sinavFilter, sortKey, sortDir]))
+
   const filteredQuota = useMemo(() => filteredRows.reduce((sum, r) => sum + r.kontenjan, 0), [filteredRows])
   const totalQuota = useMemo(() => ICISLERI_BURO_ROWS.reduce((sum, r) => sum + r.kontenjan, 0), [])
   const valilikRows = useMemo(() => ICISLERI_BURO_ROWS.filter((r) => r.teskilat === 'Valilik'), [])
@@ -433,7 +437,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
           </div>
         </div>
 
-        <div className="table-wrap buro-table-wrap">
+        <div className="table-wrap buro-table-wrap" ref={postingPagination.tableRef}>
           <table className="postings-table">
             <thead>
               <tr>
@@ -448,7 +452,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
               </tr>
             </thead>
             <tbody>
-              {filteredBuroPostings.map((posting) => {
+              {postingPagination.rows.map((posting) => {
                 const statusMeta = getBuroDateStatus(posting, todayInTurkey)
                 const isExpanded = expandedBuroId === posting.id
                 const doneCount = (posting.sartlar ?? []).filter((_, idx) => Boolean(buroChecklist[`${posting.id}-${idx}`])).length
@@ -637,6 +641,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
             </div>
           )}
         </div>
+        <TablePagination label="Büro personeli ilanı sayfaları" {...postingPagination.controls} />
         <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 28 Kasım 2026</span></div>
       </div>
 
@@ -849,6 +854,21 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
               ))}
             </select>
           </label>
+          <div className="excel-mobile-sort">
+            <label className="period-select excel-select">
+              <ArrowUpDown size={14} aria-hidden="true" />
+              <select value={sortKey} onChange={(e) => handleSort(e.target.value as SortKey)} aria-label="Kadroları sırala">
+                <option value="il">İle göre sırala</option>
+                <option value="birim">Birime göre sırala</option>
+                <option value="gorevYeri">Görev yerine göre sırala</option>
+                <option value="sinavMerkezi">Sınav merkezine göre sırala</option>
+                <option value="kontenjan">Kontenjana göre sırala</option>
+              </select>
+            </label>
+            <button type="button" className="excel-pill-btn" onClick={() => handleSort(sortKey)} aria-label={`Sıralama yönü: ${sortDir === 'asc' ? 'artan' : 'azalan'}. Yönü değiştir`}>
+              {sortDir === 'asc' ? 'Artan' : 'Azalan'}
+            </button>
+          </div>
         </div>
 
         {(selectedIds.length > 0 || query || ilFilter !== 'all' || birimFilter !== 'all' || sinavFilter !== 'all' || limitNotice) && (
@@ -881,7 +901,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
         )}
       </div>
 
-      <div className="excel-table-wrap">
+      <div className="excel-table-wrap" ref={rosterPagination.tableRef}>
         <table className="excel-table">
           <thead>
             <tr>
@@ -923,11 +943,11 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
             </tr>
           </thead>
           <tbody>
-            {filteredRows.map((row, idx) => {
+            {rosterPagination.rows.map((row, idx) => {
               const isSelected = selectedIds.includes(row.id)
               return (
                 <tr key={row.id} className={isSelected ? 'excel-row-selected' : undefined}>
-                  <td className="excel-col-num">{idx + 1}</td>
+                  <td className="excel-col-num">{rosterPagination.offset + idx + 1}</td>
                   <td className="excel-col-check">
                     <button
                       type="button"
@@ -947,9 +967,10 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                       </span>
                     </td>
                   )}
-                  <td>{row.birim}</td>
+                  <td><span className="mobile-cell-label">Bulunduğu birim</span>{row.birim}</td>
                   {(activeSheet === 'İlçe' || onlySelected) && (
                     <td className="excel-cell-place">
+                      <span className="mobile-cell-label">Görev yeri</span>
                       {row.gorevYeri.includes(' / ') ? (
                         <>
                           <strong>{row.gorevYeri.split(' / ')[0]}</strong>
@@ -960,8 +981,9 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                       )}
                     </td>
                   )}
-                  <td className="excel-cell-exam">{row.sinavMerkezi}</td>
+                  <td className="excel-cell-exam"><span className="mobile-cell-label">Sözlü sınav merkezi</span>{row.sinavMerkezi}</td>
                   <td className="excel-col-quota">
+                    <span className="mobile-cell-label">Kontenjan</span>
                     <span className="excel-quota-pill">{row.kontenjan}</span>
                   </td>
                 </tr>
@@ -977,6 +999,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
           </tbody>
         </table>
       </div>
+      <TablePagination label="İçişleri kadro sayfaları" {...rosterPagination.controls} />
         </>
       )}
         </>

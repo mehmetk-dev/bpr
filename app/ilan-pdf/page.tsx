@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ArrowLeft, ExternalLink, FileDown } from 'lucide-react'
 
 type PdfViewerPageProps = {
   searchParams: Promise<{ file?: string; title?: string }>
@@ -29,17 +30,22 @@ export default async function PdfViewerPage({ searchParams }: PdfViewerPageProps
       <main style={{ padding: '40px 24px', fontFamily: 'sans-serif', color: '#17352d' }}>
         <h1>PDF bulunamadı</h1>
         <p>Geçerli bir ilan PDF dosyası seçilmedi.</p>
+        <a href="/">İlan listesine dön</a>
       </main>
     )
   }
 
   return (
-    <main style={{ width: '100vw', height: '100dvh', margin: 0, padding: 0, overflow: 'hidden', background: '#1b2420' }}>
-      <iframe
-        src={file}
-        title={`${title} · Resmî İlan PDF`}
-        style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
-      />
+    <main className="pdf-viewer">
+      <header className="pdf-viewer-header">
+        <h1>{title}</h1>
+        <nav aria-label="PDF işlemleri">
+          <a href="/"><ArrowLeft size={16} aria-hidden="true" /> İlan listesi</a>
+          <a href={file} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} aria-hidden="true" /> PDF’yi aç</a>
+          <a href={file} download><FileDown size={16} aria-hidden="true" /> İndir</a>
+        </nav>
+      </header>
+      <iframe src={file} title={`${title} · Resmî İlan PDF`} />
     </main>
   )
 }
