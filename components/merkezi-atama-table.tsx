@@ -43,18 +43,17 @@ function getTermStatusMeta(dateStart: string, dateEnd: string, today: string) {
   return { className: 'status-label-active', label: 'Tercihler açık' }
 }
 
-function getBadgeStyle(code: string): { background: string; color: string; border?: string } {
+function getBadgeClass(code: string): string {
   const meta = NITELIK_ACIKLAMALARI[code]
-  if (code === '3249') return { background: 'rgba(16, 185, 129, 0.16)', color: '#0f766e', border: '1px solid rgba(16, 185, 129, 0.35)' }
-  if (code === '3001') return { background: 'rgba(59, 130, 246, 0.14)', color: '#1d4ed8', border: '1px solid rgba(59, 130, 246, 0.3)' }
-  if (meta?.tag === 'silah') return { background: 'rgba(220, 38, 38, 0.14)', color: '#b91c1c', border: '1px solid rgba(220, 38, 38, 0.3)' }
-  if (meta?.tag === 'kart') return { background: 'rgba(217, 119, 6, 0.16)', color: '#b45309', border: '1px solid rgba(217, 119, 6, 0.32)' }
-  if (meta?.tag === 'ehliyet') return { background: 'rgba(124, 58, 237, 0.13)', color: '#6d28d9', border: '1px solid rgba(124, 58, 237, 0.28)' }
-  if (meta?.tag === 'cinsiyet') return { background: 'rgba(100, 116, 139, 0.14)', color: '#475569' }
+  if (code === '3249') return 'merkezi-badge merkezi-badge-3249'
+  if (code === '3001') return 'merkezi-badge merkezi-badge-3001'
+  if (meta?.tag === 'silah') return 'merkezi-badge merkezi-badge-silah'
+  if (meta?.tag === 'kart') return 'merkezi-badge merkezi-badge-kart'
+  if (meta?.tag === 'ehliyet') return 'merkezi-badge merkezi-badge-ehliyet'
   if (meta?.tag === 'nakil' || meta?.tag === 'vardiya' || meta?.tag === 'arazi') {
-    return { background: 'rgba(14, 116, 144, 0.12)', color: '#0e7490' }
+    return 'merkezi-badge merkezi-badge-info'
   }
-  return { background: 'rgba(148, 163, 184, 0.15)', color: '#475569' }
+  return 'merkezi-badge merkezi-badge-neutral'
 }
 
 function getSpecialMatches(row: MerkeziRow, filter: SpecialFilter): boolean {
@@ -631,30 +630,25 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
                     </td>
                     <td>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                        {row.nitelikler.map((code) => {
-                          const meta = NITELIK_ACIKLAMALARI[code]
-                          const st = getBadgeStyle(code)
-                          return (
-                            <span
-                              key={code}
-                              title={meta ? `${code}: ${meta.detay}` : code}
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                padding: '2px 6px',
-                                borderRadius: 999,
-                                fontSize: 9.5,
-                                fontWeight: 700,
-                                whiteSpace: 'nowrap',
-                                ...st,
-                              }}
-                            >
-                              {code === '3249' || code === '3001'
-                                ? code
-                                : meta?.kisa ?? code}
-                            </span>
-                          )
-                        })}
+                        {row.nitelikler
+                          .filter((code) => {
+                            if (code === '6551' && (row.nitelikler.includes('7303') || row.nitelikler.includes('7304'))) {
+                              return false
+                            }
+                            return true
+                          })
+                          .map((code) => {
+                            const meta = NITELIK_ACIKLAMALARI[code]
+                            return (
+                              <span
+                                key={code}
+                                className={getBadgeClass(code)}
+                                title={meta ? `${code}: ${meta.detay}` : code}
+                              >
+                                {code === '3249' || code === '3001' ? code : meta?.kisa ?? code}
+                              </span>
+                            )
+                          })}
                         {!hasCard && !isArmed && !hasLicense && row.category === '3001-genel' && (
                           <span style={{ fontSize: 9.5, opacity: 0.65 }}>Ek belge yok</span>
                         )}

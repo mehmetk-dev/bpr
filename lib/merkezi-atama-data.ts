@@ -51,12 +51,12 @@ export const NITELIK_ACIKLAMALARI: Record<
   '7300': { kisa: 'Vardiyalı', detay: 'Bu kadro/pozisyonda vardiya sistemi uygulanmaktadır.', tag: 'vardiya' },
   '7302': { kisa: 'Şoför Özel Şartı', detay: 'Karayolları Trafik Yönetmeliği 75. madde sürücü belgesi şartlarını taşımak.', tag: 'ehliyet' },
   '7303': {
-    kisa: 'Güvenlik (Silahsız)',
+    kisa: 'Silahsız kart',
     detay: '5188 sayılı Kanun md. 10: 18+ yaş, arşiv araştırması, özel güvenlik temel eğitimi.',
     tag: 'kart',
   },
   '7304': {
-    kisa: 'Silahlı Güvenlik (21+ yaş)',
+    kisa: 'Silahlı kart (21+)',
     detay: '24 Aralık 2005 ve öncesi doğumlu olmak (21+ yaş), “silahlı özel güvenlik görevlisi olur” sağlık kurulu raporu ve güvenlik soruşturması.',
     tag: 'silah',
   },
