@@ -2,15 +2,17 @@
 
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown, Keyboard, Shield, List } from 'lucide-react'
+import { Search, Sun, Moon, ChevronDown, MapPin, CalendarDays, Users, ArrowUpRight, SlidersHorizontal, GraduationCap, Building2, Clock3, Check, ChevronRight, TrendingUp, X, ExternalLink, CheckSquare, Square, FileSpreadsheet, FileDown, Keyboard, Shield, List, Landmark } from 'lucide-react'
 import BranchRankingDialog from '@/components/branch-ranking-dialog'
 import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-table'
 import VhkiPostingsTable, { VHKI_POSTINGS } from '@/components/vhki-postings-table'
 import ZabitaPostingsTable, { ZABITA_POSTINGS } from '@/components/zabita-postings-table'
+import MerkeziAtamaTable from '@/components/merkezi-atama-table'
 import RecruitmentPostingsTable, { OralExamLocations, OralExamScoreRow, PostingScoreCell, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import TablePagination, { useTablePagination } from '@/components/table-pagination'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
+import { MERKEZI_ATAMA_TERMS } from '@/lib/merkezi-atama-data'
 
 type Posting = {
   id: number
@@ -280,7 +282,7 @@ export default function Page() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
-  const [activeWorkspace, setActiveWorkspace] = useState<'all' | 'postings' | 'icisleri' | 'vhki' | 'zabita'>('all')
+  const [activeWorkspace, setActiveWorkspace] = useState<'all' | 'postings' | 'merkezi' | 'icisleri' | 'vhki' | 'zabita'>('all')
   const [todayInTurkey, setTodayInTurkey] = useState(getTodayInTurkey)
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({})
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -370,10 +372,18 @@ export default function Page() {
     () => [...ALL_POSTINGS].sort((a, b) => compareApplications(a, b, todayInTurkey)),
     [todayInTurkey],
   )
+  const merkeziPostings = useMemo(
+    () =>
+      MERKEZI_ATAMA_TERMS.flatMap((term) =>
+        term.rows.map((row) => ({ kontenjan: row.adet, tabanPuan: row.tabanPuan })),
+      ),
+    [],
+  )
   const stats = useMemo(() => {
     const workspaces = {
-      all: { postings: ALL_POSTINGS, updatedLabel: '15 Aralık', updatedDay: '2026 · Salı', scopeLabel: 'Takip edilen tüm alımlar' },
+      all: { postings: ALL_POSTINGS, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Takip edilen tüm alımlar' },
       postings: { postings: POSTINGS, updatedLabel: '15 Aralık', updatedDay: '2026 · Salı', scopeLabel: '3249 alan alımları' },
+      merkezi: { postings: merkeziPostings, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Merkezi atama (3249 + 3001)' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
       zabita: { postings: ZABITA_POSTINGS, updatedLabel: '5 Aralık', updatedDay: '2026 · Cumartesi', scopeLabel: 'Zabıta memuru alımları' },
@@ -388,7 +398,7 @@ export default function Page() {
       updatedDay,
       scopeLabel,
     }
-  }, [activeWorkspace])
+  }, [activeWorkspace, merkeziPostings])
 
   const filtered = sortedPostings.filter((posting) => {
     const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))
@@ -469,6 +479,17 @@ export default function Page() {
         <button
           type="button"
           role="tab"
+          aria-selected={activeWorkspace === 'merkezi'}
+          className={`workspace-tab ${activeWorkspace === 'merkezi' ? 'workspace-tab-active' : ''}`}
+          onClick={() => setActiveWorkspace('merkezi')}
+        >
+          <Landmark size={14} />
+          <span>Merkezi Atamalar</span>
+          <span className="workspace-tab-badge">{merkeziPostings.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={activeWorkspace === 'icisleri'}
           className={`workspace-tab ${activeWorkspace === 'icisleri' ? 'workspace-tab-active' : ''}`}
           onClick={() => setActiveWorkspace('icisleri')}
@@ -508,6 +529,8 @@ export default function Page() {
           title="Tüm İlanlar"
           lastChecked="11 Aralık 2026"
         />
+      ) : activeWorkspace === 'merkezi' ? (
+        <MerkeziAtamaTable todayInTurkey={todayInTurkey} />
       ) : activeWorkspace === 'icisleri' ? (
         <IcisleriBuroTable todayInTurkey={todayInTurkey} />
       ) : activeWorkspace === 'vhki' ? (
