@@ -268,105 +268,121 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
       </div>
 
       {/* Kılavuz özet kartı */}
-      <div className="centers-info-card">
-        <div>
-          <strong>{term.title}</strong>
-          <p>
-            Tercih tarihleri: <strong>{term.tarih}</strong> (son gün saat {term.sonSaat}) · Puan türü:{' '}
-            <strong>{term.puanTuru}</strong> · En fazla <strong>{term.maxTercih}</strong> tercih.{' '}
-            <span className={statusMeta.className} style={{ marginLeft: 4 }}>
-              {statusMeta.label}
-            </span>
-          </p>
+      <div className="excel-hero-card">
+        <div className="excel-hero-top">
+          <div>
+            <div className="excel-kicker">
+              <CalendarDays size={12} /> {term.label} · {term.puanTuru}
+            </div>
+            <h2 style={{ fontSize: 18 }}>{term.title}</h2>
+            <p>
+              Tercih tarihleri: <strong style={{ fontWeight: 700 }}>{term.tarih}</strong> (son gün saat {term.sonSaat}) · En fazla{' '}
+              <strong style={{ fontWeight: 700 }}>{term.maxTercih}</strong> tercih.{' '}
+              <span className={statusMeta.className} style={{ marginLeft: 4 }}>
+                {statusMeta.label}
+              </span>
+            </p>
+          </div>
+          <div className="excel-hero-actions">
+            <button
+              type="button"
+              className="excel-pill-btn"
+              onClick={() => setGuideOpen((prev) => !prev)}
+              aria-expanded={guideOpen}
+            >
+              <Info size={13} />
+              <span>{guideOpen ? 'Kılavuz notlarını gizle' : 'Kılavuz kritik uyarılar'}</span>
+            </button>
+            <a
+              href={term.basvuruUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="excel-export-btn"
+              style={{ textDecoration: 'none' }}
+            >
+              <span>ÖSYM AİS</span>
+              <ExternalLink size={12} />
+            </a>
+          </div>
         </div>
-        <div className="centers-contact-pills">
+
+        {guideOpen && (
+          <div
+            style={{
+              marginTop: 14,
+              paddingTop: 12,
+              borderTop: '1px solid rgba(120, 150, 135, 0.25)',
+            }}
+          >
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, marginBottom: 6 }}>
+              <ShieldAlert size={14} /> {term.label} Önemli Kurallar (ÖSYM Kılavuzu)
+            </strong>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, lineHeight: 1.65 }}>
+              {term.ozetNotlar.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* KPI kartları */}
+        <div
+          className="excel-kpi-strip"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}
+        >
           <button
             type="button"
-            className="excel-pill-btn"
-            onClick={() => setGuideOpen((prev) => !prev)}
-            aria-expanded={guideOpen}
+            className={`excel-kpi ${sheet === 'all' ? 'excel-kpi-active' : ''}`}
+            style={{ textAlign: 'left' }}
+            onClick={() => setSheet('all')}
           >
-            <Info size={13} />
-            <span>{guideOpen ? 'Kılavuz notlarını gizle' : 'Kılavuz kritik uyarılar'}</span>
+            <span>Toplam (3249 + 3001)</span>
+            <strong>{counts.allQuota}</strong>
+            <small>{counts.allRows} ÖSYM kodu</small>
           </button>
-          <a
-            href={term.basvuruUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="excel-pill-btn excel-pill-btn-active"
-            style={{ textDecoration: 'none' }}
+          <button
+            type="button"
+            className={`excel-kpi ${sheet === '3249' ? 'excel-kpi-active' : ''}`}
+            style={{ textAlign: 'left' }}
+            onClick={() => setSheet('3249')}
           >
-            <span>ÖSYM AİS</span>
-            <ExternalLink size={12} />
-          </a>
+            <span>3249 Alan Kadroları</span>
+            <strong>{counts.c3249Quota}</strong>
+            <small>{counts.c3249Rows} ÖSYM kodu</small>
+          </button>
+          <button
+            type="button"
+            className={`excel-kpi ${sheet === '3001-genel' ? 'excel-kpi-active' : ''}`}
+            style={{ textAlign: 'left' }}
+            onClick={() => setSheet('3001-genel')}
+          >
+            <span>3001 Büro / Destek / Hiz.</span>
+            <strong>{counts.c3001GenelQuota}</strong>
+            <small>{counts.c3001GenelRows} ÖSYM kodu</small>
+          </button>
+          <button
+            type="button"
+            className={`excel-kpi ${sheet === '3001-koruma' ? 'excel-kpi-active' : ''}`}
+            style={{ textAlign: 'left' }}
+            onClick={() => setSheet('3001-koruma')}
+          >
+            <span>3001 Koruma &amp; Güvenlik</span>
+            <strong>{counts.c3001KorumaQuota}</strong>
+            <small>{counts.c3001KorumaRows} ÖSYM kodu (kart şartlı)</small>
+          </button>
+          <button
+            type="button"
+            className={`excel-kpi ${sheet === 'selected' ? 'excel-kpi-active' : ''}`}
+            style={{ textAlign: 'left' }}
+            onClick={() => setSheet('selected')}
+          >
+            <span>Tercih Sepetim</span>
+            <strong>
+              {selectedCodes.length}/{term.maxTercih}
+            </strong>
+            <small>Seçili ÖSYM kodları</small>
+          </button>
         </div>
-      </div>
-
-      {guideOpen && (
-        <div
-          className="centers-info-card"
-          style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6, marginTop: -8 }}
-        >
-          <strong style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <ShieldAlert size={14} /> {term.label} Önemli Kurallar (ÖSYM Kılavuzu)
-          </strong>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, lineHeight: 1.65 }}>
-            {term.ozetNotlar.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* KPI kartları */}
-      <div className="excel-kpis">
-        <button
-          type="button"
-          className={`excel-kpi ${sheet === 'all' ? 'excel-kpi-active' : ''}`}
-          onClick={() => setSheet('all')}
-        >
-          <span>Toplam (3249 + 3001)</span>
-          <strong>{counts.allQuota}</strong>
-          <small>{counts.allRows} ÖSYM kodu</small>
-        </button>
-        <button
-          type="button"
-          className={`excel-kpi ${sheet === '3249' ? 'excel-kpi-active' : ''}`}
-          onClick={() => setSheet('3249')}
-        >
-          <span>3249 Alan Kadroları</span>
-          <strong>{counts.c3249Quota}</strong>
-          <small>{counts.c3249Rows} ÖSYM kodu</small>
-        </button>
-        <button
-          type="button"
-          className={`excel-kpi ${sheet === '3001-genel' ? 'excel-kpi-active' : ''}`}
-          onClick={() => setSheet('3001-genel')}
-        >
-          <span>3001 Büro / Destek / Hiz.</span>
-          <strong>{counts.c3001GenelQuota}</strong>
-          <small>{counts.c3001GenelRows} ÖSYM kodu</small>
-        </button>
-        <button
-          type="button"
-          className={`excel-kpi ${sheet === '3001-koruma' ? 'excel-kpi-active' : ''}`}
-          onClick={() => setSheet('3001-koruma')}
-        >
-          <span>3001 Koruma &amp; Güvenlik</span>
-          <strong>{counts.c3001KorumaQuota}</strong>
-          <small>{counts.c3001KorumaRows} ÖSYM kodu (kart şartlı)</small>
-        </button>
-        <button
-          type="button"
-          className={`excel-kpi ${sheet === 'selected' ? 'excel-kpi-active' : ''}`}
-          onClick={() => setSheet('selected')}
-        >
-          <span>Tercih Sepetim</span>
-          <strong>
-            {selectedCodes.length}/{term.maxTercih}
-          </strong>
-          <small>Seçili ÖSYM kodları</small>
-        </button>
       </div>
 
       {/* Sekmeler */}
