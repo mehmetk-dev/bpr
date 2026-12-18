@@ -53,6 +53,7 @@ Bu dosya, **PuanPusula** üzerinde takip edilen tüm ilanların GitHub üzerinde
 
 | Kurum | Kadro / Tür | Şehir | Başvuru Tarihleri | Kontenjan | Taban Puan | Özet Şartlar | Resmî PDF | Duyuru |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| **Kadıköy Belediye Başkanlığı** | 9. Derece Zabıta Memuru · Ön Lisans | İstanbul · Kadıköy | 15 – 19 Mart 2027 | 10 (8 erkek, 2 kadın) *(toplam ilan: 31)* | Bekleniyor | Herhangi bir ön lisans · 2026 KPSSP93 ≥ 65 · Erkek: en az A2 ehliyet · Kadın: en az B ehliyet · Boy ve kilo şartı · 30 yaş altı · Şahsen başvuru | Resmî ilan | [Kadıköy Belediyesi](https://www.kadikoy.bel.tr) |
 | **Zeytinburnu Belediye Başkanlığı** | 8. Derece Zabıta Memuru · Ön Lisans | İstanbul · Zeytinburnu | 11 – 13 Ocak 2027 | 30 (27 erkek, 3 kadın) | Bekleniyor | Herhangi bir ön lisans · 2026 KPSSP93 ≥ 70 · Erkek adaylara en az B sınıfı ehliyet · Boy ve kilo şartı · Sınav tarihinde 30 yaş altı · Şahsen başvuru | [zeytinburnu-2027-zabita.pdf](./public/ilan-pdfleri/zeytinburnu-2027-zabita.pdf) | [Belediye Duyurusu](https://zeytinburnu.istanbul/duyurular/zabita-memur-alimi-duyurusu/) |
 
 ---

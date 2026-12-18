@@ -226,7 +226,42 @@ function getPostingDateStatus(posting: Pick<Posting, 'dateStart' | 'dateEnd'>, t
   return 'active'
 }
 
+const MERKEZI_SUMMARY_POSTINGS: RecruitmentPosting[] = MERKEZI_ATAMA_TERMS.map((term) => {
+  const c3249 = term.rows.filter((r) => r.category === '3249')
+  const c3001Genel = term.rows.filter((r) => r.category === '3001-genel')
+  const c3001Koruma = term.rows.filter((r) => r.category === '3001-koruma')
+  const sum = (items: typeof term.rows) => items.reduce((acc, r) => acc + r.adet, 0)
+  const totalQuota = sum(term.rows)
+  const scores = term.rows.flatMap((r) => (r.tabanPuan === null ? [] : [r.tabanPuan]))
+  return {
+    id: `merkezi-${term.id}`,
+    kurum: `ÖSYM Merkezi Atama · ${term.label}`,
+    logoBg: '#14745e',
+    logoText: 'ÖS',
+    aramaMetni: term.rows.map((r) => `${r.kurum} ${r.il} ${r.unvan} ${r.osymKodu}`).join(' '),
+    sehir: `${new Set(term.rows.map((r) => r.il)).size} il · ${term.rows.length} ÖSYM kodu`,
+    donem: `Merkezi Yerleştirme · ${term.shortLabel}`,
+    tur: '3249 & 3001 · Tablo-2 Ön Lisans',
+    tarih: term.tarih,
+    dateStart: term.dateStart,
+    dateEnd: term.dateEnd,
+    kontenjan: totalQuota,
+    tabanPuan: scores.length ? Math.min(...scores) : null,
+    notlar: `${sum(c3249)} kişi 3249 · ${sum(c3001Genel)} kişi 3001 Büro/Destek · ${sum(c3001Koruma)} kişi Koruma (kartlı) · Mülakatsız`,
+    detay: `${term.title}. Tercihler ${term.tarih} (son gün saat ${term.sonSaat}) arasında ${term.basvuruUrl.replace('https://', '')} üzerinden en fazla ${term.maxTercih} tercih olarak yapılır. Detaylı kadro listesi, özel güvenlik kartı/ehliyet filtreleri ve tercih sepeti için üstteki “Merkezi Atamalar” sekmesini açabilirsin.`,
+    sartlar: term.ozetNotlar,
+    gorevYerleri: [
+      { yer: `3249 Alan Kadroları (${c3249.length} ÖSYM kodu)`, kontenjan: sum(c3249) },
+      { yer: `3001 Büro / Destek / Hizmetli (${c3001Genel.length} ÖSYM kodu)`, kontenjan: sum(c3001Genel) },
+      { yer: `3001 Koruma ve Güvenlik · Kart Şartlı (${c3001Koruma.length} ÖSYM kodu)`, kontenjan: sum(c3001Koruma) },
+    ],
+    basvuruUrl: term.basvuruUrl,
+    updated: term.updated,
+  }
+})
+
 const ALL_POSTINGS: RecruitmentPosting[] = [
+  ...MERKEZI_SUMMARY_POSTINGS,
   ...POSTINGS.map((posting) => ({ ...posting, id: `3249-${posting.id}` })),
   ...BURO_POSTINGS,
   ...VHKI_POSTINGS,
@@ -386,7 +421,7 @@ export default function Page() {
       merkezi: { postings: merkeziPostings, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Merkezi atama (3249 + 3001)' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
-      zabita: { postings: ZABITA_POSTINGS, updatedLabel: '5 Aralık', updatedDay: '2026 · Cumartesi', scopeLabel: 'Zabıta memuru alımları' },
+      zabita: { postings: ZABITA_POSTINGS, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Zabıta memuru alımları' },
     }
     const { postings: activeList, updatedLabel, updatedDay, scopeLabel } = workspaces[activeWorkspace]
     const scores = activeList.flatMap((posting) => (posting.tabanPuan === null ? [] : [posting.tabanPuan]))
