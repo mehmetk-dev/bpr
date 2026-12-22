@@ -456,7 +456,6 @@ export default function RecruitmentPostingsTable({
                     </td>
                     <td>
                       <ul className="note-list">
-                        {posting.scores && <li>{posting.scores.length} kadronun kapanışları için puana tıklayın</li>}
                         {exam && <li>Sözlüye çağrı tabanı</li>}
                         {posting.notlar.split(' · ').map((item) => (
                           <li key={item}>{item}</li>
