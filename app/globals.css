@@ -982,3 +982,38 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .filter-topline .tab { flex-direction: column; gap: 1px; padding-block: 3px; line-height: 1.15; }
   .filter-topline .tab-count { line-height: 13px; }
 }
+
+.detail-row.interview-panel {
+  display: block;
+  white-space: normal;
+  text-align: left;
+}
+.detail-row .interview-tools {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-block: 10px;
+}
+.interview-tools .search-box { width: min(100%, 330px); min-width: 0; }
+.interview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  column-gap: 20px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.interview-grid li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px;
+  border-top: 1px solid #87998e40;
+}
+.interview-grid li span { overflow-wrap: anywhere; }
+.interview-grid li strong { flex-shrink: 0; font-size: 13px; }

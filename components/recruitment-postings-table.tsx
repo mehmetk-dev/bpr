@@ -1,6 +1,7 @@
 'use client'
 
 import { Fragment, useEffect, useMemo, useState } from 'react'
+import type { ICISLERI_SCORES } from '@/lib/icisleri-scores'
 import Image from 'next/image'
 import { CalendarDays, Check, CheckSquare, ChevronDown, ChevronRight, Clock3, ExternalLink, FileDown, MapPin, Search, SlidersHorizontal, Square, X } from 'lucide-react'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
@@ -28,6 +29,7 @@ export type RecruitmentPosting = {
   sartlar?: string[]
   basvuruUrl: string
   pdfUrl?: string
+  scores?: typeof ICISLERI_SCORES
   sozluSinav?: OralExam
   gorevYerleri?: { yer: string; kontenjan: number }[]
   updated?: string
@@ -44,7 +46,57 @@ const preciseScore = new Intl.NumberFormat('tr-TR', {
   maximumFractionDigits: 5,
 })
 
+export function ScoreToggle({ score, count, expanded, panelId, onToggle }: {
+  score: number
+  count: number
+  expanded: boolean
+  panelId: string
+  onToggle: () => void
+}) {
+  return (
+    <button type="button" className="score-badge score-toggle" aria-expanded={expanded}
+      aria-controls={expanded ? panelId : undefined}
+      title={`${count} kadronun en düşük sözlü sınava çağrı puanı`}
+      onClick={(event) => { event.stopPropagation(); onToggle() }}>
+      <span className="sr-only">{count} kadronun kapanışları, en düşük puan </span>
+      {preciseScore.format(score)} <ChevronDown size={13} />
+    </button>
+  )
+}
+
+export function InterviewScores({ scores }: { scores: typeof ICISLERI_SCORES }) {
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLocaleLowerCase('tr-TR')
+  const filtered = scores.filter(({ il, ilce, birim }) =>
+    [il, ilce, birim].join(' ').toLocaleLowerCase('tr-TR').includes(term)
+  )
+  return (
+    <section className="detail-row interview-panel">
+      <strong>Sözlü sınava çağrı taban puanları</strong>
+      <p>Her kadro için kontenjanın dört katına giren son adayın KPSS puanı gösteriliyor.
+        Liste, paylaşılan ekran görüntülerinden derlenen {scores.length} kadroyla sınırlıdır. Puanlar resmî olarak doğrulanmadı.</p>
+      <div className="interview-tools">
+        <label className="search-box">
+          <Search size={15} />
+          <input type="search" aria-label="İl, ilçe veya birim ara" placeholder="İl, ilçe veya birim ara"
+            value={query} onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <span role="status">{filtered.length ? filtered.length + ' kadro' : 'Eşleşen kadro bulunamadı.'}</span>
+      </div>
+      <ul className="interview-grid">
+        {filtered.map(({ il, ilce, birim, puan }) => (
+          <li key={il + ilce + birim}>
+            <span><b>{il} · {ilce}</b><br />{birim}</span>
+            <strong>{puan}</strong>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export function PostingScoreCell({
+  scores,
   tabanPuan,
   tavanPuan,
   exam,
@@ -55,12 +107,18 @@ export function PostingScoreCell({
 }: {
   tabanPuan: number | null
   tavanPuan?: number | null
+  scores?: typeof ICISLERI_SCORES
   exam?: OralExam
   scoreExpanded: boolean
   scorePanelId: string
   onToggle: () => void
   onPdf: () => void
 }) {
+  if (scores && tabanPuan !== null) {
+    return <ScoreToggle score={tabanPuan} count={scores.length} expanded={scoreExpanded}
+      panelId={scorePanelId} onToggle={onToggle} />
+  }
+
   if (exam && tabanPuan !== null) {
     return (
       <OralExamScore
@@ -385,6 +443,7 @@ export default function RecruitmentPostingsTable({
                       <div className="score-cell-wrap">
                         <span className="mobile-cell-label">Taban puan</span>
                         <PostingScoreCell
+                          scores={posting.scores}
                           tabanPuan={posting.tabanPuan}
                           tavanPuan={posting.tavanPuan}
                           exam={exam}
@@ -397,6 +456,7 @@ export default function RecruitmentPostingsTable({
                     </td>
                     <td>
                       <ul className="note-list">
+                        {posting.scores && <li>{posting.scores.length} kadronun kapanışları için puana tıklayın</li>}
                         {exam && <li>Sözlüye çağrı tabanı</li>}
                         {posting.notlar.split(' · ').map((item) => (
                           <li key={item}>{item}</li>
@@ -450,6 +510,11 @@ export default function RecruitmentPostingsTable({
                     </td>
                   </tr>
 
+                  {scoreExpanded && posting.scores && (
+                    <tr className="detail-table-row oral-exam-row" id={scorePanelId}>
+                      <td colSpan={8}><InterviewScores scores={posting.scores} /></td>
+                    </tr>
+                  )}
                   {exam && <OralExamScoreRow exam={exam} panelId={scorePanelId} expanded={scoreExpanded} />}
                   {isExpanded && (
                     <tr className="detail-table-row">

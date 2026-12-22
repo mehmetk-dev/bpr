@@ -7,7 +7,7 @@ import { ArrowUpDown, Building2, CalendarDays, Check, CheckSquare, ChevronDown, 
 import { EXAM_CENTERS_EK2, ICISLERI_BURO_ROWS, ICISLERI_META, type IcisleriBuroRow, type IcisleriTeskilat } from '@/lib/icisleri-buro-data'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import TablePagination, { useTablePagination } from '@/components/table-pagination'
-import { PostingLocations, type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import { InterviewScores, ScoreToggle, PostingLocations, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 
 type SortKey = 'il' | 'birim' | 'gorevYeri' | 'sinavMerkezi' | 'kontenjan'
 type SortDir = 'asc' | 'desc'
@@ -123,7 +123,7 @@ export const BURO_POSTINGS: BuroPosting[] = [
     dateStart: ICISLERI_META.dateStart,
     dateEnd: ICISLERI_META.dateEnd,
     kontenjan: ICISLERI_BURO_ROWS.reduce((sum, r) => sum + r.kontenjan, 0),
-    tabanPuan: null,
+    tabanPuan: Math.min(...ICISLERI_SCORES.map(({ puan }) => Number(puan.replace(',', '.')))),
     notlar: 'KPSS P93 ≥ 60 · 3249 dahil ilgili ön lisans · 4 katı sözlü · En fazla 30 tercih',
     basvuruUrl: ICISLERI_META.duyuruUrl,
     pdfUrl: '/ilan-pdfleri/icisleri-2026-4b.pdf',
@@ -187,39 +187,6 @@ function getBuroDateStatusKey(posting: BuroPosting, today: string): 'active' | '
   if (posting.dateEnd < today) return 'expired'
   if (posting.dateStart > today) return 'upcoming'
   return 'active'
-}
-
-function hasResult(posting: (typeof BURO_POSTINGS)[number]) {
-  return posting.tabanPuan !== null || Boolean(posting.scores?.length)
-}
-
-function InterviewScores({ scores }: { scores: typeof ICISLERI_SCORES }) {
-  const [query, setQuery] = useState('')
-  const term = query.trim().toLocaleLowerCase('tr-TR')
-  const filtered = scores.filter(({ il, ilce, birim }) =>
-    [il, ilce, birim].join(' ').toLocaleLowerCase('tr-TR').includes(term)
-  )
-  return (
-    <section className="detail-row" style={{ display: 'block', whiteSpace: 'normal', textAlign: 'left' }}>
-      <strong>Sözlü sınava çağrı taban puanları</strong>
-      <p>Her kadro için kontenjanın dört katına giren son adayın KPSS puanı gösteriliyor.
-        Liste, paylaşılan ekran görüntülerinden derlenen {scores.length} kadroyla sınırlıdır. Puanlar resmî olarak doğrulanmadı.</p>
-      <label className="search-box" style={{ marginBlock: 10 }}>
-        <Search size={15} />
-        <input type="search" aria-label="İl, ilçe veya birim ara" placeholder="İl, ilçe veya birim ara"
-          value={query} onChange={(event) => setQuery(event.target.value)} />
-      </label>
-      <div role="status">{filtered.length ? filtered.length + ' kadro' : 'Eşleşen kadro bulunamadı.'}</div>
-      <ul style={{ maxHeight: '50vh', overflowY: 'auto', padding: 0, fontVariantNumeric: 'tabular-nums' }}>
-        {filtered.map(({ il, ilce, birim, puan }) => (
-          <li key={il + ilce + birim} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '8px 4px', borderTop: '1px solid #87998e40' }}>
-            <span><b>{il} · {ilce}</b><br />{birim}</span>
-            <strong>{puan}</strong>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
 }
 
 export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: string }) {
@@ -358,7 +325,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
       })
       .filter((posting) => {
         const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(q)
-        const matchesStatus = buroStatus === 'all' || (buroStatus === 'announced' ? hasResult(posting) : !hasResult(posting))
+        const matchesStatus = buroStatus === 'all' || (buroStatus === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
         const matchesDateStatus = buroDateFilter === 'all' || getBuroDateStatusKey(posting, todayInTurkey) === buroDateFilter
         return matchesQuery && matchesStatus && matchesDateStatus && (buroPeriod === 'all' || posting.donem === buroPeriod)
       })
@@ -422,7 +389,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                 >
                   {tab.label}
                   {tab.id !== 'all' && (
-                    <span className="tab-count">{BURO_POSTINGS.filter((p) => (!hasResult(p)) === (tab.id === 'pending')).length}</span>
+                    <span className="tab-count">{BURO_POSTINGS.filter((p) => (p.tabanPuan === null) === (tab.id === 'pending')).length}</span>
                   )}
                 </button>
               ))}
@@ -531,15 +498,10 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                       <td>
                         <div className="score-cell-wrap">
                           <span className="mobile-cell-label">Taban puan</span>
-                          {posting.scores ? (
-                            <button type="button" className="buro-excel-toggle" aria-expanded={isExpanded}
-                              onClick={(event) => {
-                                event.stopPropagation()
-                                setExpandedBuroId(isExpanded ? null : posting.id)
-                              }}>
-                              Kapanışlar ({posting.scores.length})
-                              {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                            </button>
+                          {posting.scores && posting.tabanPuan !== null ? (
+                            <ScoreToggle score={posting.tabanPuan} count={posting.scores.length}
+                              expanded={isExpanded} panelId={`buro-scores-${posting.id}`}
+                              onToggle={() => setExpandedBuroId(isExpanded ? null : posting.id)} />
                           ) : <span className="pending-badge"><span />Bekleniyor</span>}
                         </div>
                       </td>
@@ -601,7 +563,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                       </td>
                     </tr>
                     {isExpanded && posting.scores && (
-                      <tr className="detail-table-row">
+                      <tr className="detail-table-row oral-exam-row" id={`buro-scores-${posting.id}`}>
                         <td colSpan={8}><InterviewScores scores={posting.scores} /></td>
                       </tr>
                     )}
