@@ -1,6 +1,7 @@
 'use client'
 
 import { Fragment, useEffect, useMemo, useState } from 'react'
+import { ICISLERI_SCORES } from '@/lib/icisleri-scores'
 import Image from 'next/image'
 import { ArrowUpDown, Building2, CalendarDays, Check, CheckSquare, ChevronDown, ChevronRight, ChevronUp, Clock3, Compass, Download, ExternalLink, FileDown, FileSpreadsheet, Landmark, Mail, MapPin, Phone, Search, SlidersHorizontal, Square, Trash2, X } from 'lucide-react'
 import { EXAM_CENTERS_EK2, ICISLERI_BURO_ROWS, ICISLERI_META, type IcisleriBuroRow, type IcisleriTeskilat } from '@/lib/icisleri-buro-data'
@@ -26,6 +27,7 @@ type BuroPosting = {
   dateEnd: string
   kontenjan: number
   tabanPuan: number | null
+  scores?: typeof ICISLERI_SCORES
   notlar: string
   detay?: string
   sartlar?: string[]
@@ -110,6 +112,7 @@ export const BURO_POSTINGS: BuroPosting[] = [
   },
   {
     id: 'icisleri-2026',
+    scores: ICISLERI_SCORES,
     kurum: 'T.C. İçişleri Bakanlığı',
     logo: '/institution-logos/icisleri.png',
     logoText: 'İB',
@@ -184,6 +187,39 @@ function getBuroDateStatusKey(posting: BuroPosting, today: string): 'active' | '
   if (posting.dateEnd < today) return 'expired'
   if (posting.dateStart > today) return 'upcoming'
   return 'active'
+}
+
+function hasResult(posting: (typeof BURO_POSTINGS)[number]) {
+  return posting.tabanPuan !== null || Boolean(posting.scores?.length)
+}
+
+function InterviewScores({ scores }: { scores: typeof ICISLERI_SCORES }) {
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLocaleLowerCase('tr-TR')
+  const filtered = scores.filter(({ il, ilce, birim }) =>
+    [il, ilce, birim].join(' ').toLocaleLowerCase('tr-TR').includes(term)
+  )
+  return (
+    <section className="detail-row" style={{ display: 'block', whiteSpace: 'normal', textAlign: 'left' }}>
+      <strong>Sözlü sınava çağrı taban puanları</strong>
+      <p>Her kadro için kontenjanın dört katına giren son adayın KPSS puanı gösteriliyor.
+        Liste, paylaşılan ekran görüntülerinden derlenen {scores.length} kadroyla sınırlıdır. Puanlar resmî olarak doğrulanmadı.</p>
+      <label className="search-box" style={{ marginBlock: 10 }}>
+        <Search size={15} />
+        <input type="search" aria-label="İl, ilçe veya birim ara" placeholder="İl, ilçe veya birim ara"
+          value={query} onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      <div role="status">{filtered.length ? filtered.length + ' kadro' : 'Eşleşen kadro bulunamadı.'}</div>
+      <ul style={{ maxHeight: '50vh', overflowY: 'auto', padding: 0, fontVariantNumeric: 'tabular-nums' }}>
+        {filtered.map(({ il, ilce, birim, puan }) => (
+          <li key={il + ilce + birim} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '8px 4px', borderTop: '1px solid #87998e40' }}>
+            <span><b>{il} · {ilce}</b><br />{birim}</span>
+            <strong>{puan}</strong>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 }
 
 export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: string }) {
@@ -322,7 +358,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
       })
       .filter((posting) => {
         const matchesQuery = `${posting.kurum} ${posting.sehir} ${posting.aramaMetni ?? ''}`.toLocaleLowerCase('tr').includes(q)
-        const matchesStatus = buroStatus === 'all' || (buroStatus === 'announced' ? posting.tabanPuan !== null : posting.tabanPuan === null)
+        const matchesStatus = buroStatus === 'all' || (buroStatus === 'announced' ? hasResult(posting) : !hasResult(posting))
         const matchesDateStatus = buroDateFilter === 'all' || getBuroDateStatusKey(posting, todayInTurkey) === buroDateFilter
         return matchesQuery && matchesStatus && matchesDateStatus && (buroPeriod === 'all' || posting.donem === buroPeriod)
       })
@@ -386,7 +422,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                 >
                   {tab.label}
                   {tab.id !== 'all' && (
-                    <span className="tab-count">{BURO_POSTINGS.filter((p) => (p.tabanPuan === null) === (tab.id === 'pending')).length}</span>
+                    <span className="tab-count">{BURO_POSTINGS.filter((p) => (!hasResult(p)) === (tab.id === 'pending')).length}</span>
                   )}
                 </button>
               ))}
@@ -495,7 +531,16 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                       <td>
                         <div className="score-cell-wrap">
                           <span className="mobile-cell-label">Taban puan</span>
-                          <span className="pending-badge"><span />Bekleniyor</span>
+                          {posting.scores ? (
+                            <button type="button" className="buro-excel-toggle" aria-expanded={isExpanded}
+                              onClick={(event) => {
+                                event.stopPropagation()
+                                setExpandedBuroId(isExpanded ? null : posting.id)
+                              }}>
+                              Kapanışlar ({posting.scores.length})
+                              {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                            </button>
+                          ) : <span className="pending-badge"><span />Bekleniyor</span>}
                         </div>
                       </td>
                       <td><span className="note-text">{posting.notlar}</span></td>
@@ -555,6 +600,11 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                         )}
                       </td>
                     </tr>
+                    {isExpanded && posting.scores && (
+                      <tr className="detail-table-row">
+                        <td colSpan={8}><InterviewScores scores={posting.scores} /></td>
+                      </tr>
+                    )}
                     {isExpanded && posting.detay && (
                       <tr className="detail-table-row">
                         <td colSpan={8}>
