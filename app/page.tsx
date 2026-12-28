@@ -506,7 +506,7 @@ export default function Page() {
               </button>
             </div>
           </div>
-          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>27 Kasım 2026</strong></div>
+          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>28 Aralık 2026</strong></div>
         </div>
 
         <div className="stats-grid">
@@ -591,7 +591,7 @@ export default function Page() {
           todayInTurkey={todayInTurkey}
           postings={allPostings}
           title="Tüm İlanlar"
-          lastChecked="11 Aralık 2026"
+          lastChecked="28 Aralık 2026"
         />
       ) : activeWorkspace === 'merkezi' ? (
         <MerkeziAtamaTable todayInTurkey={todayInTurkey} />
