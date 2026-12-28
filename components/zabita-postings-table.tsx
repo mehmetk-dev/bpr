@@ -31,6 +31,7 @@ export const ZABITA_POSTINGS: RecruitmentPosting[] = [
       'Yabancı okul mezunları için denklik belgesi',
     ],
     basvuruUrl: 'https://www.kadikoy.bel.tr',
+    pdfUrl: '/ilan-pdfleri/kadikoy-2027-zabita.pdf',
     updated: '18 Aralık 2026',
   },
   {
