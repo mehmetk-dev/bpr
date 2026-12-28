@@ -61,57 +61,57 @@ Bu dosya, **PuanPusula** üzerinde takip edilen tüm ilanların GitHub üzerinde
 
 ## 5. Merkezi Atamalar · KPSS 2026/2 *(Tablo-2 · Ön Lisans, 17–24 Aralık 2026)*
 
-Tercihler **17 – 24 Aralık 2026 (saat 23.59)** arasında [ais.osym.gov.tr](https://ais.osym.gov.tr) üzerinden en fazla 30 tercih olarak yapılır. Toplam **38 ÖSYM kodu / 105 kontenjan** (3249: 10 kod / 12 kişi, 3001 Büro/Destek/Hizmetli: 6 kod / 12 kişi, 3001 Koruma ve Güvenlik: 22 kod / 81 kişi).
+Tercihler **17 – 24 Aralık 2026 (saat 23.59)** arasında [ais.osym.gov.tr](https://ais.osym.gov.tr) üzerinden en fazla 30 tercih olarak yapıldı. **Yerleştirme sonuçları açıklandı:** [kpss-2026-2-onlisans-sonuc.pdf](./public/ilan-pdfleri/kpss-2026-2-onlisans-sonuc.pdf) *(38/38 kadro doldu, boş kontenjan yok)*. Toplam **38 ÖSYM kodu / 105 kontenjan** (3249: 10 kod / 12 kişi, 3001 Büro/Destek/Hizmetli: 6 kod / 12 kişi, 3001 Koruma ve Güvenlik: 22 kod / 81 kişi).
 
 ### 5.1. 3249 Nitelik Kodlu Kadrolar (10 kod / 12 kişi)
 
 | ÖSYM Kodu | Kurum | Statü / Ünvan | İl / İlçe | Adet | Nitelikler | Taban Puan |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| `202010150` | Ağrı İbrahim Çeçen Üniversitesi | Sözleşmeli · Tekniker | Ağrı / Tüm İlçeler | 1 | `3249` | Bekleniyor |
-| `202010185` | Ankara Sosyal Bilimler Üniversitesi | Sözleşmeli · Tekniker | Ankara / Altındağ | 1 | `3249` | Bekleniyor |
-| `202011165` | Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Sözleşmeli · Tekniker | Afyonkarahisar / Merkez | 1 | `3248, 3249` | Bekleniyor |
-| `202011403` | Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Sözleşmeli · Tekniker | İstanbul / Merkez | 2 | `3248, 3249` | Bekleniyor |
-| `202011620` | Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Sözleşmeli · Tekniker | Şırnak / Merkez | 1 | `3248, 3249` | Bekleniyor |
-| `202012194` | Devlet Malzeme Ofisi Genel Müdürlüğü | KİT Sözleşmeli · Tekniker | Kayseri / Merkez | 1 | `3249, 7257, 7364` | Bekleniyor |
-| `202012348` | Eti Maden İşletmeleri Genel Müdürlüğü | KİT Sözleşmeli · Tekniker | Eskişehir / Sivrihisar | 1 | `3249, 7300` | Bekleniyor |
-| `202012474` | Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumu | Memur (GİH, 7) · VHKİ | Ankara | 1 | `3248, 3249` | Bekleniyor |
-| `202012544` | Özelleştirme İdaresi Başkanlığı | Memur (TH, 9) · Tekniker | Ankara | 1 | `3246, 3249` | Bekleniyor |
-| `202014420` | Türkiye İlaç ve Tıbbi Cihaz Kurumu | Sözleşmeli · Büro Personeli | Ankara | 2 | `3246, 3248, 3249, 3514` | Bekleniyor |
+| `202010150` | Ağrı İbrahim Çeçen Üniversitesi | Sözleşmeli · Tekniker | Ağrı / Tüm İlçeler | 1 | `3249` | **94,27154** |
+| `202010185` | Ankara Sosyal Bilimler Üniversitesi | Sözleşmeli · Tekniker | Ankara / Altındağ | 1 | `3249` | **94,80088** |
+| `202011165` | Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Sözleşmeli · Tekniker | Afyonkarahisar / Merkez | 1 | `3248, 3249` | **96,22329** |
+| `202011403` | Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Sözleşmeli · Tekniker | İstanbul / Merkez | 2 | `3248, 3249` | **95,07603** *(tavan: 96,88158)* |
+| `202011620` | Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Sözleşmeli · Tekniker | Şırnak / Merkez | 1 | `3248, 3249` | **93,31869** |
+| `202012194` | Devlet Malzeme Ofisi Genel Müdürlüğü | KİT Sözleşmeli · Tekniker | Kayseri / Merkez | 1 | `3249, 7257, 7364` | **96,61427** |
+| `202012348` | Eti Maden İşletmeleri Genel Müdürlüğü | KİT Sözleşmeli · Tekniker | Eskişehir / Sivrihisar | 1 | `3249, 7300` | **98,97013** |
+| `202012474` | Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumu | Memur (GİH, 7) · VHKİ | Ankara | 1 | `3248, 3249` | **95,46701** |
+| `202012544` | Özelleştirme İdaresi Başkanlığı | Memur (TH, 9) · Tekniker | Ankara | 1 | `3246, 3249` | **97,52831** |
+| `202014420` | Türkiye İlaç ve Tıbbi Cihaz Kurumu | Sözleşmeli · Büro Personeli | Ankara | 2 | `3246, 3248, 3249, 3514` | **93,57130** *(tavan: 93,95444)* |
 
 ### 5.2. 3001 — Büro / Destek / Hizmetli (6 kod / 12 kişi)
 
 | ÖSYM Kodu | Kurum | Statü / Ünvan | İl / İlçe | Adet | Nitelikler | Taban Puan |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| `202012243` | Ege Üniversitesi | Sözleşmeli · Büro Personeli | İzmir / Bornova | 5 | `3001` | Bekleniyor |
-| `202012488` | Kırşehir Ahi Evran Üniversitesi | Sözleşmeli · Destek Personeli | Kırşehir / Merkez | 2 | `3001, 6514, 7302, 7348` | Bekleniyor |
-| `202012705` | Sosyal Güvenlik Kurumu Başkanlığı | Sözleşmeli · Destek Personeli | Ardahan / Tüm İlçeler | 1 | `3001, 7348` | Bekleniyor |
-| `202012712` | Sosyal Güvenlik Kurumu Başkanlığı | Sözleşmeli · Destek Personeli | Artvin / Merkez | 1 | `3001, 7348` | Bekleniyor |
-| `202012719` | Sosyal Güvenlik Kurumu Başkanlığı | Sözleşmeli · Destek Personeli | İstanbul / Tüm İlçeler | 2 | `3001, 7348` | Bekleniyor |
-| `202014434` | Türkiye İnsan Hakları ve Eşitlik Kurumu | Memur (YH, 10) · Hizmetli | Ankara | 1 | `3001` | Bekleniyor |
+| `202012243` | Ege Üniversitesi | Sözleşmeli · Büro Personeli | İzmir / Bornova | 5 | `3001` | **94,02206** *(tavan: 98,05452)* |
+| `202012488` | Kırşehir Ahi Evran Üniversitesi | Sözleşmeli · Destek Personeli | Kırşehir / Merkez | 2 | `3001, 6514, 7302, 7348` | **87,71389** *(tavan: 88,46703)* |
+| `202012705` | Sosyal Güvenlik Kurumu Başkanlığı | Sözleşmeli · Destek Personeli | Ardahan / Tüm İlçeler | 1 | `3001, 7348` | **91,40201** |
+| `202012712` | Sosyal Güvenlik Kurumu Başkanlığı | Sözleşmeli · Destek Personeli | Artvin / Merkez | 1 | `3001, 7348` | **92,63942** |
+| `202012719` | Sosyal Güvenlik Kurumu Başkanlığı | Sözleşmeli · Destek Personeli | İstanbul / Tüm İlçeler | 2 | `3001, 7348` | **92,38740** *(tavan: 92,65569)* |
+| `202014434` | Türkiye İnsan Hakları ve Eşitlik Kurumu | Memur (YH, 10) · Hizmetli | Ankara | 1 | `3001` | **92,74898** |
 
 ### 5.3. 3001 — Koruma ve Güvenlik Görevlisi (22 kod / 81 kişi · 6551 Özel Güvenlik Kartı)
 
 | ÖSYM Kodu | Kurum | Statü | İl / İlçe | Adet | Nitelikler | Taban Puan |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| `202010101` | Afyonkarahisar Sağlık Bilimleri Üniversitesi | Sözleşmeli | Afyonkarahisar / Tüm İlçeler | 1 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202010136` | Ağrı İbrahim Çeçen Üniversitesi | Sözleşmeli | Ağrı / Tüm İlçeler | 4 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202010143` | Ağrı İbrahim Çeçen Üniversitesi | Sözleşmeli | Ağrı / Tüm İlçeler | 1 | `1103, 3001, 6551, 7303` | Bekleniyor |
-| `202010157` | Ankara Müzik ve Güzel Sanatlar Üniversitesi | Sözleşmeli | Ankara / Çankaya | 2 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202010164` | Ankara Müzik ve Güzel Sanatlar Üniversitesi | Sözleşmeli | Ankara / Çankaya | 1 | `1103, 3001, 6551, 7303` | Bekleniyor |
-| `202010171` | Ankara Sosyal Bilimler Üniversitesi | Sözleşmeli | Ankara / Altındağ | 2 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202010178` | Ankara Sosyal Bilimler Üniversitesi | Sözleşmeli | Ankara / Altındağ | 1 | `1103, 3001, 6551, 7303` | Bekleniyor |
-| `202010262` | Aydın Adnan Menderes Üniversitesi | Sözleşmeli | Aydın / Merkez | 7 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202010318` | Bandırma Onyedi Eylül Üniversitesi | Sözleşmeli | Balıkesir / Tüm İlçeler | 5 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202010325` | Bilecik Şeyh Edebali Üniversitesi | Sözleşmeli | Bilecik / Merkez | 3 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202012250` | Ege Üniversitesi | Sözleşmeli | İzmir / Bornova | 13 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202012257` | Ege Üniversitesi | Sözleşmeli | İzmir / Bornova | 5 | `1103, 3001, 6551, 7303` | Bekleniyor |
-| `202012432` | Hatay Mustafa Kemal Üniversitesi | Sözleşmeli | Hatay / Antakya | 8 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202012481` | Kentsel Dönüşüm Başkanlığı | Sözleşmeli | Ankara | 4 | `3001, 6551, 7304` | Bekleniyor |
-| `202012523` | ÖSYM Başkanlığı | Sözleşmeli | Ankara | 3 | `1101, 3001, 6551, 7303` | Bekleniyor |
-| `202012530` | Özelleştirme İdaresi Başkanlığı | Memur (GİH, 9) | Ankara | 2 | `3001, 6551, 7303` | Bekleniyor |
-| `202014441` | TÜİK Başkanlığı | Sözleşmeli | Adana / Merkez | 2 | `1101, 3001, 6551, 7304` | Bekleniyor |
-| `202014448` | TÜİK Başkanlığı | Sözleşmeli | Denizli / Merkez | 4 | `1101, 3001, 6551, 7304` | Bekleniyor |
-| `202014455` | TÜİK Başkanlığı | Sözleşmeli | Hatay / Merkez | 4 | `1101, 3001, 6551, 7304` | Bekleniyor |
-| `202014462` | TÜİK Başkanlığı | Sözleşmeli | İstanbul / Merkez | 4 | `1101, 3001, 6551, 7304` | Bekleniyor |
-| `202014469` | TÜİK Başkanlığı | Sözleşmeli | İzmir / Merkez | 2 | `1101, 3001, 6551, 7304` | Bekleniyor |
-| `202014476` | TÜİK Başkanlığı | Sözleşmeli | Konya / Merkez | 3 | `1101, 3001, 6551, 7304` | Bekleniyor |
+| `202010101` | Afyonkarahisar Sağlık Bilimleri Üniversitesi | Sözleşmeli | Afyonkarahisar / Tüm İlçeler | 1 | `1101, 3001, 6551, 7303` | **86,68558** |
+| `202010136` | Ağrı İbrahim Çeçen Üniversitesi | Sözleşmeli | Ağrı / Tüm İlçeler | 4 | `1101, 3001, 6551, 7303` | **86,46864** *(tavan: 87,64314)* |
+| `202010143` | Ağrı İbrahim Çeçen Üniversitesi | Sözleşmeli | Ağrı / Tüm İlçeler | 1 | `1103, 3001, 6551, 7303` | **88,08233** |
+| `202010157` | Ankara Müzik ve Güzel Sanatlar Üniversitesi | Sözleşmeli | Ankara / Çankaya | 2 | `1101, 3001, 6551, 7303` | **88,92719** *(tavan: 89,91669)* |
+| `202010164` | Ankara Müzik ve Güzel Sanatlar Üniversitesi | Sözleşmeli | Ankara / Çankaya | 1 | `1103, 3001, 6551, 7303` | **87,50321** |
+| `202010171` | Ankara Sosyal Bilimler Üniversitesi | Sözleşmeli | Ankara / Altındağ | 2 | `1101, 3001, 6551, 7303` | **86,55193** *(tavan: 86,98641)* |
+| `202010178` | Ankara Sosyal Bilimler Üniversitesi | Sözleşmeli | Ankara / Altındağ | 1 | `1103, 3001, 6551, 7303` | **89,64153** |
+| `202010262` | Aydın Adnan Menderes Üniversitesi | Sözleşmeli | Aydın / Merkez | 7 | `1101, 3001, 6551, 7303` | **85,52363** *(tavan: 86,74849)* |
+| `202010318` | Bandırma Onyedi Eylül Üniversitesi | Sözleşmeli | Balıkesir / Tüm İlçeler | 5 | `1101, 3001, 6551, 7303` | **86,18976** *(tavan: 89,26212)* |
+| `202010325` | Bilecik Şeyh Edebali Üniversitesi | Sözleşmeli | Bilecik / Merkez | 3 | `1101, 3001, 6551, 7303` | **85,96438** *(tavan: 88,47644)* |
+| `202012250` | Ege Üniversitesi | Sözleşmeli | İzmir / Bornova | 13 | `1101, 3001, 6551, 7303` | **85,58497** *(tavan: 87,76053)* |
+| `202012257` | Ege Üniversitesi | Sözleşmeli | İzmir / Bornova | 5 | `1103, 3001, 6551, 7303` | **87,16515** *(tavan: 89,47750)* |
+| `202012432` | Hatay Mustafa Kemal Üniversitesi | Sözleşmeli | Hatay / Antakya | 8 | `1101, 3001, 6551, 7303` | **86,18819** *(tavan: 89,52728)* |
+| `202012481` | Kentsel Dönüşüm Başkanlığı | Sözleşmeli | Ankara | 4 | `3001, 6551, 7304` | **87,58180** *(tavan: 89,86691)* |
+| `202012523` | ÖSYM Başkanlığı | Sözleşmeli | Ankara | 3 | `1101, 3001, 6551, 7303` | **87,37269** *(tavan: 90,41879)* |
+| `202012530` | Özelleştirme İdaresi Başkanlığı | Memur (GİH, 9) | Ankara | 2 | `3001, 6551, 7303` | **90,73588** *(tavan: 91,44552)* |
+| `202014441` | TÜİK Başkanlığı | Sözleşmeli | Adana / Merkez | 2 | `1101, 3001, 6551, 7304` | **87,32448** *(tavan: 87,35799)* |
+| `202014448` | TÜİK Başkanlığı | Sözleşmeli | Denizli / Merkez | 4 | `1101, 3001, 6551, 7304` | **87,12007** *(tavan: 96,45494)* |
+| `202014455` | TÜİK Başkanlığı | Sözleşmeli | Hatay / Merkez | 4 | `1101, 3001, 6551, 7304` | **87,09440** *(tavan: 87,21179)* |
+| `202014462` | TÜİK Başkanlığı | Sözleşmeli | İstanbul / Merkez | 4 | `1101, 3001, 6551, 7304` | **85,52049** *(tavan: 91,89314)* |
+| `202014469` | TÜİK Başkanlığı | Sözleşmeli | İzmir / Merkez | 2 | `1101, 3001, 6551, 7304` | **86,96544** *(tavan: 87,30978)* |
+| `202014476` | TÜİK Başkanlığı | Sözleşmeli | Konya / Merkez | 3 | `1101, 3001, 6551, 7304` | **87,11850** *(tavan: 89,20548)* |

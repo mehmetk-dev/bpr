@@ -285,6 +285,7 @@ const MERKEZI_SUMMARY_POSTINGS: RecruitmentPosting[] = MERKEZI_ATAMA_TERMS.map((
       { yer: `3001 Koruma ve Güvenlik · Kart Şartlı (${c3001Koruma.length} ÖSYM kodu)`, kontenjan: sum(c3001Koruma) },
     ],
     basvuruUrl: term.basvuruUrl,
+    pdfUrl: '/ilan-pdfleri/kpss-2026-2-onlisans-sonuc.pdf',
     updated: term.updated,
   }
 })
@@ -447,7 +448,7 @@ export default function Page() {
     const workspaces = {
       all: { postings: ALL_POSTINGS, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: 'Takip edilen tüm alımlar' },
       postings: { postings: POSTINGS, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: '3249 alan alımları' },
-      merkezi: { postings: merkeziPostings, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Merkezi atama (3249 + 3001)' },
+      merkezi: { postings: merkeziPostings, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: 'Merkezi atama (3249 + 3001)' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
       zabita: { postings: ZABITA_POSTINGS, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Zabıta memuru alımları' },

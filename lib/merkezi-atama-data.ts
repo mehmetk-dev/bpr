@@ -15,6 +15,7 @@ export type MerkeziRow = {
   nitelikler: string[]
   category: MerkeziCategory
   tabanPuan: number | null
+  tavanPuan?: number | null
 }
 
 export type MerkeziTerm = {
@@ -85,7 +86,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 94.27154,
+    tavanPuan: 94.27154,
   },
   {
     osymKodu: '202010185',
@@ -99,7 +101,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 94.80088,
+    tavanPuan: 94.80088,
   },
   {
     osymKodu: '202011165',
@@ -113,7 +116,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3248', '3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 96.22329,
+    tavanPuan: 96.22329,
   },
   {
     osymKodu: '202011403',
@@ -127,7 +131,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['3248', '3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 95.07603,
+    tavanPuan: 96.88158,
   },
   {
     osymKodu: '202011620',
@@ -141,7 +146,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3248', '3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 93.31869,
+    tavanPuan: 93.31869,
   },
   {
     osymKodu: '202012194',
@@ -155,7 +161,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3249', '7257', '7364'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 96.61427,
+    tavanPuan: 96.61427,
   },
   {
     osymKodu: '202012348',
@@ -169,7 +176,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3249', '7300'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 98.97013,
+    tavanPuan: 98.97013,
   },
   {
     osymKodu: '202012474',
@@ -185,7 +193,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3248', '3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 95.46701,
+    tavanPuan: 95.46701,
   },
   {
     osymKodu: '202012544',
@@ -201,7 +210,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3246', '3249'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 97.52831,
+    tavanPuan: 97.52831,
   },
   {
     osymKodu: '202014420',
@@ -215,7 +225,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['3246', '3248', '3249', '3514'],
     category: '3249',
-    tabanPuan: null,
+    tabanPuan: 93.57130,
+    tavanPuan: 93.95444,
   },
 
   // === 3001 BÜRO / DESTEK / HİZMETLİ (6 satır / 12 kişi) ===
@@ -231,7 +242,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 5,
     nitelikler: ['3001'],
     category: '3001-genel',
-    tabanPuan: null,
+    tabanPuan: 94.02206,
+    tavanPuan: 98.05452,
   },
   {
     osymKodu: '202012488',
@@ -245,7 +257,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['3001', '6514', '7302', '7348'],
     category: '3001-genel',
-    tabanPuan: null,
+    tabanPuan: 87.71389,
+    tavanPuan: 88.46703,
   },
   {
     osymKodu: '202012705',
@@ -259,7 +272,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3001', '7348'],
     category: '3001-genel',
-    tabanPuan: null,
+    tabanPuan: 91.40201,
+    tavanPuan: 91.40201,
   },
   {
     osymKodu: '202012712',
@@ -273,7 +287,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3001', '7348'],
     category: '3001-genel',
-    tabanPuan: null,
+    tabanPuan: 92.63942,
+    tavanPuan: 92.63942,
   },
   {
     osymKodu: '202012719',
@@ -287,7 +302,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['3001', '7348'],
     category: '3001-genel',
-    tabanPuan: null,
+    tabanPuan: 92.38740,
+    tavanPuan: 92.65569,
   },
   {
     osymKodu: '202014434',
@@ -303,7 +319,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['3001'],
     category: '3001-genel',
-    tabanPuan: null,
+    tabanPuan: 92.74898,
+    tavanPuan: 92.74898,
   },
 
   // === 3001 KORUMA VE GÜVENLİK GÖREVLİSİ (22 satır / 81 kişi) ===
@@ -319,7 +336,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 86.68558,
+    tavanPuan: 86.68558,
   },
   {
     osymKodu: '202010136',
@@ -333,7 +351,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 4,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 86.46864,
+    tavanPuan: 87.64314,
   },
   {
     osymKodu: '202010143',
@@ -347,7 +366,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['1103', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 88.08233,
+    tavanPuan: 88.08233,
   },
   {
     osymKodu: '202010157',
@@ -361,7 +381,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 88.92719,
+    tavanPuan: 89.91669,
   },
   {
     osymKodu: '202010164',
@@ -375,7 +396,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['1103', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.50321,
+    tavanPuan: 87.50321,
   },
   {
     osymKodu: '202010171',
@@ -389,7 +411,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 86.55193,
+    tavanPuan: 86.98641,
   },
   {
     osymKodu: '202010178',
@@ -403,7 +426,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 1,
     nitelikler: ['1103', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 89.64153,
+    tavanPuan: 89.64153,
   },
   {
     osymKodu: '202010262',
@@ -417,7 +441,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 7,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 85.52363,
+    tavanPuan: 86.74849,
   },
   {
     osymKodu: '202010318',
@@ -431,7 +456,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 5,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 86.18976,
+    tavanPuan: 89.26212,
   },
   {
     osymKodu: '202010325',
@@ -445,7 +471,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 3,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 85.96438,
+    tavanPuan: 88.47644,
   },
   {
     osymKodu: '202012250',
@@ -459,7 +486,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 13,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 85.58497,
+    tavanPuan: 87.76053,
   },
   {
     osymKodu: '202012257',
@@ -473,7 +501,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 5,
     nitelikler: ['1103', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.16515,
+    tavanPuan: 89.47750,
   },
   {
     osymKodu: '202012432',
@@ -487,7 +516,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 8,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 86.18819,
+    tavanPuan: 89.52728,
   },
   {
     osymKodu: '202012481',
@@ -501,7 +531,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 4,
     nitelikler: ['3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.58180,
+    tavanPuan: 89.86691,
   },
   {
     osymKodu: '202012523',
@@ -515,7 +546,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 3,
     nitelikler: ['1101', '3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.37269,
+    tavanPuan: 90.41879,
   },
   {
     osymKodu: '202012530',
@@ -531,7 +563,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['3001', '6551', '7303'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 90.73588,
+    tavanPuan: 91.44552,
   },
   {
     osymKodu: '202014441',
@@ -545,7 +578,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['1101', '3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.32448,
+    tavanPuan: 87.35799,
   },
   {
     osymKodu: '202014448',
@@ -559,7 +593,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 4,
     nitelikler: ['1101', '3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.12007,
+    tavanPuan: 96.45494,
   },
   {
     osymKodu: '202014455',
@@ -573,7 +608,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 4,
     nitelikler: ['1101', '3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.09440,
+    tavanPuan: 87.21179,
   },
   {
     osymKodu: '202014462',
@@ -587,7 +623,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 4,
     nitelikler: ['1101', '3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 85.52049,
+    tavanPuan: 91.89314,
   },
   {
     osymKodu: '202014469',
@@ -601,7 +638,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 2,
     nitelikler: ['1101', '3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 86.96544,
+    tavanPuan: 87.30978,
   },
   {
     osymKodu: '202014476',
@@ -615,7 +653,8 @@ const KPSS_2026_2_ROWS: MerkeziRow[] = [
     adet: 3,
     nitelikler: ['1101', '3001', '6551', '7304'],
     category: '3001-koruma',
-    tabanPuan: null,
+    tabanPuan: 87.11850,
+    tavanPuan: 89.20548,
   },
 ]
 
@@ -632,7 +671,7 @@ export const MERKEZI_ATAMA_TERMS: MerkeziTerm[] = [
     basvuruUrl: 'https://ais.osym.gov.tr',
     puanTuru: 'KPSSP93',
     maxTercih: 30,
-    updated: '18 Aralık 2026',
+    updated: '28 Aralık 2026',
     ozetNotlar: [
       'Tercihler 17–24 Aralık 2026 (23.59) arasında ais.osym.gov.tr üzerinden en fazla 30 tercih olarak yapılır.',
       'Özel güvenlik görevlisi kimlik kartı (6551), sürücü belgesi (6514) ve sertifikalara tercih son günü itibarıyla sahip olunmalıdır.',

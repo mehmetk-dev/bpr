@@ -67,6 +67,11 @@ function getSpecialMatches(row: MerkeziRow, filter: SpecialFilter): boolean {
   return true
 }
 
+const trScore = new Intl.NumberFormat('tr-TR', {
+  minimumFractionDigits: 5,
+  maximumFractionDigits: 5,
+})
+
 function csvCell(value: string | number) {
   const str = String(value)
   return `"${str.replace(/"/g, '""')}"`
@@ -657,7 +662,15 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
                     </td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       {row.tabanPuan !== null ? (
-                        <strong>{row.tabanPuan.toFixed(5)}</strong>
+                        <div className="score-cell-wrap" style={{ alignItems: 'flex-start', gap: 2 }}>
+                          <span className="score-badge">
+                            <Check size={12} />
+                            {trScore.format(row.tabanPuan)}
+                          </span>
+                          {row.tavanPuan != null && row.tavanPuan !== row.tabanPuan && (
+                            <span className="score-ceiling">Tavan: {trScore.format(row.tavanPuan)}</span>
+                          )}
+                        </div>
                       ) : (
                         <span className="pending-badge">Bekleniyor</span>
                       )}
@@ -690,6 +703,15 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
                               <li>
                                 <strong>Teşkilat:</strong> {row.teskilat} · <strong>Kontenjan:</strong> {row.adet} kişi
                               </li>
+                              {row.tabanPuan !== null && (
+                                <li>
+                                  <strong>Yerleştirme Puanı:</strong> En küçük{' '}
+                                  <strong>{trScore.format(row.tabanPuan)}</strong>
+                                  {row.tavanPuan != null && row.tavanPuan !== row.tabanPuan
+                                    ? ` · En büyük ${trScore.format(row.tavanPuan)}`
+                                    : ''}
+                                </li>
+                              )}
                             </ul>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
@@ -728,7 +750,15 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
 
       <div className="table-bottom">
         <span>
-          <span className="bottom-dot" /> Kaynak: ÖSYM KPSS-2026/2 Tablo-2 ve Nitelik Kodları Kılavuzu
+          <span className="bottom-dot" /> Kaynak: ÖSYM KPSS-2026/2 Tablo-2 ve{' '}
+          <a
+            href="/ilan-pdfleri/kpss-2026-2-onlisans-sonuc.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'inherit', fontWeight: 650, textDecoration: 'underline' }}
+          >
+            Yerleştirme Sonuçları PDF
+          </a>
         </span>
         <span>Son güncelleme: {term.updated}</span>
       </div>
