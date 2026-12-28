@@ -6,6 +6,8 @@ export const ZABITA_POSTINGS: RecruitmentPosting[] = [
   {
     id: 'kadikoy-2027-zabita',
     kurum: 'Kadıköy Belediye Başkanlığı',
+    logo: '/institution-logos/kadikoy-belediyesi.png',
+    logoVariant: 'wordmark',
     logoBg: '#0b5c7a',
     logoText: 'KB',
     sehir: 'İstanbul · Kadıköy',

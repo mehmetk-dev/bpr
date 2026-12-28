@@ -84,6 +84,34 @@ const GIB_COMPUTER_POSTING: Posting = {
 
 const POSTINGS: Posting[] = [
   {
+    id: 7,
+    kurum: 'Uşak Üniversitesi',
+    sehir: 'Uşak · Üniversite Yerleşkeleri',
+    logo: '/institution-logos/usak-universitesi.png',
+    logoText: 'UÜ',
+    aramaMetni: 'Uşak Üniversitesi Rektörlüğü SP2026-10 Siber Güvenlik Bilişim Güvenliği Büyük Veri Bilgisayar Teknolojisi Arka-Yüz Yazılım Geliştirme',
+    donem: 'Açıktan Alım · 2026',
+    tur: '4/B Sözleşmeli Tekniker · SP2026-10',
+    tarih: '28 Aralık 2026 – 11 Ocak 2027',
+    dateStart: '2026-12-28',
+    dateEnd: '2027-01-11',
+    kontenjan: 2,
+    tabanPuan: null,
+    notlar: 'KPSS P93 ≥ 70 · Mülakatsız · Tek kadro başvurusu · Vardiyalı/araziye uygun',
+    detay: 'SP2026-10 ilan numaralı Tekniker pozisyonu için 2 sözleşmeli personel alınacaktır (ilanda toplam 15 pozisyon yer almakta olup 3249 kapsamındaki tek kadro SP2026-10’dur). Yazılı ve/veya sözlü sınav yapılmaksızın 2026 KPSS P93 puan sıralaması esas alınarak yerleştirme yapılır ve asıl sayısının 3 katı kadar yedek aday belirlenir. Başvurular 28 Aralık 2026 saat 09.00 – 11 Ocak 2027 saat 13.00 arasında e-Devlet Kariyer Kapısı üzerinden alınır; adaylar ilan edilen kadrolardan yalnızca birine başvurabilir. Duyurular www.personel.usak.edu.tr adresinden yayımlanacaktır.',
+    sartlar: [
+      'Bilgisayar Programcılığı, Siber Güvenlik Analistliği ve Operatörlüğü, Bilişim Güvenliği Teknolojisi, Büyük Veri Analistliği, Bilgisayar Teknolojisi veya Arka-Yüz Yazılım Geliştirme ön lisans mezuniyeti',
+      '2026 KPSS P93 en az 70 puan',
+      'İlan edilen kadrolardan yalnızca birine başvuru (birden fazla başvuru geçersiz sayılır)',
+      'Seyahat, arazi, il/ilçe yerleşkeleri, mesai dışı ve vardiyalı çalışmaya engel bulunmamak',
+      '657 sayılı DMK 48. madde şartları ve olumlu arşiv araştırması (7315 sayılı Kanun)',
+      'e-Devlet Kariyer Kapısı üzerinden 11 Ocak 2027 saat 13.00’e kadar online başvuru',
+    ],
+    basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=f1658061-583e-4ea2-afbd-03bf72ae4ed2',
+    pdfUrl: '/ilan-pdfleri/usak-2026.pdf',
+    updated: '28 Aralık 2026',
+  },
+  {
     id: 6,
     kurum: 'Doğa Koruma ve Milli Parklar Genel Müdürlüğü',
     sehir: 'Ankara · Merkez Teşkilatı',
@@ -236,6 +264,7 @@ const MERKEZI_SUMMARY_POSTINGS: RecruitmentPosting[] = MERKEZI_ATAMA_TERMS.map((
   return {
     id: `merkezi-${term.id}`,
     kurum: `ÖSYM Merkezi Atama · ${term.label}`,
+    logo: '/institution-logos/osym.png',
     logoBg: '#14745e',
     logoText: 'ÖS',
     aramaMetni: term.rows.map((r) => `${r.kurum} ${r.il} ${r.unvan} ${r.osymKodu}`).join(' '),
@@ -416,8 +445,8 @@ export default function Page() {
   )
   const stats = useMemo(() => {
     const workspaces = {
-      all: { postings: ALL_POSTINGS, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Takip edilen tüm alımlar' },
-      postings: { postings: POSTINGS, updatedLabel: '15 Aralık', updatedDay: '2026 · Salı', scopeLabel: '3249 alan alımları' },
+      all: { postings: ALL_POSTINGS, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: 'Takip edilen tüm alımlar' },
+      postings: { postings: POSTINGS, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: '3249 alan alımları' },
       merkezi: { postings: merkeziPostings, updatedLabel: '18 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Merkezi atama (3249 + 3001)' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
@@ -787,7 +816,7 @@ export default function Page() {
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button type="button" onClick={() => { setQuery(''); setPeriod('all'); setStatus('all'); setDateFilter('all') }}>Filtreleri temizle</button></div>}
         </div>
         <TablePagination label="Tekniker ve programcı ilanı sayfaları" {...pagination.controls} />
-        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 11 Aralık 2026</span></div>
+        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 28 Aralık 2026</span></div>
       </section>
       )}
 
