@@ -141,11 +141,11 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .empty-icon { display: grid; place-items: center; height: 37px; width: 37px; color: #7270d7; background: #f0efff; border-radius: 10px; margin-bottom: 4px; }
 .empty-state strong { color: #425066; font-size: 13px; }
 .empty-state button { border: 0; background: transparent; color: #5852d9; font-weight: 650; font-size: 10px; margin-top: 3px; }
-.detail-row { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #f8f8ff; border: 1px solid #e8ebf0; border-top: 0; color: #657084; font-size: 10px; }
+.detail-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 18px; background: #f8f8ff; border: 1px solid #e8ebf0; border-top: 0; color: #657084; font-size: 10px; }
 .detail-icon { height: 25px; width: 25px; display: grid; place-items: center; color: #11845f; background: #e3f5ec; border-radius: 7px; }
-.detail-row div { display: flex; flex-direction: column; gap: 3px; }
 .detail-row strong { color: #3c485c; font-size: 10px; }
-.detail-row button { border: 0; background: transparent; color: #8993a1; margin-left: auto; padding: 4px; }
+.detail-row > button { border: 0; background: transparent; color: #8993a1; margin-left: auto; align-self: flex-start; padding: 4px; border-radius: 6px; transition: background .15s ease, color .15s ease; }
+.detail-row > button:hover { background: rgba(20,116,94,.08); color: #14745e; }
 .table-bottom { display: flex; justify-content: space-between; padding: 12px 15px; border: 1px solid #e8ebf0; border-top: 0; border-radius: 0 0 10px 10px; color: #969fac; font-size: 9px; background: rgba(255,255,255,.7); }
 .table-bottom > span:first-child { display: flex; align-items: center; gap: 7px; }
 .bottom-dot { width: 5px; height: 5px; }
@@ -166,7 +166,7 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .excel-section { position: relative; z-index: 1; max-width: 1280px; margin: 20px auto 0; }
 .buro-postings-card { margin-bottom: 16px; }
 .buro-section-heading { margin-bottom: 16px; }
-.pdf-cell-actions { display: inline-flex; align-items: center; gap: 6px; }
+.pdf-cell-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 66px; }
 .table-icon-btn { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid #d5e4dc; border-radius: 8px; background: #f6faf7; color: #36594b; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
 .table-icon-label { display: none; }
 .table-icon-btn:hover { background: #eaf5ee; border-color: #a9cfba; color: #14745e; }
@@ -191,6 +191,7 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .excel-export-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 0; border-radius: 9px; background: #14745e; color: #fff; font-size: 11px; font-weight: 650; transition: background .15s ease; }
 .excel-export-btn:hover { background: #105f4d; }
 .excel-kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.excel-kpi-strip-5 { grid-template-columns: repeat(5, 1fr); }
 .excel-kpi { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border: 1px solid #e3ece6; border-radius: 11px; background: #f8fbf9; }
 .excel-kpi-active { border-color: #9ecfb4; background: #ecf8f1; }
 .excel-kpi > span { font-size: 10px; color: #6c8077; font-weight: 600; }
@@ -215,7 +216,7 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .excel-pill-btn-active { border-color: #14745e; background: #14745e; color: #fff; }
 .excel-pill-btn-active:hover { color: #fff; }
 .excel-limit-notice { font-size: 11px; font-weight: 650; color: #a13830; }
-.excel-table-wrap { max-height: 540px; overflow: auto; border: 1px solid #d5e1da; border-radius: 0 0 14px 14px; background: #fff; box-shadow: 0 5px 18px rgba(31,62,47,.04); }
+.excel-table-wrap { overflow-x: auto; border: 1px solid #d5e1da; border-radius: 0 0 14px 14px; background: #fff; box-shadow: 0 5px 18px rgba(31,62,47,.04); }
 .excel-table { width: 100%; min-width: 960px; border-collapse: collapse; text-align: left; font-size: 11px; font-variant-numeric: tabular-nums; }
 .excel-table thead th { position: sticky; top: 0; z-index: 2; padding: 9px 10px; border-bottom: 1px solid #cfdcd4; border-right: 1px solid #e5ede8; background: #f1f6f3; color: #4e685c; font-size: 9px; font-weight: 750; letter-spacing: .5px; white-space: nowrap; }
 .excel-table thead th:last-child { border-right: 0; }
@@ -240,11 +241,13 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .excel-type-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 700; }
 .excel-type-valilik { background: #e6f0ff; color: #224e91; }
 .excel-type-ilce { background: #eaf5ee; color: #14745e; }
-.excel-quota-pill { display: inline-grid; place-items: center; min-width: 24px; padding: 2px 6px; border-radius: 5px; background: #f2f7f4; color: #17352d; font-weight: 700; }
+.excel-quota-pill { display: inline-flex; align-items: baseline; justify-content: center; gap: 3px; min-width: 28px; padding: 3px 8px; border: 1px solid #b5dcc9; border-radius: 7px; background: #e3f4ec; color: #0f4c3d; font-weight: 760; white-space: nowrap; }
+.excel-quota-pill small { color: #246856; font-size: 9.5px; font-weight: 640; }
 .excel-empty { text-align: center; padding: 32px 16px !important; color: #71857c; }
 .centers-panel { padding: 18px; border: 1px solid #dce7e0; border-radius: 0 14px 14px 14px; background: #fff; box-shadow: 0 5px 18px rgba(31,62,47,.04); }
 .centers-info-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid #cce3d5; border-radius: 12px; background: #f2faf5; margin-bottom: 16px; }
 .centers-info-card strong { display: block; color: #17352d; font-size: 13px; margin-bottom: 4px; }
+.centers-info-card p strong { display: inline; font-size: inherit; margin: 0; }
 .centers-info-card p { margin: 0; max-width: 720px; color: #476457; font-size: 11px; line-height: 1.55; }
 .centers-info-card a { color: #14745e; font-weight: 680; }
 .centers-contact-pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -259,7 +262,11 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .center-il-count { padding: 3px 8px; border-radius: 999px; background: #e4f3eb; color: #14745e; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .center-iller-list { display: flex; flex-wrap: wrap; gap: 5px; }
 .center-il-chip { padding: 3px 7px; border: 1px solid #e2ebe5; border-radius: 6px; background: #fff; color: #3d594d; font-size: 10px; font-weight: 550; }
-.center-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.center-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.center-card-actions .excel-pill-btn { border-color: #b5dcc9; background: #eaf6ef; color: #11624f; }
+.center-card-actions .excel-pill-btn:hover { border-color: #14745e; background: #14745e; color: #fff; }
+.dark-mode .center-card-actions .excel-pill-btn { border-color: #3a7760; background: #1c3d31; color: #9be0c5; }
+.dark-mode .center-card-actions .excel-pill-btn:hover { border-color: #4d9f82; background: #1d6b52; color: #fff; }
 .dark-mode .centers-panel, .dark-mode .center-card { border-color: #2b3b34; background: #192522; }
 .dark-mode .centers-info-card { border-color: #345c4b; background: #1b3228; }
 .dark-mode .centers-info-card strong, .dark-mode .center-card h3, .dark-mode .center-venue strong { color: #e1ebe5; }
@@ -299,7 +306,8 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
 .dark-mode .excel-table tbody tr:nth-child(even) { background: #17231f; }
 .dark-mode .excel-table tbody tr:hover { background: #1f312a; }
 .dark-mode .excel-row-selected { background: #1d392d !important; }
-.dark-mode .excel-quota-pill { background: #22332c; color: #d6e6dd; }
+.dark-mode .excel-quota-pill { border-color: #3a7760; background: #1c3d31; color: #bff5dd; }
+.dark-mode .excel-quota-pill small { color: #8fd4b8; }
 .dark-mode .excel-type-valilik { background: #1f3354; color: #b8d4ff; }
 .dark-mode .excel-type-ilce { background: #1c4434; color: #a6ebd0; }
 @media (max-width: 900px) {
@@ -347,6 +355,8 @@ kbd { flex: 0 0 auto; border: 1px solid #eceef2; border-radius: 4px; padding: 2p
   .workspace-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
   .excel-hero-card { padding: 15px; }
   .excel-hero-card h2 { font-size: 18px; }
+  .excel-kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .excel-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .excel-sheet-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .excel-sheet-tab { flex-direction: column; align-items: flex-start; gap: 5px; padding: 9px 10px; border-radius: 10px; border-bottom: 1px solid #d5e1da; font-size: 11px; }
   .dark-mode .excel-sheet-tab { border-bottom-color: #2b3b34; }
@@ -772,7 +782,7 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
 .rank-filter-pill:hover { border-color: #b4d5c3; color: #14745e; }
 .rank-filter-pill-active { border-color: #14745e; background: #14745e; color: #fff; }
 .rank-filter-pill-active:hover { color: #fff; }
-.rank-table-wrap { max-height: 290px; overflow: auto; border: 1px solid #e1e9e5; border-radius: 13px; background: #fff; }
+.rank-table-wrap { overflow-x: auto; border: 1px solid #e1e9e5; border-radius: 13px; background: #fff; }
 .rank-table { width: 100%; border-collapse: collapse; text-align: left; }
 .rank-table th { position: sticky; top: 0; z-index: 1; padding: 11px 15px; color: #71857c; background: #f5f9f6; font-size: 9px; font-weight: 750; letter-spacing: .7px; text-transform: uppercase; border-bottom: 1px solid #e5ede8; }
 .rank-table td { padding: 10px 15px; border-top: 1px solid #edf1ee; color: #3c5b4e; font-size: 11px; font-variant-numeric: tabular-nums; vertical-align: middle; }
@@ -872,8 +882,8 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .dark-mode .detail-table-row .detail-row { border-color: #2b3b34; }
 }
 
-.score-actions { display: inline-flex; align-items: center; gap: 6px; width: max-content; }
-.score-actions > button { flex: none; min-height: 32px; padding: 0 9px; border-radius: 7px; white-space: nowrap; }
+.score-actions { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; width: max-content; }
+.score-actions > button { flex: none; min-height: 30px; padding: 0 9px; border-radius: 7px; white-space: nowrap; }
 .posting-detail-section { display: grid; gap: 8px; }
 .posting-detail-section h3 { margin: 0; font-size: 13px; font-weight: 700; }
 .posting-location-list, .posting-score-list { margin: 0; padding: 0; list-style: none; }
@@ -955,7 +965,7 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .postings-table .posting-row .institution-copy strong { max-width: none; white-space: normal; overflow-wrap: anywhere; }
   .postings-table .posting-row > td:nth-child(8):has(.buro-excel-toggle) { position: static; grid-column: 1 / -1; justify-self: stretch; }
   .buro-excel-toggle { justify-content: center; width: 100%; min-height: 44px; }
-  .posting-row-with-score-menu .score-cell-wrap, .score-actions { flex-wrap: wrap; }
+  .posting-row-with-score-menu .score-cell-wrap, .score-actions { flex-direction: row; flex-wrap: wrap; }
   .score-actions { max-width: 100%; }
 
   .excel-mobile-sort { display: flex; gap: 8px; }
@@ -987,6 +997,120 @@ h2 { color: #1c392f; font-size: 24px; letter-spacing: -.7px; }
   .dark-mode .excel-check-btn-active { border-color: #4d9f82; color: #8bd2b8; }
   .excel-table tbody .excel-col-quota { width: auto; text-align: left !important; }
   .excel-table .mobile-cell-label { margin-bottom: 2px; font-size: 11px; }
+
+  /* Merkezi Atamalar — kompakt ve düzenli mobil/dar ekran kartı */
+  .merkezi-table tbody { gap: 10px; }
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  .dark-mode .merkezi-table tbody tr:not(.merkezi-expanded-row) {
+    box-shadow: none;
+  }
+  .merkezi-table tbody tr.excel-row-selected {
+    border-color: #4d9f82 !important;
+    box-shadow: inset 3px 0 0 #4d9f82;
+  }
+  /* 1: Check (sağ üst) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(1) {
+    grid-column: 3;
+    grid-row: 1;
+    width: auto;
+  }
+  /* 5: İl / İlçe (sol üst) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(5) {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+  /* 6: Adet (sağ üst, check solunda) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(6) {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    justify-self: end;
+  }
+  /* 3: Kurum adı (tam satır başlık) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 14px;
+    line-height: 1.35;
+    padding-top: 2px;
+  }
+  /* 4: Ünvan / Statü (sol orta) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(4) {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    font-size: 12.5px;
+  }
+  /* 2: ÖSYM Kodu (sağ orta, kopyala rozeti) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(2) {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: end;
+  }
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(2) .excel-sort-btn {
+    padding: 4px 8px;
+    border: 1px solid #d5e1da;
+    border-radius: 7px;
+    background: #f5f9f6;
+  }
+  .dark-mode .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(2) .excel-sort-btn {
+    border-color: #344a40;
+    background: #14201c;
+    color: #c4d8cd;
+  }
+  /* 7: Nitelik rozetleri */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(7) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    padding-top: 2px;
+  }
+  /* 8: Taban puan / Bekleniyor (alt sol) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(8) {
+    grid-column: 1 / 3;
+    grid-row: 5;
+    padding-top: 10px;
+    border-top: 1px solid rgba(135, 153, 142, 0.22);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+  /* 9: Detay oku (alt sağ) */
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(9) {
+    grid-column: 3;
+    grid-row: 5;
+    padding-top: 10px;
+    border-top: 1px solid rgba(135, 153, 142, 0.22);
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    color: #8ea89c;
+  }
+  .merkezi-table .excel-check-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .merkezi-table tbody tr:not(.merkezi-expanded-row) > td:nth-child(5) > div {
+    font-size: 11px !important;
+  }
+  .merkezi-table tbody tr:has(> td[colspan="9"]) {
+    display: block;
+    padding: 0;
+  }
 }
 
 @media (max-width: 440px) {

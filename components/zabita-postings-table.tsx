@@ -73,7 +73,7 @@ export default function ZabitaPostingsTable({ todayInTurkey }: { todayInTurkey: 
       title="Zabıta İlanları"
       kicker="BELEDİYE ZABITA MEMURU ALIMLARI"
       summary="Ön lisans mezunlarının başvurabileceği zabıta alımları"
-      lastChecked="18 Aralık 2026"
+      lastChecked="28 Aralık 2026"
       storageKey="puanpusula:zabita-checklist"
     />
   )

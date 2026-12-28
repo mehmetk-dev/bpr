@@ -449,7 +449,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                 <th>İLAN / BAŞVURU TARİHİ</th>
                 <th>KONTENJAN</th>
                 <th>TABAN PUAN</th>
-                <th>NOTLAR</th>
+                <th>ŞARTLAR</th>
                 <th>İLAN PDF</th>
                 <th><span className="sr-only">Detay</span></th>
               </tr>
@@ -654,7 +654,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
           )}
         </div>
         <TablePagination label="Büro personeli ilanı sayfaları" {...postingPagination.controls} />
-        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 28 Kasım 2026</span></div>
+        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 28 Aralık 2026</span></div>
       </div>
 
       {excelOpen && (
@@ -733,7 +733,7 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
           onClick={() => switchSheet('İlçe')}
         >
           <Building2 size={15} />
-          <span>İlçe Birimleri / Taşra (Ek-1/c)</span>
+          <span>İlçe Birimleri (Ek-1/c)</span>
           <span className="excel-sheet-badge">{ilceQuota} kadro · {ilceRows.length} satır</span>
         </button>
         <button

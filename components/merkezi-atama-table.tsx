@@ -325,10 +325,7 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
         )}
 
         {/* KPI kartları */}
-        <div
-          className="excel-kpi-strip"
-          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}
-        >
+        <div className="excel-kpi-strip excel-kpi-strip-5">
           <button
             type="button"
             className={`excel-kpi ${sheet === 'all' ? 'excel-kpi-active' : ''}`}
@@ -536,7 +533,7 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
 
       {/* Tablo */}
       <div className="excel-table-wrap">
-        <table className="excel-table">
+        <table className="excel-table merkezi-table">
           <thead>
             <tr>
               <th className="excel-col-check">SEÇ</th>
@@ -591,7 +588,11 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
                         type="button"
                         className={`excel-check-btn ${isSelected ? 'excel-check-btn-active' : ''}`}
                         onClick={() => toggleSelect(row.osymKodu)}
-                        aria-label={`${row.osymKodu} kodunu tercih sepetine ${isSelected ? 'çıkar' : 'ekle'}`}
+                        aria-label={
+                          isSelected
+                            ? `${row.osymKodu} kodunu tercih sepetinden çıkar`
+                            : `${row.osymKodu} kodunu tercih sepetine ekle`
+                        }
                       >
                         {isSelected ? <CheckSquare size={15} /> : <Square size={15} />}
                       </button>
@@ -626,7 +627,7 @@ export default function MerkeziAtamaTable({ todayInTurkey }: { todayInTurkey: st
                       ) : null}
                     </td>
                     <td className="excel-col-quota">
-                      <span className="excel-quota-pill">{row.adet}</span>
+                      <span className="excel-quota-pill">{row.adet} <small>kişi</small></span>
                     </td>
                     <td>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>

@@ -650,7 +650,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="table-wrap" ref={pagination.tableRef}><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>NOTLAR</th><th>İLAN PDF</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{pagination.rows.map((posting) => {
+        <div className="table-wrap" ref={pagination.tableRef}><table className="postings-table"><thead><tr><th>KURUM ADI</th><th>ALIM DÖNEMİ / TÜRÜ</th><th>İLAN / BAŞVURU TARİHİ</th><th>KONTENJAN</th><th>TABAN PUAN</th><th>ŞARTLAR</th><th>İLAN PDF</th><th><span className="sr-only">Detay</span></th></tr></thead><tbody>{pagination.rows.map((posting) => {
           const isExpanded = expanded === posting.id
           const exam = posting.sozluSinav
           const scoreExpanded = expandedScoreId === posting.id

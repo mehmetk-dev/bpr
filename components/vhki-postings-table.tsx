@@ -43,7 +43,7 @@ export default function VhkiPostingsTable({ todayInTurkey }: { todayInTurkey: st
       title="VHKİ İlanları"
       kicker="VERİ HAZIRLAMA VE KONTROL İŞLETMENİ · İLGİLİ ALAN"
       summary="Bilgisayar Programcılığı mezunları doğrudan diplomasıyla başvurabilir"
-      lastChecked="29 Kasım 2026"
+      lastChecked="28 Aralık 2026"
       storageKey="puanpusula:vhki-checklist"
     />
   )
