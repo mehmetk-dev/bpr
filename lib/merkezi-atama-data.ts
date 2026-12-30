@@ -682,3 +682,75 @@ export const MERKEZI_ATAMA_TERMS: MerkeziTerm[] = [
     rows: KPSS_2026_2_ROWS,
   },
 ]
+
+const trScoreFormat = new Intl.NumberFormat('tr-TR', {
+  minimumFractionDigits: 5,
+  maximumFractionDigits: 5,
+})
+
+export function formatMerkeziRowLocation(row: MerkeziRow): string {
+  const location = row.ilce && row.ilce !== '-' ? `${row.il} / ${row.ilce}` : row.il
+  const codeText = row.nitelikler.includes('3249') ? '3249' : '3001'
+  const scoreText =
+    row.tabanPuan !== null
+      ? ` · Taban: ${trScoreFormat.format(row.tabanPuan)}${
+          row.tavanPuan != null && row.tavanPuan !== row.tabanPuan
+            ? ` – Tavan: ${trScoreFormat.format(row.tavanPuan)}`
+            : ''
+        }`
+      : ''
+  return `${row.kurum} (${location} · ${codeText}${scoreText})`
+}
+
+export function buildMerkeziCategoryPosting(
+  term: MerkeziTerm,
+  options: {
+    key: string
+    tur: string
+    matcher: (row: MerkeziRow) => boolean
+    notlarSuffix: string
+    detayIntro: string
+    pdfUrl?: string
+  },
+) {
+  const rows = term.rows.filter(options.matcher)
+  if (rows.length === 0) return null
+  const kontenjan = rows.reduce((sum, row) => sum + row.adet, 0)
+  const cities = Array.from(new Set(rows.map((row) => row.il)))
+  const scores = rows.flatMap((row) => (row.tabanPuan === null ? [] : [row.tabanPuan]))
+  const ceilings = rows.flatMap((row) =>
+    row.tavanPuan != null ? [row.tavanPuan] : row.tabanPuan !== null ? [row.tabanPuan] : [],
+  )
+  return {
+    id: `merkezi-${options.key}-${term.id}`,
+    kurum: `ÖSYM Merkezi Atama · ${term.label}`,
+    logo: '/institution-logos/osym.png',
+    logoBg: '#14745e',
+    logoText: 'ÖS',
+    aramaMetni: `Merkezi Atama ÖSYM ${term.label} ${rows
+      .map((r) => `${r.kurum} ${r.il} ${r.ilce} ${r.unvan} ${r.osymKodu}`)
+      .join(' ')}`,
+    sehir:
+      cities.length === 1
+        ? `${cities[0]} · ${rows.length} ÖSYM kodu`
+        : `${cities.length} il · ${rows.length} ÖSYM kodu`,
+    donem: `Merkezi Yerleştirme · ${term.shortLabel}`,
+    tur: options.tur,
+    tarih: term.tarih,
+    dateStart: term.dateStart,
+    dateEnd: term.dateEnd,
+    kontenjan,
+    tabanPuan: scores.length ? Math.min(...scores) : null,
+    tavanPuan: ceilings.length ? Math.max(...ceilings) : null,
+    notlar: `${kontenjan} kişi · ${rows.length} ÖSYM kodu · ${options.notlarSuffix}`,
+    detay: `${term.title} kapsamında ${options.detayIntro} Tercihler ${term.tarih} (son gün saat ${term.sonSaat}) arasında ${term.basvuruUrl.replace('https://', '')} üzerinden en fazla ${term.maxTercih} tercih olarak yapılır. Tüm kadro listesi, filtreler ve tercih sepeti için “Merkezi Atamalar” sekmesini kullanabilirsiniz.`,
+    sartlar: term.ozetNotlar,
+    gorevYerleri: rows.map((row) => ({
+      yer: formatMerkeziRowLocation(row),
+      kontenjan: row.adet,
+    })),
+    basvuruUrl: term.basvuruUrl,
+    pdfUrl: options.pdfUrl ?? '/ilan-pdfleri/kpss-2026-2-onlisans-sonuc.pdf',
+    updated: term.updated,
+  }
+}

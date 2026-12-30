@@ -8,17 +8,18 @@ import IcisleriBuroTable, { BURO_POSTINGS } from '@/components/icisleri-buro-tab
 import VhkiPostingsTable, { VHKI_POSTINGS } from '@/components/vhki-postings-table'
 import ZabitaPostingsTable, { ZABITA_POSTINGS } from '@/components/zabita-postings-table'
 import MerkeziAtamaTable from '@/components/merkezi-atama-table'
-import RecruitmentPostingsTable, { OralExamLocations, OralExamScoreRow, PostingScoreCell, type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import RecruitmentPostingsTable, { OralExamLocations, OralExamScoreRow, PostingLocations, PostingScoreCell, type RecruitmentPosting } from '@/components/recruitment-postings-table'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import TablePagination, { useTablePagination } from '@/components/table-pagination'
 import { BRANCH_RANKING_SAMPLES } from '@/lib/branch-ranking-data'
-import { MERKEZI_ATAMA_TERMS } from '@/lib/merkezi-atama-data'
+import { MERKEZI_ATAMA_TERMS, buildMerkeziCategoryPosting } from '@/lib/merkezi-atama-data'
 
 type Posting = {
-  id: number
+  id: number | string
   kurum: string
   sehir: string
   logo?: string
+  logoBg?: string
   logoText?: string
   logoVariant?: 'wordmark'
   aramaMetni?: string
@@ -33,6 +34,7 @@ type Posting = {
   notlar: string
   detay: string
   sartlar: string[]
+  gorevYerleri?: RecruitmentPosting['gorevYerleri']
   basvuruUrl: string
   pdfUrl?: string
   sozluSinav?: RecruitmentPosting['sozluSinav']
@@ -82,7 +84,19 @@ const GIB_COMPUTER_POSTING: Posting = {
   updated: '11 Aralık 2026',
 }
 
+const MERKEZI_TEKNIKER_POSTINGS: Posting[] = MERKEZI_ATAMA_TERMS.flatMap((term) => {
+  const posting = buildMerkeziCategoryPosting(term, {
+    key: 'tekniker',
+    tur: '3249 Tekniker · Merkezi Yerleştirme',
+    matcher: (row) => row.unvan === 'Tekniker' && row.category === '3249',
+    notlarSuffix: '3249 · Mülakatsız',
+    detayIntro: '3249 nitelik kodlu Tekniker kadroları aşağıda listelenmiştir.',
+  })
+  return posting ? [posting] : []
+})
+
 const POSTINGS: Posting[] = [
+  ...MERKEZI_TEKNIKER_POSTINGS,
   {
     id: 7,
     kurum: 'Uşak Üniversitesi',
@@ -292,9 +306,12 @@ const MERKEZI_SUMMARY_POSTINGS: RecruitmentPosting[] = MERKEZI_ATAMA_TERMS.map((
 
 const ALL_POSTINGS: RecruitmentPosting[] = [
   ...MERKEZI_SUMMARY_POSTINGS,
-  ...POSTINGS.map((posting) => ({ ...posting, id: `3249-${posting.id}` })),
-  ...BURO_POSTINGS,
-  ...VHKI_POSTINGS,
+  ...POSTINGS.filter((posting) => !String(posting.id).startsWith('merkezi-')).map((posting) => ({
+    ...posting,
+    id: `3249-${posting.id}`,
+  })),
+  ...BURO_POSTINGS.filter((posting) => !posting.id.startsWith('merkezi-')),
+  ...VHKI_POSTINGS.filter((posting) => !posting.id.startsWith('merkezi-')),
   ...ZABITA_POSTINGS,
 ]
 
@@ -342,8 +359,8 @@ export default function Page() {
   const [dateFilter, setDateFilter] = useState<DateFilter>('all')
   const [period, setPeriod] = useState('all')
   const [dark, setDark] = useState(true)
-  const [expandedScoreId, setExpandedScoreId] = useState<number | null>(null)
-  const [expanded, setExpanded] = useState<number | null>(null)
+  const [expandedScoreId, setExpandedScoreId] = useState<number | string | null>(null)
+  const [expanded, setExpanded] = useState<number | string | null>(null)
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [branchRanksOpen, setBranchRanksOpen] = useState(false)
   const [pdfPreview, setPdfPreview] = useState<{ title: string; url: string } | null>(null)
@@ -409,7 +426,7 @@ export default function Page() {
     }
   }
 
-  function toggleChecklistItem(postingId: number, index: number) {
+  function toggleChecklistItem(postingId: number | string, index: number) {
     const key = `${postingId}-${index}`
     setCheckedItems((prev) => {
       const next = { ...prev, [key]: !prev[key] }
@@ -664,7 +681,7 @@ export default function Page() {
                 className={`posting-row ${isExpanded ? 'row-expanded' : ''} ${exam ? 'posting-row-with-score-menu' : ''} ${statusMeta.rowClass}`}
                 onClick={() => setExpanded(isExpanded ? null : posting.id)}
               >
-                <td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.logoText ?? posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td>
+                <td><div className="institution-cell"><span className={`institution-logo ${posting.logoVariant === 'wordmark' ? 'institution-logo-wordmark' : ''}`} style={posting.logoBg ? { background: posting.logoBg, padding: '4px' } : undefined} aria-hidden="true">{posting.logo ? <Image src={posting.logo} alt="" width={posting.logoVariant === 'wordmark' ? 240 : 36} height={posting.logoVariant === 'wordmark' ? 75 : 36} /> : posting.logoText ?? posting.kurum.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0]).join('')}</span><span className="institution-copy"><strong>{posting.kurum}</strong><span><MapPin size={12} />{posting.sehir}</span></span></div></td>
                 <td><span className="period-name">{posting.donem}</span><span className="type-name">{posting.tur}</span></td>
                 <td><div className="date-copy"><span className="date-cell"><CalendarDays size={14} />{posting.tarih}</span><span className={statusMeta.labelClass}>{statusMeta.label}</span></div></td>
                 <td><span className="quota-badge">{posting.kontenjan} <small>kişi</small></span></td>
@@ -772,6 +789,7 @@ export default function Page() {
                           </div>
                         </div>
                         <p>{posting.detay}</p>
+                        {posting.gorevYerleri && <PostingLocations locations={posting.gorevYerleri} />}
                         {exam && <OralExamLocations exam={exam} />}
                         <div className="detail-checklist" onClick={(event) => event.stopPropagation()}>
                           <div className="detail-checklist-header">

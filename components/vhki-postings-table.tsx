@@ -1,10 +1,23 @@
 'use client'
 
 import RecruitmentPostingsTable, { type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import { MERKEZI_ATAMA_TERMS, buildMerkeziCategoryPosting } from '@/lib/merkezi-atama-data'
 
 export type VhkiPosting = RecruitmentPosting
 
+const MERKEZI_VHKI_POSTINGS: VhkiPosting[] = MERKEZI_ATAMA_TERMS.flatMap((term) => {
+  const posting = buildMerkeziCategoryPosting(term, {
+    key: 'vhki',
+    tur: 'VHKİ · 3249 · Merkezi Yerleştirme',
+    matcher: (row) => row.unvan === 'VHKİ',
+    notlarSuffix: '3249 · Mülakatsız',
+    detayIntro: '3249 nitelik kodlu VHKİ kadroları aşağıda listelenmiştir.',
+  })
+  return posting ? [posting] : []
+})
+
 export const VHKI_POSTINGS: VhkiPosting[] = [
+  ...MERKEZI_VHKI_POSTINGS,
   {
     id: 'hsk-2026-vhki',
     kurum: 'Hâkimler ve Savcılar Kurulu (HSK)',

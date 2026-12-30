@@ -7,7 +7,8 @@ import { ArrowUpDown, Building2, CalendarDays, Check, CheckSquare, ChevronDown, 
 import { EXAM_CENTERS_EK2, ICISLERI_BURO_ROWS, ICISLERI_META, type IcisleriBuroRow, type IcisleriTeskilat } from '@/lib/icisleri-buro-data'
 import PdfPreviewDialog from '@/components/pdf-preview-dialog'
 import TablePagination, { useTablePagination } from '@/components/table-pagination'
-import { InterviewScores, ScoreToggle, PostingLocations, type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import { InterviewScores, PostingLocations, PostingScoreCell, type RecruitmentPosting } from '@/components/recruitment-postings-table'
+import { MERKEZI_ATAMA_TERMS, buildMerkeziCategoryPosting } from '@/lib/merkezi-atama-data'
 
 type SortKey = 'il' | 'birim' | 'gorevYeri' | 'sinavMerkezi' | 'kontenjan'
 type SortDir = 'asc' | 'desc'
@@ -27,6 +28,7 @@ type BuroPosting = {
   dateEnd: string
   kontenjan: number
   tabanPuan: number | null
+  tavanPuan?: number | null
   scores?: typeof ICISLERI_SCORES
   notlar: string
   detay?: string
@@ -55,7 +57,25 @@ const TARIM_BURO_GOREV_YERLERI = [
   { yer: 'Tekirdağ İl Tarım ve Orman Müdürlüğü', kontenjan: 1 },
 ]
 
+const MERKEZI_BURO_POSTINGS: BuroPosting[] = MERKEZI_ATAMA_TERMS.flatMap((term) => {
+  const buroRows = term.rows.filter((row) => row.unvan === 'Büro Personeli')
+  const count3249 = buroRows.filter((row) => row.category === '3249').reduce((s, r) => s + r.adet, 0)
+  const count3001 = buroRows.filter((row) => row.category !== '3249').reduce((s, r) => s + r.adet, 0)
+  const splitText = [count3249 > 0 ? `3249 (${count3249})` : null, count3001 > 0 ? `3001 (${count3001})` : null]
+    .filter(Boolean)
+    .join(' + ')
+  const posting = buildMerkeziCategoryPosting(term, {
+    key: 'buro',
+    tur: 'Büro Personeli (3249 & 3001) · Merkezi',
+    matcher: (row) => row.unvan === 'Büro Personeli',
+    notlarSuffix: `${splitText} · Mülakatsız`,
+    detayIntro: `toplam ${count3249 + count3001} Büro Personeli kadrosu (${splitText}) aşağıda listelenmiştir.`,
+  })
+  return posting ? [posting] : []
+})
+
 export const BURO_POSTINGS: BuroPosting[] = [
+  ...MERKEZI_BURO_POSTINGS,
   {
     id: 'tarim-orman-2026-buro',
     kurum: 'Tarım ve Orman Bakanlığı',
@@ -498,11 +518,15 @@ export default function IcisleriBuroTable({ todayInTurkey }: { todayInTurkey: st
                       <td>
                         <div className="score-cell-wrap">
                           <span className="mobile-cell-label">Taban puan</span>
-                          {posting.scores && posting.tabanPuan !== null ? (
-                            <ScoreToggle score={posting.tabanPuan} count={posting.scores.length}
-                              expanded={isExpanded} panelId={`buro-scores-${posting.id}`}
-                              onToggle={() => setExpandedBuroId(isExpanded ? null : posting.id)} />
-                          ) : <span className="pending-badge"><span />Bekleniyor</span>}
+                          <PostingScoreCell
+                            tabanPuan={posting.tabanPuan}
+                            tavanPuan={posting.tavanPuan}
+                            scores={posting.scores}
+                            scoreExpanded={isExpanded}
+                            scorePanelId={`buro-scores-${posting.id}`}
+                            onToggle={() => setExpandedBuroId(isExpanded ? null : posting.id)}
+                            onPdf={() => posting.pdfUrl && openPostingPdf(posting.kurum, posting.pdfUrl)}
+                          />
                         </div>
                       </td>
                       <td><span className="note-text">{posting.notlar}</span></td>
