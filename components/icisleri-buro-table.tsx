@@ -99,7 +99,7 @@ export const BURO_POSTINGS: BuroPosting[] = [
     ],
     gorevYerleri: TARIM_BURO_GOREV_YERLERI,
     basvuruUrl: 'https://kariyerkapisi.gov.tr/isealim',
-    pdfUrl: 'https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-nitelik.pdf#page=3',
+    pdfUrl: '/ilan-pdfleri/tarim-orman-2026-buro.pdf',
     updated: '11 Aralık 2026',
   },
   {

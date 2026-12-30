@@ -98,6 +98,35 @@ const MERKEZI_TEKNIKER_POSTINGS: Posting[] = MERKEZI_ATAMA_TERMS.flatMap((term) 
 const POSTINGS: Posting[] = [
   ...MERKEZI_TEKNIKER_POSTINGS,
   {
+    id: 8,
+    kurum: 'Konya Büyükşehir Belediye Başkanlığı',
+    sehir: 'Konya · Meram (Konevi Ek Hizmet Binası)',
+    logo: '/institution-logos/konya-buyuksehir.png',
+    logoText: 'KB',
+    aramaMetni: 'Konya Büyükşehir Belediyesi 146 memur 7. derece TH Bilgisayar Programlama Bilgisayar Teknolojisi ve Programlama memuralim.konya.bel.tr',
+    donem: 'Açıktan Alım · 2027',
+    tur: '7. Derece Tekniker · Bilgisayar (TH)',
+    tarih: '9 – 11 Şubat 2027',
+    dateStart: '2027-02-09',
+    dateEnd: '2027-02-11',
+    kontenjan: 1,
+    tabanPuan: null,
+    notlar: 'KPSS P93 ≥ 70 · En az B ehliyet · 5 katı sözlü · Tek kadro başvurusu',
+    detay: 'İlanda toplam 146 memur kadrosu yer almakta olup 3249 kapsamındaki tek kadro 16. sıradaki 7. derece Tekniker (TH sınıfı, 1 kişi) pozisyonudur. Başvurular 9–11 Şubat 2027 tarihleri arasında https://memuralim.konya.bel.tr/ adresinden elektronik ortamda alınır; adaylar şartlarını sağladığı yalnızca bir kadroya başvurabilir. Kadro sayısının 5 katı aday 18 Şubat 2027’de www.konya.bel.tr adresinde ilan edilir. Sözlü sınav 23 Mart 2027 saat 08.30’da Konya Büyükşehir Belediyesi Konevi Ek Hizmet Binası Toplantı Salonu’nda (Konevi Mah. Millet Cad. No:14, Meram/KONYA) yapılır; başarı puanı KPSS ve sözlü sınav ortalamasıdır (sözlüden en az 60 şartı). Elektronik başvuruda fotokopisi gönderilen belgelerin aslı sınav tarihine kadar ibraz edilmelidir.',
+    sartlar: [
+      'Bilgisayar Programcılığı, Bilgisayar Programlama, Bilgisayar Teknolojisi veya Bilgisayar Teknolojisi ve Programlama ön lisans mezuniyeti',
+      '2026 KPSS P93 en az 70 puan ve doğrulama kodlu ÖSYM sonuç belgesi',
+      'En az (B) sınıfı sürücü belgesi (fotokopi, noter onaylı veya barkodlu/kare kodlu geçici belge)',
+      'Kimlik fotokopisi, mezuniyet belgesi (e-Devlet barkodlu / noter / asıl) ve son 6 ayda çekilmiş 2 biyometrik fotoğraf',
+      'İmzalı başvuru formu ve hangi kadroya başvuracağına dair dilekçe (yalnızca 1 kadro)',
+      '9 – 11 Şubat 2027 tarihlerinde memuralim.konya.bel.tr üzerinden elektronik başvuru',
+      'Fotokopisi gönderilen belgelerin aslını 23 Mart 2027 sınav tarihine kadar ibraz etmek',
+    ],
+    basvuruUrl: 'https://memuralim.konya.bel.tr/',
+    pdfUrl: '/ilan-pdfleri/konya-bb-2027.pdf',
+    updated: '30 Aralık 2026',
+  },
+  {
     id: 7,
     kurum: 'Uşak Üniversitesi',
     sehir: 'Uşak · Üniversite Yerleşkeleri',
@@ -147,7 +176,7 @@ const POSTINGS: Posting[] = [
       'Görevi yapmaya engel sağlık sorunu bulunmaması ve sağlık beyan formunun PDF olarak yüklenmesi',
     ],
     basvuruUrl: 'https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959',
-    pdfUrl: 'https://kariyerkapisi.gov.tr/Ups/Evraklar/dogakoruma-031226-merkezdagilim.pdf',
+    pdfUrl: '/ilan-pdfleri/dogakoruma-2026.pdf',
     updated: '11 Aralık 2026',
   },
   {
@@ -463,8 +492,8 @@ export default function Page() {
   )
   const stats = useMemo(() => {
     const workspaces = {
-      all: { postings: ALL_POSTINGS, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: 'Takip edilen tüm alımlar' },
-      postings: { postings: POSTINGS, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: '3249 alan alımları' },
+      all: { postings: ALL_POSTINGS, updatedLabel: '30 Aralık', updatedDay: '2026 · Çarşamba', scopeLabel: 'Takip edilen tüm alımlar' },
+      postings: { postings: POSTINGS, updatedLabel: '30 Aralık', updatedDay: '2026 · Çarşamba', scopeLabel: '3249 alan alımları' },
       merkezi: { postings: merkeziPostings, updatedLabel: '28 Aralık', updatedDay: '2026 · Pazartesi', scopeLabel: 'Merkezi atama (3249 + 3001)' },
       icisleri: { postings: BURO_POSTINGS, updatedLabel: '11 Aralık', updatedDay: '2026 · Cuma', scopeLabel: 'Büro personeli alımları' },
       vhki: { postings: VHKI_POSTINGS, updatedLabel: '29 Kasım', updatedDay: '2026 · Pazar', scopeLabel: 'VHKİ kadro alımları' },
@@ -524,7 +553,7 @@ export default function Page() {
               </button>
             </div>
           </div>
-          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>28 Aralık 2026</strong></div>
+          <div className="updated-chip"><span className="updated-dot" /> Son güncelleme <strong>30 Aralık 2026</strong></div>
         </div>
 
         <div className="stats-grid">
@@ -609,7 +638,7 @@ export default function Page() {
           todayInTurkey={todayInTurkey}
           postings={allPostings}
           title="Tüm İlanlar"
-          lastChecked="28 Aralık 2026"
+          lastChecked="30 Aralık 2026"
         />
       ) : activeWorkspace === 'merkezi' ? (
         <MerkeziAtamaTable todayInTurkey={todayInTurkey} />
@@ -835,7 +864,7 @@ export default function Page() {
           {filtered.length === 0 && <div className="empty-state"><span className="empty-icon"><Search size={20} /></span><strong>İlan bulunamadı</strong><span>Arama veya filtrelerinizi değiştirmeyi deneyin.</span><button type="button" onClick={() => { setQuery(''); setPeriod('all'); setStatus('all'); setDateFilter('all') }}>Filtreleri temizle</button></div>}
         </div>
         <TablePagination label="Tekniker ve programcı ilanı sayfaları" {...pagination.controls} />
-        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 28 Aralık 2026</span></div>
+        <div className="table-bottom"><span><span className="bottom-dot" /> Veriler düzenli olarak güncellenir</span><span>Son kontrol: 30 Aralık 2026</span></div>
       </section>
       )}
 
